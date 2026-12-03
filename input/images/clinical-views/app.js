@@ -871,12 +871,12 @@ function renderData(pane, m) {
         ${n.desc ? `<div class="typ" style="font-size:13px" dir="auto">${esc(n.desc)}</div>` : ''}${choiceNote(n) ? `<div class="typ" style="font-size:13px">${esc(choiceNote(n))}</div>` : ''}${n.values?.length ? `<div class="typ" style="font-size:13px">${n.values.map(x => bxs(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
-    rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
+    rows += `<tr style="--ind:${12 + (d - 1) * 22}px"><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
         <div class="nm">${icon(kind(n))}${bx(n.label)}</div>
         <div class="typ">${typeLine(n)}</div>
         <div class="tags">${tags(n)}</div>${path}</div></td>
       <td><div class="desc" dir="auto">${esc(n.desc || '')}</div></td>
-      <td><div class="cons">${consHtml(n)}</div></td></tr>`;
+      <td data-h="${esc(t('allowedValues'))}"><div class="cons">${consHtml(n)}</div></td></tr>`;
   });
   pane.innerHTML = `<div class="toolbar">
       <label><input type="checkbox" id="opt-paths" ${state.paths ? 'checked' : ''}> ${t('showPaths')}</label>
@@ -928,7 +928,7 @@ function renderMindmap(pane, m) {
   mmZoom = mmZoomBy[zk] ?? 1;
   let size = draw();
   if (mmZoomBy[zk] === undefined && box.clientWidth) {
-    const fit = s => Math.min(1, (box.clientWidth - 4) / s.W, (box.clientHeight - 4) / s.Ht), READABLE = .7;
+    const fit = s => Math.min(1, (box.clientWidth - 4) / s.W, s.outline ? 1 : (box.clientHeight - 4) / s.Ht), READABLE = .7;
     // a map too big to read when fitted opens folded from its deepest level up, and scrolls if that is not enough
     let deep = 0;
     walk(tree(m), (n, d) => { if (n.children) deep = Math.max(deep, d); });
@@ -938,11 +938,18 @@ function renderMindmap(pane, m) {
     }
     zoomTo(Math.max(fit(size), READABLE));
   }
-  requestAnimationFrame(() => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; });
+  requestAnimationFrame(() => { box.scrollLeft = size.outline ? 0 : (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = size.outline ? 0 : (box.scrollHeight - box.clientHeight) / 2; });
+  let outlined = size.outline;
+  const ro = new ResizeObserver(() => {
+    if (!box.isConnected) return ro.disconnect();
+    if (mmOutline(box) !== outlined) { outlined = !outlined; size = draw(); }
+  });
+  ro.observe(box);
   if (mmSel) showDetail(pane.querySelector('#mm-detail'), findNode(m, mmSel));
 }
 function findNode(m, uid) { let r = null; walk(tree(m), n => { if (n.uid === uid) r = n; }); return r; }
 
+const mmOutline = box => box.clientWidth > 0 && box.clientWidth < 600;
 function drawMindmap(box, m, detail) {
   const top = tree(m);
   const ROW = 34, H = 26, GAPX = 46, PAD = 30;
@@ -952,6 +959,25 @@ function drawMindmap(box, m, detail) {
   const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT)) + 24 + (kind(n) === 'group' ? 0 : 26) + (n.children ? 0 : 0);
 
   const tops = top.children;
+  const rootW = Math.ceil(textW(top.label, '600 17px "IBM Plex Sans", system-ui, sans-serif')) + 48, rootH = 44;
+  const outline = mmOutline(box), pos = new Map(), all = [];
+  let W, Ht;
+  if (outline) {
+    // a narrow box gets an indented list that grows downwards, as a two-sided map would only fit as a sliver
+    const IND = 28;
+    let y = PAD + rootH + 12, right = PAD + rootW;
+    pos.set(top, { x: PAD, y: PAD, w: rootW, h: rootH, cx: PAD + rootW / 2, cy: PAD + rootH / 2 });
+    const put = (n, d, parent) => {
+      const w = nodeW(n), x = PAD + (d + 1) * IND;
+      pos.set(n, { x, y, w, h: H, cy: y + H / 2, dir: 1 });
+      all.push({ n, parent });
+      right = Math.max(right, x + w + (n.children && n.children.length ? 18 : 0));
+      y += ROW;
+      vis(n).forEach(c => put(c, d + 1, n));
+    };
+    tops.forEach(c => put(c, 0, top));
+    W = right + PAD; Ht = y - ROW + H + PAD;
+  } else {
   const total = tops.reduce((a, c) => a + leaves(c), 0);
   const right = [], left = [];
   let acc = 0;
@@ -983,24 +1009,24 @@ function drawMindmap(box, m, detail) {
     });
     return { items, width: x - GAPX, rows: row };
   }
-  const rootW = Math.ceil(textW(top.label, '600 17px "IBM Plex Sans", system-ui, sans-serif')) + 48, rootH = 44;
   const R = layoutSide(right, 1), Lf = layoutSide(left, -1);
   const gap0 = 70;
   const halfH = Math.max(R.rows, Lf.rows, 2) * ROW / 2 + PAD;
   const leftExt = Lf.items.length ? Lf.width + gap0 : 0;
   const rightExt = R.items.length ? R.width + gap0 : 0;
   const cx = PAD + leftExt + rootW / 2, cy = halfH;
-  const W = cx + rootW / 2 + rightExt + PAD, Ht = halfH * 2;
+  W = cx + rootW / 2 + rightExt + PAD; Ht = halfH * 2;
 
-  const pos = new Map();
   pos.set(top, { x: cx - rootW / 2, y: cy - rootH / 2, w: rootW, h: rootH, cx, cy });
   for (const it of R.items) { const x = cx + rootW / 2 + gap0 + it.x; pos.set(it.n, { x, y: cy + it.y - H / 2, w: it.w, h: H, cy: cy + it.y, dir: 1 }); }
   for (const it of Lf.items) { const x = cx - rootW / 2 - gap0 - it.x - it.w; pos.set(it.n, { x, y: cy + it.y - H / 2, w: it.w, h: H, cy: cy + it.y, dir: -1 }); }
+  all.push(...R.items, ...Lf.items);
+  }
 
   let edges = '', nodes = '';
-  const all = [...R.items, ...Lf.items];
   for (const it of all) {
     const p = pos.get(it.parent), c = pos.get(it.n), dir = c.dir;
+    if (outline) { edges += `<path class="mm-edge" d="M${p.x + (it.parent === top ? 20 : 14)},${p.y + p.h} V${c.cy} H${c.x}"/>`; continue; }
     const isRoot = it.parent === top;
     let sx = dir > 0 ? p.x + p.w : p.x;
     if (!isRoot && it.parent.children) sx += dir * 14;
@@ -1049,7 +1075,7 @@ function drawMindmap(box, m, detail) {
   svg.addEventListener('click', act);
   box.classList.toggle('pan', box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1);
   svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e); } });
-  return { W, Ht };
+  return { W, Ht, outline };
 }
 // what a definition says beyond the description: nothing when it has the same words or the description starts with all of it, the
 // sentences after an ellipsis when it starts with the description's sentence, else all of it

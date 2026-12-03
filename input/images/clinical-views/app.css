@@ -109,7 +109,7 @@
 .cv .tbtn { border: 1px solid var(--line); background: var(--panel); padding: 4px 10px; border-radius: 3px; cursor: pointer; font-size: 13px; }
 .cv .tbtn:hover { background: var(--bar); }
 .cv .tbtn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; background: var(--panel); }
-.cv .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); }
+.cv .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); container-type: inline-size; }
 .cv table.data { width: 100%; border-collapse: collapse; min-width: 760px; }
 .cv table.data th { text-align: left; font: 600 12px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bar); padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .cv table.data td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -204,6 +204,18 @@
 .cv .stflow div:last-child { border-bottom: none; }
 .cv .stflow code { font-family: var(--mono); font-size: 12px; background: var(--bar); padding: 0 4px; border-radius: 2px; }
 .cv .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; font-size: 13px; margin-top: 12px; max-width: 70ch; }
+@container (max-width: 600px) {
+.cv table.data { min-width: 0; border: none; }
+.cv table.data thead { display: none; }
+.cv table.data tbody, .cv table.data tr, .cv table.data td { display: block; }
+.cv table.data tr { border-bottom: 1px solid var(--line); }
+.cv table.data td { border: none; }
+.cv table.data tr > td + td { padding-top: 0; padding-left: calc(var(--ind, 12px) + 28px); }
+.cv table.data td:has(> .desc:empty) { display: none; }
+.cv table.data td:has(> .cons:empty) { display: none; }
+.cv table.data .desc, .cv table.data .cons { max-width: none; }
+.cv table.data td[data-h]::before { content: attr(data-h); display: block; font: 600 11px var(--font-cond); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+}
 @media (max-width: 860px) {
 .cv .ov { grid-template-columns: minmax(0,1fr); }
 .cv .ex-body { grid-template-columns: minmax(0,1fr); }
