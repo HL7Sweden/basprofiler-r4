@@ -48,7 +48,7 @@
 .cv .models .pick select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; max-width: 60vw; }
 .cv .models .pick.on select { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
 .cv .models small { font-weight: 400; font-family: var(--font-cond); opacity: .85; }
-.cv .sheet { background: var(--panel); border: 1px solid var(--line); border-top: none; box-shadow: var(--shadow); }
+.cv .sheet { background: var(--panel); border: 1px solid var(--line); border-top: none; box-shadow: var(--shadow); container: cv-sheet / inline-size; }
 .cv .titlebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px 10px; border-bottom: 1px solid var(--line); }
 .cv .titlebar h2 { font-size: 18px; display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; min-width: 0; }
 .cv .titlebar .meta { color: var(--muted); font-size: 13px; }
@@ -204,6 +204,9 @@
 .cv .stflow div:last-child { border-bottom: none; }
 .cv .stflow code { font-family: var(--mono); font-size: 12px; background: var(--bar); padding: 0 4px; border-radius: 2px; }
 .cv .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; font-size: 13px; margin-top: 12px; max-width: 70ch; }
+@container cv-sheet (max-width: 640px) {
+.cv .pane { padding: 12px 8px; }
+}
 @container (max-width: 600px) {
 .cv table.data { min-width: 0; border: none; }
 .cv table.data thead { display: none; }
@@ -242,3 +245,5 @@
 .cv [hidden] { display: none !important; }
 .cv-host { contain: inline-size; }
 .cv .side code { white-space: normal; overflow-wrap: anywhere; }
+#tabs-clinical { container: cv-tab / inline-size; }
+@container cv-tab (max-width: 640px) { #tabs-clinical .cv { margin-inline: -13px; } }
