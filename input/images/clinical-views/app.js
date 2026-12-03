@@ -16,7 +16,7 @@ const I18N = {
   en: {
     'type.text': 'Text', 'type.coded': 'Coded text (chosen from a list)', 'type.quantity': 'Quantity with unit', 'type.count': 'Count', 'type.decimal': 'Number', 'type.ratio': 'Ratio',
     'type.date': 'Date', 'type.datetime': 'Date and time', 'type.time': 'Time', 'type.period': 'Period (from - to)', 'type.id': 'Identifier', 'type.bool': 'Yes / no',
-    'type.link': 'Link to another record', 'type.group': 'Group of elements',
+    'type.link': 'Link to another record', 'type.group': 'Group of elements', 'type.sliced': 'Split into named kinds',
     'bind.required': 'Must be from', 'bind.extensible': 'From this list where it has a fitting code', 'bind.preferred': 'Preferably from', 'bind.example': 'For example from',
     'bind.maximum': 'Never outside', 'bind.minimum': 'Must at least support', 'bind.current': 'New records from', 'bind.ui': 'Offered to users from', 'bind.starter': 'Commonly from',
     'bind.component': 'Partly from', 'bind.also': 'Also from', 'bind.when': 'When {0}, {1}',
@@ -32,8 +32,8 @@ const I18N = {
     dataElement: 'Data element',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', expandAll: 'Expand all', collapseAll: 'Collapse all', element1: '{0} element', elementN: '{0} elements', fhirDefinition: 'FHIR definition',
     open: 'Open', close: 'Close', mindmapOf: 'Mind map of {0}',
-    fill: 'Fill with example data', clear: 'Clear example data', formHint: 'mandatory · [min..max] how many times an element may occur', choose: 'Choose...', chooseFrom: 'Choose - {0}',
-    codes: '{0} codes', per: 'per', to: 'to', from: 'from', unit: 'unit', number: 'Number', select: 'Select {0}', amount: 'amount', numerator: 'numerator', denominator: 'denominator',
+    fill: 'Fill with example data', clear: 'Clear example data', noExamples: 'This guide has no example of this profile', formHint: 'mandatory · [min..max] how many times an element may occur', choose: 'Choose...', chooseFrom: 'Choose - {0}',
+    codes: '{0} codes', per: 'per', to: 'to', from: 'from', unit: 'unit', select: 'Select {0}', anyResource: 'any resource', amount: 'amount', numerator: 'numerator', denominator: 'denominator',
     numeratorUnit: 'numerator unit', denominatorUnit: 'denominator unit',
     steps: 'Steps', refOnly: 'reference only', sentAsLink: 'Sent as a link to the existing {0} record, not copied.', readsFirst: 'Reads first: {0}.', statusAfter: 'Status after this step',
     whatSent: 'What is sent',
@@ -45,7 +45,7 @@ const I18N = {
   sv: {
     'type.text': 'Text', 'type.coded': 'Kodad text (väljs från en lista)', 'type.quantity': 'Mängd med enhet', 'type.count': 'Antal', 'type.decimal': 'Tal', 'type.ratio': 'Kvot',
     'type.date': 'Datum', 'type.datetime': 'Datum och tid', 'type.time': 'Tid', 'type.period': 'Period (från - till)', 'type.id': 'Identifierare', 'type.bool': 'Ja / nej',
-    'type.link': 'Länk till en annan post', 'type.group': 'Grupp av element',
+    'type.link': 'Länk till en annan post', 'type.group': 'Grupp av element', 'type.sliced': 'Uppdelad i namngivna sorter',
     'bind.required': 'Måste vara från', 'bind.extensible': 'Från denna lista när den har en passande kod', 'bind.preferred': 'Helst från', 'bind.example': 'Till exempel från',
     'bind.maximum': 'Aldrig utanför', 'bind.minimum': 'Måste minst stödja', 'bind.current': 'Nya poster från', 'bind.ui': 'Erbjuds användare från', 'bind.starter': 'Vanligen från',
     'bind.component': 'Delvis från', 'bind.also': 'Även från', 'bind.when': 'När {0}, {1}',
@@ -61,8 +61,8 @@ const I18N = {
     dataElement: 'Dataelement',
     zoomIn: 'Zooma in', zoomOut: 'Zooma ut', expandAll: 'Expandera alla', collapseAll: 'Fäll ihop alla', element1: '{0} element', elementN: '{0} element', fhirDefinition: 'FHIR-definition',
     open: 'Öppna', close: 'Stäng', mindmapOf: 'Tankekarta över {0}',
-    fill: 'Fyll i med exempeldata', clear: 'Rensa exempeldata', formHint: 'obligatorisk · [min..max] hur många gånger ett element får förekomma', choose: 'Välj...', chooseFrom: 'Välj - {0}',
-    codes: '{0} koder', per: 'per', to: 'till', from: 'från', unit: 'enhet', number: 'Nummer', select: 'Välj {0}', amount: 'mängd', numerator: 'täljare', denominator: 'nämnare',
+    fill: 'Fyll i med exempeldata', clear: 'Rensa exempeldata', noExamples: 'Guiden har inget exempel på den här profilen', formHint: 'obligatorisk · [min..max] hur många gånger ett element får förekomma', choose: 'Välj...', chooseFrom: 'Välj - {0}',
+    codes: '{0} koder', per: 'per', to: 'till', from: 'från', unit: 'enhet', select: 'Välj {0}', anyResource: 'valfri resurs', amount: 'mängd', numerator: 'täljare', denominator: 'nämnare',
     numeratorUnit: 'täljarens enhet', denominatorUnit: 'nämnarens enhet',
     steps: 'Steg', refOnly: 'endast referens', sentAsLink: 'Skickas som en länk till den befintliga posten ({0}), kopieras inte.', readsFirst: 'Läser först: {0}.', statusAfter: 'Status efter detta steg',
     whatSent: 'Vad som skickas',
@@ -74,25 +74,25 @@ const I18N = {
   ru: {
     'type.text': 'Текст', 'type.coded': 'Кодированный текст (выбор из списка)', 'type.quantity': 'Количество с единицей', 'type.count': 'Счётчик', 'type.decimal': 'Число', 'type.ratio': 'Отношение',
     'type.date': 'Дата', 'type.datetime': 'Дата и время', 'type.time': 'Время', 'type.period': 'Период (с - по)', 'type.id': 'Идентификатор', 'type.bool': 'Да / нет',
-    'type.link': 'Ссылка на другую запись', 'type.group': 'Группа элементов',
+    'type.link': 'Ссылка на другую запись', 'type.group': 'Группа элементов', 'type.sliced': 'Разделено на именованные виды',
     'bind.required': 'Должно быть из', 'bind.extensible': 'Из этого списка, если в нём есть подходящий код', 'bind.preferred': 'Предпочтительно из', 'bind.example': 'Например, из',
     'bind.maximum': 'Никогда вне', 'bind.minimum': 'Должно поддерживать как минимум', 'bind.current': 'Новые записи из', 'bind.ui': 'Предлагается пользователям из', 'bind.starter': 'Обычно из',
     'bind.component': 'Частично из', 'bind.also': 'Также из', 'bind.when': 'Когда {0}, {1}',
-    grouping: 'Группировка для удобства чтения', mandatory: 'Обязательный', optional: 'Необязательный', repeats: 'Повторяется', mustSupport: 'Обязательная поддержка',
+    grouping: 'Группировка для удобства чтения', mandatory: 'Обязательный', optional: 'Необязательный', repeats: 'Повторяется', mustSupport: 'Требуется поддержка',
     mustSupportTitle: 'Системы должны уметь отправлять и получать этот элемент',
     'view.overview': 'Обзор', 'view.data': 'Данные', 'view.mindmap': 'Ментальная карта', 'view.form': 'Форма', 'view.exchange': 'Обмен', views: 'Представление', models: 'Клиническая модель',
     keyElements: 'Ключевые элементы', keyTitle: 'Элементы, которые профиль требует, поддерживает или изменяет', allElements: 'Все элементы', allTitle: 'Все элементы, которые допускает профиль',
     elementsShown: 'Показанные элементы', allViews: 'Все клинические представления', otherProfiles: 'Другие профили', profile: 'Профиль', chooseProfile: 'Выберите профиль',
     useCase: 'Сценарий использования - объединяет несколько профилей', experimental: 'экспериментальный',
     concept: 'Понятие', description: 'Описание', purpose: 'Назначение', use: 'Применение', misuse: 'Неправильное применение', rules: 'Правила', keywords: 'Ключевые слова',
-    dataElements: 'элементов данных', mandatoryCount: 'обязательных', mustSupportCount: 'обязательная поддержка', resource: 'Ресурс FHIR', basedOn: 'Основан на', profileVersion: 'Профиль (версия {0})',
+    dataElements: 'элементов данных', mandatoryCount: 'обязательных', mustSupportCount: 'требуется поддержка', resource: 'Ресурс FHIR', basedOn: 'Основан на', profileVersion: 'Профиль (версия {0})',
     specification: 'Спецификация', openIn: 'Открыть в: {0}', examplesFrom: 'Примеры значений из', publisher: 'Издатель', languages: 'Языки', builtFrom: 'Состоит из', dataTypes: 'Типы данных',
     refersTo: 'Ссылается на', example: 'Пример', allowedValues: 'Допустимые значения', showPaths: 'Показать пути FHIR', system: 'Система', dataHint: 'Серые полосы - группы, фиолетовые пунктирные элементы ссылаются на другую запись.',
     dataElement: 'Элемент данных',
     zoomIn: 'Увеличить', zoomOut: 'Уменьшить', expandAll: 'Развернуть все', collapseAll: 'Свернуть все', element1: 'Вложенные элементы ({0})', elementN: 'Вложенные элементы ({0})',
     fhirDefinition: 'Определение FHIR', open: 'Открыть', close: 'Закрыть', mindmapOf: 'Ментальная карта: {0}',
-    fill: 'Заполнить примером', clear: 'Очистить пример', formHint: 'обязательный · [min..max] сколько раз может встречаться элемент', choose: 'Выберите...', chooseFrom: 'Выберите - {0}',
-    codes: 'кодов: {0}', per: 'на', to: 'по', from: 'с', unit: 'единица', number: 'Номер', select: 'Выберите: {0}', amount: 'количество', numerator: 'числитель', denominator: 'знаменатель',
+    fill: 'Заполнить примером', clear: 'Очистить пример', noExamples: 'В руководстве нет примера этого профиля', formHint: 'обязательный · [min..max] сколько раз может встречаться элемент', choose: 'Выберите...', chooseFrom: 'Выберите - {0}',
+    codes: 'кодов: {0}', per: 'на', to: 'по', from: 'с', unit: 'единица', select: 'Выберите: {0}', anyResource: 'любой ресурс', amount: 'количество', numerator: 'числитель', denominator: 'знаменатель',
     numeratorUnit: 'единица числителя', denominatorUnit: 'единица знаменателя',
     steps: 'Шаги', refOnly: 'только ссылка', sentAsLink: 'Передаётся как ссылка на существующую запись ({0}), без копирования.', readsFirst: 'Сначала читает: {0}.', statusAfter: 'Статус после этого шага',
     whatSent: 'Что передаётся',
@@ -104,25 +104,25 @@ const I18N = {
   uz: {
     'type.text': 'Matn', 'type.coded': 'Kodlangan matn (ro‘yxatdan tanlanadi)', 'type.quantity': 'Birlikli miqdor', 'type.count': 'Soni', 'type.decimal': 'Raqam', 'type.ratio': 'Nisbat',
     'type.date': 'Sana', 'type.datetime': 'Sana va vaqt', 'type.time': 'Vaqt', 'type.period': 'Davr (dan - gacha)', 'type.id': 'Identifikator', 'type.bool': 'Ha / yo‘q',
-    'type.link': 'Boshqa yozuvga havola', 'type.group': 'Elementlar guruhi',
+    'type.link': 'Boshqa yozuvga havola', 'type.group': 'Elementlar guruhi', 'type.sliced': 'Nomlangan turlarga boʻlingan',
     'bind.required': 'Quyidagidan bo‘lishi shart', 'bind.extensible': 'Mos kod bo‘lsa, ushbu ro‘yxatdan', 'bind.preferred': 'Afzalroq quyidagidan', 'bind.example': 'Masalan, quyidagidan',
     'bind.maximum': 'Hech qachon tashqarisida emas', 'bind.minimum': 'Kamida qo‘llab-quvvatlashi shart', 'bind.current': 'Yangi yozuvlar quyidagidan', 'bind.ui': 'Foydalanuvchilarga taklif qilinadi',
     'bind.starter': 'Odatda quyidagidan', 'bind.component': 'Qisman quyidagidan', 'bind.also': 'Shuningdek quyidagidan', 'bind.when': '{0} bo‘lsa, {1}',
-    grouping: 'O‘qish qulayligi uchun guruhlash', mandatory: 'Majburiy', optional: 'Ixtiyoriy', repeats: 'Takrorlanadi', mustSupport: 'Qo‘llab-quvvatlash shart',
+    grouping: 'O‘qish qulayligi uchun guruhlash', mandatory: 'Majburiy', optional: 'Ixtiyoriy', repeats: 'Takrorlanadi', mustSupport: 'Majburiy qo‘llab-quvvatlash',
     mustSupportTitle: 'Tizimlar buni yubora va qabul qila olishi kerak',
     'view.overview': 'Umumiy ko‘rinish', 'view.data': 'Ma’lumotlar', 'view.mindmap': 'Aqliy xarita', 'view.form': 'Shakl', 'view.exchange': 'Almashinuv', views: 'Ko‘rinish', models: 'Klinik model',
     keyElements: 'Asosiy elementlar', keyTitle: 'Ushbu profil talab qiladigan, qo‘llab-quvvatlaydigan yoki o‘zgartiradigan elementlar', allElements: 'Barcha elementlar',
     allTitle: 'Ushbu profil ruxsat beradigan barcha elementlar', elementsShown: 'Ko‘rsatilgan elementlar', allViews: 'Barcha klinik ko‘rinishlar', otherProfiles: 'Boshqa profillar',
     profile: 'Profil', chooseProfile: 'Profilni tanlang', useCase: 'Foydalanish holati - bir nechta profilni birlashtiradi', experimental: 'tajribaviy',
     concept: 'Tushuncha', description: 'Tavsif', purpose: 'Maqsad', use: 'Qo‘llanilishi', misuse: 'Noto‘g‘ri qo‘llanilishi', rules: 'Qoidalar', keywords: 'Kalit so‘zlar',
-    dataElements: 'ma’lumot elementi', mandatoryCount: 'majburiy', mustSupportCount: 'qo‘llab-quvvatlash shart', resource: 'FHIR resursi', basedOn: 'Asosi', profileVersion: 'Profil (versiya {0})',
+    dataElements: 'ma’lumot elementi', mandatoryCount: 'majburiy', mustSupportCount: 'majburiy qo‘llab-quvvatlash', resource: 'FHIR resursi', basedOn: 'Asosi', profileVersion: 'Profil (versiya {0})',
     specification: 'Spetsifikatsiya', openIn: '{0} da ochish', examplesFrom: 'Namuna qiymatlar manbai', publisher: 'Nashr etuvchi', languages: 'Tillar', builtFrom: 'Tarkibi', dataTypes: 'Ma’lumot turlari',
-    refersTo: 'Havola', example: 'Namuna', allowedValues: 'Ruxsat etilgan qiymatlar', showPaths: 'FHIR yo‘llarini ko‘rsatish', system: 'Tizim',
+    refersTo: 'Havola', example: 'Misol', allowedValues: 'Ruxsat etilgan qiymatlar', showPaths: 'FHIR yo‘llarini ko‘rsatish', system: 'Tizim',
     dataHint: 'Kulrang qatorlar - guruhlar, binafsha uzuq chiziqli elementlar boshqa yozuvga havola qiladi.', dataElement: 'Ma’lumot elementi',
     zoomIn: 'Kattalashtirish', zoomOut: 'Kichiklashtirish', expandAll: 'Hammasini yoyish', collapseAll: 'Hammasini yig‘ish', element1: '{0} ta element', elementN: '{0} ta element',
     fhirDefinition: 'FHIR ta’rifi', open: 'Ochish', close: 'Yopish', mindmapOf: '{0} aqliy xaritasi',
-    fill: 'Namuna ma’lumotlar bilan to‘ldirish', clear: 'Namuna ma’lumotlarni tozalash', formHint: 'majburiy · [min..max] element necha marta uchrashi mumkin', choose: 'Tanlang...',
-    chooseFrom: 'Tanlang - {0}', codes: '{0} ta kod', per: 'ga', to: 'gacha', from: 'dan', unit: 'birlik', number: 'Raqam', select: '{0} ni tanlang', amount: 'miqdor', numerator: 'surat',
+    fill: 'Namuna ma’lumotlar bilan to‘ldirish', clear: 'Namuna ma’lumotlarni tozalash', noExamples: 'Qo‘llanmada bu profilga misol yo‘q', formHint: 'majburiy · [min..max] element necha marta uchrashi mumkin', choose: 'Tanlang...',
+    chooseFrom: 'Tanlang - {0}', codes: '{0} ta kod', per: 'ga', to: 'gacha', from: 'dan', unit: 'birlik', select: '{0} ni tanlang', anyResource: 'istalgan resurs', amount: 'miqdor', numerator: 'surat',
     denominator: 'maxraj', numeratorUnit: 'surat birligi', denominatorUnit: 'maxraj birligi',
     steps: 'Bosqichlar', refOnly: 'faqat havola', sentAsLink: 'Mavjud yozuvga ({0}) havola sifatida yuboriladi, nusxalanmaydi.', readsFirst: 'Avval o‘qiydi: {0}.',
     statusAfter: 'Ushbu bosqichdan keyingi holat', whatSent: 'Nima yuboriladi',
@@ -130,14 +130,467 @@ const I18N = {
     intro: 'Ushbu profillar almashadigan ma’lumotlar: har biri uchun umumiy ko‘rinish, ma’lumotlar jadvali, aqliy xarita va shakl.', built: 'yig‘ilgan',
     tab: 'Klinik ko‘rinish', heading: 'Klinik ko‘rinish', profileIntro: 'Ushbu profil elementlari klinitsistlar ko‘rganidek: ma’lumotlar jadvali, aqliy xarita va shakl.',
     'value.Range': 'Oraliq', 'value.Minimum': 'Kamida', 'value.Maximum': 'Ko‘pi bilan', 'value.Rule': 'Qoida', 'value.Fixed': 'Belgilangan', 'value.Unit': 'Birlik'
+  },
+  cs: {
+    'type.text': 'Text', 'type.coded': 'Kódovaný text (výběr ze seznamu)', 'type.quantity': 'Množství s jednotkou', 'type.count': 'Počet', 'type.decimal': 'Číslo',
+    'type.ratio': 'Poměr', 'type.date': 'Datum', 'type.datetime': 'Datum a čas', 'type.time': 'Čas', 'type.period': 'Období (od - do)', 'type.id': 'Identifikátor',
+    'type.bool': 'Ano / ne', 'type.link': 'Odkaz na jiný záznam', 'type.group': 'Skupina prvků', 'type.sliced': 'Rozděleno na pojmenované druhy', 'bind.required': 'Musí být z číselníku',
+    'bind.extensible': 'Z tohoto číselníku, pokud obsahuje vhodný kód', 'bind.preferred': 'Přednostně z číselníku', 'bind.example': 'Například z číselníku',
+    'bind.maximum': 'Nikdy mimo číselník', 'bind.minimum': 'Musí podporovat alespoň číselník', 'bind.current': 'Nové záznamy z číselníku',
+    'bind.ui': 'Uživatelům se nabízí z číselníku', 'bind.starter': 'Obvykle z číselníku', 'bind.component': 'Částečně z číselníku', 'bind.also': 'Také z číselníku',
+    'bind.when': 'Pokud {0}, {1}', grouping: 'Seskupení pro přehlednost', mandatory: 'Povinný', optional: 'Volitelný', repeats: 'Opakovatelný', mustSupport: 'Musí být podporováno',
+    mustSupportTitle: 'Systémy musí umět tento prvek odesílat a přijímat', 'view.overview': 'Přehled', 'view.data': 'Data', 'view.mindmap': 'Myšlenková mapa',
+    'view.form': 'Formulář', 'view.exchange': 'Výměna', views: 'Zobrazení', models: 'Klinický model', keyElements: 'Klíčové prvky',
+    keyTitle: 'Prvky, které profil vyžaduje, podporuje nebo mění', allElements: 'Všechny prvky', allTitle: 'Všechny prvky, které profil povoluje', elementsShown: 'Zobrazené prvky',
+    allViews: 'Všechny klinické pohledy', otherProfiles: 'Další profily', profile: 'Profil', chooseProfile: 'Vyberte profil', useCase: 'Případ užití - kombinuje několik profilů',
+    experimental: 'experimentální', concept: 'Pojem', description: 'Popis', purpose: 'Účel', use: 'Použití', misuse: 'Nesprávné použití', rules: 'Pravidla',
+    keywords: 'Klíčová slova', dataElements: 'datové prvky', mandatoryCount: 'povinné', mustSupportCount: 'musí být podporováno', resource: 'Zdroj FHIR', basedOn: 'Vychází z',
+    profileVersion: 'Profil (verze {0})', specification: 'Specifikace', openIn: 'Otevřít v příručce {0}', examplesFrom: 'Zdroj ukázkových hodnot', publisher: 'Vydavatel',
+    languages: 'Jazyky', builtFrom: 'Sestaveno z', dataTypes: 'Datové typy', refersTo: 'Odkazuje na', example: 'Příklad', allowedValues: 'Povolené hodnoty',
+    showPaths: 'Zobrazit cesty FHIR', system: 'Systém', dataHint: 'Šedé pruhy jsou skupiny, fialové čárkované položky odkazují na jiný záznam.', dataElement: 'Datový prvek',
+    zoomIn: 'Přiblížit', zoomOut: 'Oddálit', expandAll: 'Rozbalit vše', collapseAll: 'Sbalit vše', element1: 'Vnořené prvky ({0})', elementN: 'Vnořené prvky ({0})',
+    fhirDefinition: 'Definice FHIR', open: 'Otevřít', close: 'Zavřít', mindmapOf: 'Myšlenková mapa: {0}', fill: 'Vyplnit ukázkovými daty', clear: 'Vymazat ukázková data', noExamples: 'Příručka neobsahuje žádný příklad tohoto profilu',
+    formHint: 'povinný · [min..max] kolikrát se prvek smí vyskytnout', choose: 'Vyberte...', chooseFrom: 'Vyberte - {0}', codes: 'počet kódů: {0}', per: 'na', to: 'do', from: 'od',
+    unit: 'jednotka', select: 'Vyberte: {0}', anyResource: 'libovolný zdroj', amount: 'množství', numerator: 'čitatel', denominator: 'jmenovatel',
+    numeratorUnit: 'jednotka čitatele', denominatorUnit: 'jednotka jmenovatele', steps: 'Kroky', refOnly: 'pouze odkaz',
+    sentAsLink: 'Odesílá se jako odkaz na existující záznam ({0}), nekopíruje se.', readsFirst: 'Nejprve načte: {0}.', statusAfter: 'Stav po tomto kroku',
+    whatSent: 'Co se odesílá', pageTitle: 'Klinické pohledy: {0}', 'status.draft': 'návrh', 'status.active': 'aktivní', 'status.retired': 'vyřazený', 'status.unknown': 'neznámý',
+    intro: 'Data, která si tyto profily vyměňují: u každého přehled, datová tabulka, myšlenková mapa a náhled formuláře.', built: 'sestaveno', tab: 'Klinický pohled',
+    heading: 'Klinický pohled', profileIntro: 'Prvky tohoto profilu tak, jak je vidí zdravotníci: datová tabulka, myšlenková mapa a náhled formuláře.', 'value.Range': 'Rozsah',
+    'value.Minimum': 'Nejméně', 'value.Maximum': 'Nejvýše', 'value.Rule': 'Pravidlo', 'value.Fixed': 'Pevná hodnota', 'value.Unit': 'Jednotka'
+  },
+  de: {
+    'type.text': 'Text', 'type.coded': 'Codierter Text (aus einer Liste gewählt)', 'type.quantity': 'Menge mit Einheit', 'type.count': 'Anzahl', 'type.decimal': 'Zahl',
+    'type.ratio': 'Verhältnis', 'type.date': 'Datum', 'type.datetime': 'Datum und Uhrzeit', 'type.time': 'Uhrzeit', 'type.period': 'Zeitraum (von - bis)',
+    'type.id': 'Identifikator', 'type.bool': 'Ja / Nein', 'type.link': 'Verweis auf einen anderen Datensatz', 'type.group': 'Gruppe von Elementen', 'type.sliced': 'In benannte Arten unterteilt', 'bind.required': 'Zwingend aus',
+    'bind.extensible': 'Aus dieser Liste, sofern sie einen passenden Code enthält', 'bind.preferred': 'Vorzugsweise aus', 'bind.example': 'Zum Beispiel aus',
+    'bind.maximum': 'Niemals außerhalb von', 'bind.minimum': 'Muss mindestens unterstützen', 'bind.current': 'Neue Datensätze aus', 'bind.ui': 'Zur Auswahl angeboten aus',
+    'bind.starter': 'Üblicherweise aus', 'bind.component': 'Teilweise aus', 'bind.also': 'Auch aus', 'bind.when': 'Wenn {0}, {1}', grouping: 'Gruppierung zur besseren Lesbarkeit',
+    mandatory: 'Pflicht', optional: 'Optional', repeats: 'Wiederholbar', mustSupport: 'Must Support', mustSupportTitle: 'Systeme müssen dies senden und empfangen können',
+    'view.overview': 'Übersicht', 'view.data': 'Daten', 'view.mindmap': 'Mindmap', 'view.form': 'Formular', 'view.exchange': 'Austausch', views: 'Ansicht',
+    models: 'Klinisches Modell', keyElements: 'Kernelemente', keyTitle: 'Die Elemente, die dieses Profil fordert, unterstützt oder ändert', allElements: 'Alle Elemente',
+    allTitle: 'Alle Elemente, die dieses Profil erlaubt', elementsShown: 'Angezeigte Elemente', allViews: 'Alle klinischen Ansichten', otherProfiles: 'Weitere Profile',
+    profile: 'Profil', chooseProfile: 'Profil auswählen', useCase: 'Anwendungsfall - kombiniert mehrere Profile', experimental: 'experimentell', concept: 'Konzept',
+    description: 'Beschreibung', purpose: 'Zweck', use: 'Verwendung', misuse: 'Falsche Verwendung', rules: 'Regeln', keywords: 'Schlüsselwörter', dataElements: 'Datenelemente',
+    mandatoryCount: 'verpflichtend', mustSupportCount: 'Must Support', resource: 'FHIR-Ressource', basedOn: 'Basiert auf', profileVersion: 'Profil (Version {0})',
+    specification: 'Spezifikation', openIn: 'In {0} öffnen', examplesFrom: 'Beispielwerte aus', publisher: 'Herausgeber', languages: 'Sprachen', builtFrom: 'Aufgebaut aus',
+    dataTypes: 'Datentypen', refersTo: 'Verweist auf', example: 'Beispiel', allowedValues: 'Erlaubte Werte', showPaths: 'FHIR-Pfade anzeigen', system: 'System',
+    dataHint: 'Graue Balken sind Gruppen, lila gestrichelte Elemente verweisen auf einen anderen Datensatz.', dataElement: 'Datenelement', zoomIn: 'Vergrößern',
+    zoomOut: 'Verkleinern', expandAll: 'Alle aufklappen', collapseAll: 'Alle zuklappen', element1: '{0} Element', elementN: '{0} Elemente', fhirDefinition: 'FHIR-Definition',
+    open: 'Öffnen', close: 'Schließen', mindmapOf: 'Mindmap von {0}', fill: 'Mit Beispieldaten füllen', clear: 'Beispieldaten löschen', noExamples: 'Der Leitfaden enthält kein Beispiel für dieses Profil',
+    formHint: 'Pflicht · [min..max] wie oft ein Element vorkommen darf', choose: 'Auswählen...', chooseFrom: 'Auswählen - {0}', codes: '{0} Codes', per: 'pro', to: 'bis',
+    from: 'von', unit: 'Einheit', select: '{0} auswählen', anyResource: 'beliebige Ressource', amount: 'Menge', numerator: 'Zähler', denominator: 'Nenner',
+    numeratorUnit: 'Einheit des Zählers', denominatorUnit: 'Einheit des Nenners', steps: 'Schritte', refOnly: 'nur Referenz',
+    sentAsLink: 'Wird als Verweis auf den vorhandenen Datensatz ({0}) gesendet, nicht kopiert.', readsFirst: 'Liest zuerst: {0}.', statusAfter: 'Status nach diesem Schritt',
+    whatSent: 'Was gesendet wird', pageTitle: 'Klinische Ansichten für {0}', 'status.draft': 'Entwurf', 'status.active': 'aktiv', 'status.retired': 'zurückgezogen',
+    'status.unknown': 'unbekannt', intro: 'Die Daten, die diese Profile austauschen: für jedes eine Übersicht, eine Datentabelle, eine Mindmap und eine Formularvorschau.',
+    built: 'erstellt', tab: 'Klinische Ansicht', heading: 'Klinische Ansicht',
+    profileIntro: 'Die Elemente dieses Profils aus klinischer Sicht: eine Datentabelle, eine Mindmap und eine Formularvorschau.', 'value.Range': 'Bereich',
+    'value.Minimum': 'Mindestens', 'value.Maximum': 'Höchstens', 'value.Rule': 'Regel', 'value.Fixed': 'Festgelegt', 'value.Unit': 'Einheit'
+  },
+  es: {
+    'type.text': 'Texto', 'type.coded': 'Texto codificado (elegido de una lista)', 'type.quantity': 'Cantidad con unidad', 'type.count': 'Recuento', 'type.decimal': 'Número',
+    'type.ratio': 'Razón', 'type.date': 'Fecha', 'type.datetime': 'Fecha y hora', 'type.time': 'Hora', 'type.period': 'Período (desde - hasta)', 'type.id': 'Identificador',
+    'type.bool': 'Sí / no', 'type.link': 'Enlace a otro registro', 'type.group': 'Grupo de elementos', 'type.sliced': 'Dividido en tipos con nombre', 'bind.required': 'Debe proceder de',
+    'bind.extensible': 'De esta lista cuando tenga un código adecuado', 'bind.preferred': 'Preferentemente de', 'bind.example': 'Por ejemplo, de', 'bind.maximum': 'Nunca fuera de',
+    'bind.minimum': 'Debe admitir al menos', 'bind.current': 'Registros nuevos de', 'bind.ui': 'Se ofrece a los usuarios desde', 'bind.starter': 'Habitualmente de',
+    'bind.component': 'En parte de', 'bind.also': 'También de', 'bind.when': 'Cuando {0}, {1}', grouping: 'Agrupación para facilitar la lectura', mandatory: 'Obligatorio',
+    optional: 'Opcional', repeats: 'Se repite', mustSupport: 'Must Support', mustSupportTitle: 'Los sistemas deben poder enviar y recibir este elemento',
+    'view.overview': 'Resumen', 'view.data': 'Datos', 'view.mindmap': 'Mapa mental', 'view.form': 'Formulario', 'view.exchange': 'Intercambio', views: 'Vista',
+    models: 'Modelo clínico', keyElements: 'Elementos clave', keyTitle: 'Los elementos que este perfil exige, admite o modifica', allElements: 'Todos los elementos',
+    allTitle: 'Todos los elementos que permite este perfil', elementsShown: 'Elementos mostrados', allViews: 'Todas las vistas clínicas', otherProfiles: 'Otros perfiles',
+    profile: 'Perfil', chooseProfile: 'Elija un perfil', useCase: 'Caso de uso - combina varios perfiles', experimental: 'experimental', concept: 'Concepto',
+    description: 'Descripción', purpose: 'Propósito', use: 'Uso', misuse: 'Uso indebido', rules: 'Reglas', keywords: 'Palabras clave', dataElements: 'elementos de datos',
+    mandatoryCount: 'obligatorios', mustSupportCount: 'Must Support', resource: 'Recurso FHIR', basedOn: 'Basado en', profileVersion: 'Perfil (versión {0})',
+    specification: 'Especificación', openIn: 'Abrir en {0}', examplesFrom: 'Valores de ejemplo de', publisher: 'Editor', languages: 'Idiomas', builtFrom: 'Compuesto por',
+    dataTypes: 'Tipos de datos', refersTo: 'Hace referencia a', example: 'Ejemplo', allowedValues: 'Valores permitidos', showPaths: 'Mostrar rutas FHIR', system: 'Sistema',
+    dataHint: 'Las barras grises son grupos, los elementos morados con línea discontinua enlazan con otro registro.', dataElement: 'Elemento de datos', zoomIn: 'Acercar',
+    zoomOut: 'Alejar', expandAll: 'Expandir todo', collapseAll: 'Contraer todo', element1: '{0} elemento', elementN: '{0} elementos', fhirDefinition: 'Definición FHIR',
+    open: 'Abrir', close: 'Cerrar', mindmapOf: 'Mapa mental de {0}', fill: 'Rellenar con datos de ejemplo', clear: 'Borrar datos de ejemplo', noExamples: 'La guía no incluye ningún ejemplo de este perfil',
+    formHint: 'obligatorio · [min..max] cuántas veces puede aparecer un elemento', choose: 'Elija...', chooseFrom: 'Elija - {0}', codes: '{0} códigos', per: 'por', to: 'hasta',
+    from: 'desde', unit: 'unidad', select: 'Seleccione {0}', anyResource: 'cualquier recurso', amount: 'valor', numerator: 'numerador', denominator: 'denominador',
+    numeratorUnit: 'unidad del numerador', denominatorUnit: 'unidad del denominador', steps: 'Pasos', refOnly: 'solo referencia',
+    sentAsLink: 'Se envía como enlace al registro existente ({0}), sin copiarlo.', readsFirst: 'Lee primero: {0}.', statusAfter: 'Estado tras este paso', whatSent: 'Qué se envía',
+    pageTitle: 'Vistas clínicas de {0}', 'status.draft': 'borrador', 'status.active': 'activo', 'status.retired': 'retirado', 'status.unknown': 'desconocido',
+    intro: 'Los datos que intercambian estos perfiles: un resumen, una tabla de datos, un mapa mental y un formulario de cada uno.', built: 'generado el', tab: 'Vista clínica',
+    heading: 'Vista clínica', profileIntro: 'Los elementos de este perfil tal como los ven los profesionales clínicos: una tabla de datos, un mapa mental y un formulario.',
+    'value.Range': 'Intervalo', 'value.Minimum': 'Mínimo', 'value.Maximum': 'Máximo', 'value.Rule': 'Regla', 'value.Fixed': 'Fijo', 'value.Unit': 'Unidad'
+  },
+  fi: {
+    'type.text': 'Teksti', 'type.coded': 'Koodattu teksti (valitaan luettelosta)', 'type.quantity': 'Määrä ja yksikkö', 'type.count': 'Lukumäärä', 'type.decimal': 'Luku',
+    'type.ratio': 'Suhde', 'type.date': 'Päivämäärä', 'type.datetime': 'Päivämäärä ja kellonaika', 'type.time': 'Kellonaika', 'type.period': 'Ajanjakso (alku - loppu)',
+    'type.id': 'Tunniste', 'type.bool': 'Kyllä / ei', 'type.link': 'Linkki toiseen tietueeseen', 'type.group': 'Elementtiryhmä', 'type.sliced': 'Jaettu nimettyihin lajeihin', 'bind.required': 'Oltava koodistosta',
+    'bind.extensible': 'Tästä koodistosta, jos siinä on sopiva koodi', 'bind.preferred': 'Ensisijaisesti koodistosta', 'bind.example': 'Esimerkiksi koodistosta',
+    'bind.maximum': 'Ei koskaan koodiston ulkopuolelta', 'bind.minimum': 'Tuettava vähintään koodistoa', 'bind.current': 'Uudet tietueet koodistosta',
+    'bind.ui': 'Käyttäjille tarjotaan koodistosta', 'bind.starter': 'Yleensä koodistosta', 'bind.component': 'Osittain koodistosta', 'bind.also': 'Myös koodistosta',
+    'bind.when': 'Kun {0}, {1}', grouping: 'Ryhmittely luettavuuden vuoksi', mandatory: 'Pakollinen', optional: 'Valinnainen', repeats: 'Toistuva', mustSupport: 'Tuettava',
+    mustSupportTitle: 'Järjestelmien on pystyttävä lähettämään ja vastaanottamaan tämä tieto', 'view.overview': 'Yleiskatsaus', 'view.data': 'Tiedot',
+    'view.mindmap': 'Miellekartta', 'view.form': 'Lomake', 'view.exchange': 'Tiedonvaihto', views: 'Näkymä', models: 'Kliininen malli', keyElements: 'Keskeiset elementit',
+    keyTitle: 'Elementit, joita profiili vaatii, tukee tai muuttaa', allElements: 'Kaikki elementit', allTitle: 'Kaikki elementit, jotka profiili sallii',
+    elementsShown: 'Näytettävät elementit', allViews: 'Kaikki kliiniset näkymät', otherProfiles: 'Muut profiilit', profile: 'Profiili', chooseProfile: 'Valitse profiili',
+    useCase: 'Käyttötapaus - yhdistää useita profiileja', experimental: 'kokeellinen', concept: 'Käsite', description: 'Kuvaus', purpose: 'Tarkoitus', use: 'Käyttö',
+    misuse: 'Virheellinen käyttö', rules: 'Säännöt', keywords: 'Avainsanat', dataElements: 'tietoelementit', mandatoryCount: 'pakolliset', mustSupportCount: 'tuettavat',
+    resource: 'FHIR-resurssi', basedOn: 'Perustuu', profileVersion: 'Profiili (versio {0})', specification: 'Määrittely', openIn: 'Avaa oppaassa {0}',
+    examplesFrom: 'Esimerkkiarvojen lähde', publisher: 'Julkaisija', languages: 'Kielet', builtFrom: 'Osat', dataTypes: 'Tietotyypit', refersTo: 'Viittaa kohteeseen',
+    example: 'Esimerkki', allowedValues: 'Sallitut arvot', showPaths: 'Näytä FHIR-polut', system: 'Järjestelmä',
+    dataHint: 'Harmaat palkit ovat ryhmiä, violetilla katkoviivalla merkityt kohdat linkittävät toiseen tietueeseen.', dataElement: 'Tietoelementti', zoomIn: 'Lähennä',
+    zoomOut: 'Loitonna', expandAll: 'Laajenna kaikki', collapseAll: 'Supista kaikki', element1: '{0} elementti', elementN: '{0} elementtiä', fhirDefinition: 'FHIR-määritelmä',
+    open: 'Avaa', close: 'Sulje', mindmapOf: 'Miellekartta: {0}', fill: 'Täytä esimerkkitiedoilla', clear: 'Tyhjennä esimerkkitiedot', noExamples: 'Oppaassa ei ole esimerkkiä tästä profiilista',
+    formHint: 'pakollinen · [min..max] kuinka monta kertaa elementti voi esiintyä', choose: 'Valitse...', chooseFrom: 'Valitse - {0}', codes: 'koodeja: {0}', per: 'per',
+    to: 'loppu', from: 'alku', unit: 'yksikkö', select: 'Valitse: {0}', anyResource: 'mikä tahansa resurssi', amount: 'määrä', numerator: 'osoittaja', denominator: 'nimittäjä',
+    numeratorUnit: 'osoittajan yksikkö', denominatorUnit: 'nimittäjän yksikkö', steps: 'Vaiheet', refOnly: 'vain viittaus',
+    sentAsLink: 'Lähetetään linkkinä olemassa olevaan tietueeseen ({0}), ei kopiona.', readsFirst: 'Lukee ensin: {0}.', statusAfter: 'Tila tämän vaiheen jälkeen',
+    whatSent: 'Mitä lähetetään', pageTitle: 'Kliiniset näkymät: {0}', 'status.draft': 'luonnos', 'status.active': 'voimassa', 'status.retired': 'poistettu käytöstä',
+    'status.unknown': 'tuntematon', intro: 'Tiedot, joita nämä profiilit välittävät: kustakin yleiskatsaus, tietotaulukko, miellekartta ja lomake.', built: 'koottu',
+    tab: 'Kliininen näkymä', heading: 'Kliininen näkymä', profileIntro: 'Profiilin elementit sellaisina kuin kliinikot ne näkevät: tietotaulukko, miellekartta ja lomake.',
+    'value.Range': 'Vaihteluväli', 'value.Minimum': 'Vähintään', 'value.Maximum': 'Enintään', 'value.Rule': 'Sääntö', 'value.Fixed': 'Kiinteä', 'value.Unit': 'Yksikkö'
+  },
+  fr: {
+    'type.text': 'Texte', 'type.coded': 'Texte codé (choisi dans une liste)', 'type.quantity': 'Quantité avec unité', 'type.count': 'Nombre entier', 'type.decimal': 'Nombre',
+    'type.ratio': 'Rapport', 'type.date': 'Date', 'type.datetime': 'Date et heure', 'type.time': 'Heure', 'type.period': 'Période (du - au)', 'type.id': 'Identifiant',
+    'type.bool': 'Oui / non', 'type.link': 'Lien vers un autre enregistrement', 'type.group': 'Groupe d\'éléments', 'type.sliced': 'Divisé en types nommés', 'bind.required': 'Doit être issu de',
+    'bind.extensible': 'Issu de cette liste si elle contient un code adapté', 'bind.preferred': 'De préférence issu de', 'bind.example': 'Par exemple issu de',
+    'bind.maximum': 'Jamais en dehors de', 'bind.minimum': 'Doit au moins prendre en charge', 'bind.current': 'Nouveaux enregistrements issus de',
+    'bind.ui': 'Proposé aux utilisateurs à partir de', 'bind.starter': 'Généralement issu de', 'bind.component': 'En partie issu de', 'bind.also': 'Également issu de',
+    'bind.when': 'Si {0}, {1}', grouping: 'Regroupement pour la lisibilité', mandatory: 'Obligatoire', optional: 'Facultatif', repeats: 'Répétable', mustSupport: 'Must-Support',
+    mustSupportTitle: 'Les systèmes doivent pouvoir envoyer et recevoir cet élément', 'view.overview': 'Aperçu', 'view.data': 'Données', 'view.mindmap': 'Carte mentale',
+    'view.form': 'Formulaire', 'view.exchange': 'Échange', views: 'Vue', models: 'Modèle clinique', keyElements: 'Éléments clés',
+    keyTitle: 'Les éléments que ce profil exige, prend en charge ou modifie', allElements: 'Tous les éléments', allTitle: 'Tous les éléments autorisés par ce profil',
+    elementsShown: 'Éléments affichés', allViews: 'Toutes les vues cliniques', otherProfiles: 'Autres profils', profile: 'Profil', chooseProfile: 'Choisir un profil',
+    useCase: 'Cas d\'usage - combine plusieurs profils', experimental: 'expérimental', concept: 'Concept', description: 'Description', purpose: 'Objectif', use: 'Utilisation',
+    misuse: 'Mauvaise utilisation', rules: 'Règles', keywords: 'Mots-clés', dataElements: 'éléments de données', mandatoryCount: 'obligatoires', mustSupportCount: 'Must-Support',
+    resource: 'Ressource FHIR', basedOn: 'Basé sur', profileVersion: 'Profil (version {0})', specification: 'Spécification', openIn: 'Ouvrir dans {0}',
+    examplesFrom: 'Exemples de valeurs issus de', publisher: 'Éditeur', languages: 'Langues', builtFrom: 'Composé de', dataTypes: 'Types de données', refersTo: 'Fait référence à',
+    example: 'Exemple', allowedValues: 'Valeurs autorisées', showPaths: 'Afficher les chemins FHIR', system: 'Système',
+    dataHint: 'Les barres grises sont des groupes, les éléments violets en pointillés renvoient à un autre enregistrement.', dataElement: 'Élément de données',
+    zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière', expandAll: 'Tout développer', collapseAll: 'Tout réduire', element1: '{0} élément', elementN: '{0} éléments',
+    fhirDefinition: 'Définition FHIR', open: 'Ouvrir', close: 'Fermer', mindmapOf: 'Carte mentale de {0}', fill: 'Remplir avec des données d\'exemple',
+    clear: 'Effacer les données d\'exemple', noExamples: 'Le guide ne contient aucun exemple de ce profil', formHint: 'obligatoire · [min..max] nombre de fois qu\'un élément peut apparaître', choose: 'Choisir...', chooseFrom: 'Choisir - {0}',
+    codes: '{0} codes', per: 'par', to: 'au', from: 'du', unit: 'unité', select: 'Sélectionner {0}', anyResource: 'n\'importe quelle ressource', amount: 'valeur',
+    numerator: 'numérateur', denominator: 'dénominateur', numeratorUnit: 'unité du numérateur', denominatorUnit: 'unité du dénominateur', steps: 'Étapes',
+    refOnly: 'référence uniquement', sentAsLink: 'Envoyé sous forme de lien vers l\'enregistrement existant ({0}), sans copie.', readsFirst: 'Lit d\'abord : {0}.',
+    statusAfter: 'Statut après cette étape', whatSent: 'Ce qui est envoyé', pageTitle: 'Vues cliniques de {0}', 'status.draft': 'brouillon', 'status.active': 'actif',
+    'status.retired': 'retiré', 'status.unknown': 'inconnu',
+    intro: 'Les données échangées par ces profils : pour chacun, un aperçu, un tableau de données, une carte mentale et un formulaire.', built: 'généré le', tab: 'Vue clinique',
+    heading: 'Vue clinique', profileIntro: 'Les éléments de ce profil tels que les cliniciens les voient : un tableau de données, une carte mentale et un formulaire.',
+    'value.Range': 'Plage', 'value.Minimum': 'Minimum', 'value.Maximum': 'Maximum', 'value.Rule': 'Règle', 'value.Fixed': 'Fixe', 'value.Unit': 'Unité'
+  },
+  it: {
+    'type.text': 'Testo', 'type.coded': 'Testo codificato (scelto da un elenco)', 'type.quantity': 'Quantità con unità', 'type.count': 'Conteggio', 'type.decimal': 'Numero',
+    'type.ratio': 'Rapporto', 'type.date': 'Data', 'type.datetime': 'Data e ora', 'type.time': 'Ora', 'type.period': 'Periodo (da - a)', 'type.id': 'Identificativo',
+    'type.bool': 'Sì / no', 'type.link': 'Collegamento a un altro record', 'type.group': 'Gruppo di elementi', 'type.sliced': 'Suddiviso in tipi con nome', 'bind.required': 'Deve provenire da',
+    'bind.extensible': 'Da questo elenco quando contiene un codice adatto', 'bind.preferred': 'Preferibilmente da', 'bind.example': 'Ad esempio da',
+    'bind.maximum': 'Mai al di fuori di', 'bind.minimum': 'Deve supportare almeno', 'bind.current': 'Nuovi record da', 'bind.ui': 'Proposto agli utenti da',
+    'bind.starter': 'Di solito da', 'bind.component': 'In parte da', 'bind.also': 'Anche da', 'bind.when': 'Se {0}, {1}', grouping: 'Raggruppamento per la leggibilità',
+    mandatory: 'Obbligatorio', optional: 'Facoltativo', repeats: 'Ripetibile', mustSupport: 'Must Support',
+    mustSupportTitle: 'I sistemi devono essere in grado di inviare e ricevere questo elemento', 'view.overview': 'Panoramica', 'view.data': 'Dati', 'view.mindmap': 'Mappa mentale',
+    'view.form': 'Modulo', 'view.exchange': 'Scambio', views: 'Vista', models: 'Modello clinico', keyElements: 'Elementi chiave',
+    keyTitle: 'Gli elementi che questo profilo richiede, supporta o modifica', allElements: 'Tutti gli elementi', allTitle: 'Tutti gli elementi ammessi da questo profilo',
+    elementsShown: 'Elementi mostrati', allViews: 'Tutte le viste cliniche', otherProfiles: 'Altri profili', profile: 'Profilo', chooseProfile: 'Scegli un profilo',
+    useCase: 'Caso d\'uso - combina più profili', experimental: 'sperimentale', concept: 'Concetto', description: 'Descrizione', purpose: 'Scopo', use: 'Uso',
+    misuse: 'Uso improprio', rules: 'Regole', keywords: 'Parole chiave', dataElements: 'elementi dati', mandatoryCount: 'obbligatori', mustSupportCount: 'Must Support',
+    resource: 'Risorsa FHIR', basedOn: 'Basato su', profileVersion: 'Profilo (versione {0})', specification: 'Specifica', openIn: 'Apri in {0}',
+    examplesFrom: 'Valori di esempio da', publisher: 'Editore', languages: 'Lingue', builtFrom: 'Composto da', dataTypes: 'Tipi di dati', refersTo: 'Fa riferimento a',
+    example: 'Esempio', allowedValues: 'Valori ammessi', showPaths: 'Mostra percorsi FHIR', system: 'Sistema',
+    dataHint: 'Le barre grigie sono gruppi, gli elementi viola tratteggiati rimandano a un altro record.', dataElement: 'Elemento dati', zoomIn: 'Ingrandisci', zoomOut: 'Riduci',
+    expandAll: 'Espandi tutto', collapseAll: 'Comprimi tutto', element1: '{0} elemento', elementN: '{0} elementi', fhirDefinition: 'Definizione FHIR', open: 'Apri',
+    close: 'Chiudi', mindmapOf: 'Mappa mentale di {0}', fill: 'Compila con dati di esempio', clear: 'Cancella dati di esempio', noExamples: 'La guida non contiene esempi di questo profilo',
+    formHint: 'obbligatorio · [min..max] quante volte un elemento può comparire', choose: 'Scegli...', chooseFrom: 'Scegli - {0}', codes: '{0} codici', per: 'per', to: 'a',
+    from: 'da', unit: 'unità', select: 'Seleziona {0}', anyResource: 'qualsiasi risorsa', amount: 'valore', numerator: 'numeratore', denominator: 'denominatore',
+    numeratorUnit: 'unità del numeratore', denominatorUnit: 'unità del denominatore', steps: 'Passaggi', refOnly: 'solo riferimento',
+    sentAsLink: 'Inviato come collegamento al record esistente ({0}), senza copiarlo.', readsFirst: 'Legge prima: {0}.', statusAfter: 'Stato dopo questo passaggio',
+    whatSent: 'Cosa viene inviato', pageTitle: 'Viste cliniche di {0}', 'status.draft': 'bozza', 'status.active': 'attivo', 'status.retired': 'ritirato',
+    'status.unknown': 'sconosciuto', intro: 'I dati scambiati da questi profili: per ciascuno una panoramica, una tabella dei dati, una mappa mentale e un modulo.',
+    built: 'generato il', tab: 'Vista clinica', heading: 'Vista clinica',
+    profileIntro: 'Gli elementi di questo profilo come li vedono i clinici: una tabella dei dati, una mappa mentale e un modulo.', 'value.Range': 'Intervallo',
+    'value.Minimum': 'Minimo', 'value.Maximum': 'Massimo', 'value.Rule': 'Regola', 'value.Fixed': 'Fisso', 'value.Unit': 'Unità'
+  },
+  ko: {
+    'type.text': '텍스트', 'type.coded': '코드화된 텍스트 (목록에서 선택)', 'type.quantity': '단위가 있는 수량', 'type.count': '개수', 'type.decimal': '숫자', 'type.ratio': '비율', 'type.date': '날짜',
+    'type.datetime': '날짜 및 시간', 'type.time': '시간', 'type.period': '기간 (시작 - 종료)', 'type.id': '식별자', 'type.bool': '예 / 아니요', 'type.link': '다른 기록으로의 링크', 'type.group': '요소 그룹', 'type.sliced': '이름 있는 종류로 나뉨',
+    'bind.required': '반드시 다음에서', 'bind.extensible': '알맞은 코드가 있으면 이 목록에서', 'bind.preferred': '가급적 다음에서', 'bind.example': '예를 들어 다음에서', 'bind.maximum': '다음 범위를 벗어날 수 없음',
+    'bind.minimum': '최소한 다음을 지원해야 함', 'bind.current': '새 기록은 다음에서', 'bind.ui': '사용자에게 제시하는 목록', 'bind.starter': '주로 다음에서', 'bind.component': '일부는 다음에서', 'bind.also': '다음에서도',
+    'bind.when': '{0}인 경우 {1}', grouping: '읽기 쉽게 묶은 그룹', mandatory: '필수', optional: '선택 사항', repeats: '반복 가능', mustSupport: '반드시 지원', mustSupportTitle: '시스템은 이 항목을 송수신할 수 있어야 합니다',
+    'view.overview': '개요', 'view.data': '데이터', 'view.mindmap': '마인드맵', 'view.form': '양식', 'view.exchange': '교환', views: '보기', models: '임상 모델', keyElements: '핵심 요소',
+    keyTitle: '이 프로파일이 요구, 지원 또는 변경하는 요소', allElements: '모든 요소', allTitle: '이 프로파일이 허용하는 모든 요소', elementsShown: '표시된 요소', allViews: '모든 임상 뷰', otherProfiles: '다른 프로파일',
+    profile: '프로파일', chooseProfile: '프로파일 선택', useCase: '사용 사례 - 여러 프로파일을 결합', experimental: '실험적', concept: '개념', description: '설명', purpose: '목적', use: '용도', misuse: '오용',
+    rules: '규칙', keywords: '키워드', dataElements: '데이터 요소', mandatoryCount: '필수', mustSupportCount: '반드시 지원', resource: 'FHIR 리소스', basedOn: '기반', profileVersion: '프로파일 (버전 {0})',
+    specification: '사양', openIn: '{0}에서 열기', examplesFrom: '예시 값 출처', publisher: '게시자', languages: '언어', builtFrom: '구성', dataTypes: '데이터 유형', refersTo: '참조 대상', example: '예시',
+    allowedValues: '허용 값', showPaths: 'FHIR 경로 표시', system: '시스템', dataHint: '회색 막대는 그룹이고, 보라색 점선 항목은 다른 기록으로 연결됩니다.', dataElement: '데이터 요소', zoomIn: '확대', zoomOut: '축소',
+    expandAll: '모두 펼치기', collapseAll: '모두 접기', element1: '요소 {0}개', elementN: '요소 {0}개', fhirDefinition: 'FHIR 정의', open: '열기', close: '닫기', mindmapOf: '{0} 마인드맵',
+    fill: '예시 데이터 채우기', clear: '예시 데이터 지우기', noExamples: '이 가이드에는 이 프로파일의 예시가 없습니다', formHint: '필수 · [min..max] 요소가 나올 수 있는 횟수', choose: '선택...', chooseFrom: '선택 - {0}', codes: '코드 {0}개', per: '/', to: '~', from: '시작',
+    unit: '단위', select: '{0} 선택', anyResource: '모든 리소스', amount: '수량', numerator: '분자', denominator: '분모', numeratorUnit: '분자 단위', denominatorUnit: '분모 단위', steps: '단계',
+    refOnly: '참조만', sentAsLink: '기존 {0} 기록에 대한 링크로 전송되며 복사되지 않습니다.', readsFirst: '먼저 읽음: {0}.', statusAfter: '이 단계 이후 상태', whatSent: '전송 내용', pageTitle: '{0} 임상 뷰',
+    'status.draft': '초안', 'status.active': '활성', 'status.retired': '사용 중지', 'status.unknown': '알 수 없음', intro: '이 프로파일들이 교환하는 데이터를 각각 개요, 데이터 표, 마인드맵, 양식 미리보기로 보여 줍니다.',
+    built: '빌드', tab: '임상 뷰', heading: '임상 뷰', profileIntro: '임상의가 보는 방식으로 정리한 이 프로파일의 요소: 데이터 표, 마인드맵, 양식 미리보기.', 'value.Range': '범위', 'value.Minimum': '최소',
+    'value.Maximum': '최대', 'value.Rule': '규칙', 'value.Fixed': '고정값', 'value.Unit': '단위'
+  },
+  nb: {
+    'type.text': 'Tekst', 'type.coded': 'Kodet tekst (velges fra en liste)', 'type.quantity': 'Mengde med enhet', 'type.count': 'Antall', 'type.decimal': 'Tall',
+    'type.ratio': 'Forhold', 'type.date': 'Dato', 'type.datetime': 'Dato og tid', 'type.time': 'Tid', 'type.period': 'Periode (fra - til)', 'type.id': 'Identifikator',
+    'type.bool': 'Ja / nei', 'type.link': 'Lenke til en annen post', 'type.group': 'Gruppe av elementer', 'type.sliced': 'Delt inn i navngitte typer', 'bind.required': 'Må være fra',
+    'bind.extensible': 'Fra denne listen når den har en passende kode', 'bind.preferred': 'Helst fra', 'bind.example': 'For eksempel fra', 'bind.maximum': 'Aldri utenfor',
+    'bind.minimum': 'Må minst støtte', 'bind.current': 'Nye poster fra', 'bind.ui': 'Tilbys brukere fra', 'bind.starter': 'Vanligvis fra', 'bind.component': 'Delvis fra',
+    'bind.also': 'Også fra', 'bind.when': 'Når {0}, {1}', grouping: 'Gruppering for lesbarhet', mandatory: 'Obligatorisk', optional: 'Valgfri', repeats: 'Kan gjentas',
+    mustSupport: 'Må støttes', mustSupportTitle: 'Systemer må kunne sende og motta dette', 'view.overview': 'Oversikt', 'view.data': 'Data', 'view.mindmap': 'Tankekart',
+    'view.form': 'Skjema', 'view.exchange': 'Utveksling', views: 'Visning', models: 'Klinisk modell', keyElements: 'Nøkkelelementer',
+    keyTitle: 'Elementene som denne profilen krever, støtter eller endrer', allElements: 'Alle elementer', allTitle: 'Alle elementer som denne profilen tillater',
+    elementsShown: 'Viste elementer', allViews: 'Alle kliniske visninger', otherProfiles: 'Andre profiler', profile: 'Profil', chooseProfile: 'Velg en profil',
+    useCase: 'Brukstilfelle - kombinerer flere profiler', experimental: 'eksperimentell', concept: 'Begrep', description: 'Beskrivelse', purpose: 'Formål', use: 'Bruk',
+    misuse: 'Feil bruk', rules: 'Regler', keywords: 'Nøkkelord', dataElements: 'dataelementer', mandatoryCount: 'obligatoriske', mustSupportCount: 'må støttes',
+    resource: 'FHIR-ressurs', basedOn: 'Basert på', profileVersion: 'Profil (versjon {0})', specification: 'Spesifikasjon', openIn: 'Åpne i {0}',
+    examplesFrom: 'Eksempelverdier fra', publisher: 'Utgiver', languages: 'Språk', builtFrom: 'Bygget opp av', dataTypes: 'Datatyper', refersTo: 'Viser til', example: 'Eksempel',
+    allowedValues: 'Tillatte verdier', showPaths: 'Vis FHIR-stier', system: 'System', dataHint: 'Grå rader er grupper, lilla stiplede elementer lenker til en annen post.',
+    dataElement: 'Dataelement', zoomIn: 'Zoom inn', zoomOut: 'Zoom ut', expandAll: 'Utvid alle', collapseAll: 'Skjul alle', element1: '{0} element', elementN: '{0} elementer',
+    fhirDefinition: 'FHIR-definisjon', open: 'Åpne', close: 'Lukk', mindmapOf: 'Tankekart over {0}', fill: 'Fyll ut med eksempeldata', clear: 'Fjern eksempeldata', noExamples: 'Veiledningen har ikke noe eksempel på denne profilen',
+    formHint: 'obligatorisk · [min..max] hvor mange ganger et element kan forekomme', choose: 'Velg...', chooseFrom: 'Velg - {0}', codes: '{0} koder', per: 'per', to: 'til',
+    from: 'fra', unit: 'enhet', select: 'Velg {0}', anyResource: 'hvilken som helst ressurs', amount: 'mengde', numerator: 'teller', denominator: 'nevner',
+    numeratorUnit: 'tellerens enhet', denominatorUnit: 'nevnerens enhet', steps: 'Trinn', refOnly: 'kun referanse',
+    sentAsLink: 'Sendes som en lenke til den eksisterende posten ({0}), kopieres ikke.', readsFirst: 'Leser først: {0}.', statusAfter: 'Status etter dette trinnet',
+    whatSent: 'Hva som sendes', pageTitle: 'Kliniske visninger for {0}', 'status.draft': 'utkast', 'status.active': 'aktiv', 'status.retired': 'utgått', 'status.unknown': 'ukjent',
+    intro: 'Dataene disse profilene utveksler: en oversikt, en datatabell, et tankekart og et skjema for hver av dem.', built: 'bygget', tab: 'Klinisk visning',
+    heading: 'Klinisk visning', profileIntro: 'Profilens elementer slik klinikere ser dem: en datatabell, et tankekart og et skjema.', 'value.Range': 'Intervall',
+    'value.Minimum': 'Minst', 'value.Maximum': 'Høyst', 'value.Rule': 'Regel', 'value.Fixed': 'Fast', 'value.Unit': 'Enhet'
+  },
+  nl: {
+    'type.text': 'Tekst', 'type.coded': 'Gecodeerde tekst (gekozen uit een lijst)', 'type.quantity': 'Hoeveelheid met eenheid', 'type.count': 'Aantal', 'type.decimal': 'Getal',
+    'type.ratio': 'Verhouding', 'type.date': 'Datum', 'type.datetime': 'Datum en tijd', 'type.time': 'Tijd', 'type.period': 'Periode (van - tot)', 'type.id': 'Identificatie',
+    'type.bool': 'Ja / nee', 'type.link': 'Verwijzing naar een ander record', 'type.group': 'Groep elementen', 'type.sliced': 'Opgesplitst in benoemde soorten', 'bind.required': 'Moet komen uit',
+    'bind.extensible': 'Uit deze lijst als die een passende code bevat', 'bind.preferred': 'Bij voorkeur uit', 'bind.example': 'Bijvoorbeeld uit', 'bind.maximum': 'Nooit buiten',
+    'bind.minimum': 'Moet minimaal ondersteunen', 'bind.current': 'Nieuwe records uit', 'bind.ui': 'Aan gebruikers aangeboden uit', 'bind.starter': 'Meestal uit',
+    'bind.component': 'Deels uit', 'bind.also': 'Ook uit', 'bind.when': 'Als {0}, {1}', grouping: 'Groepering voor leesbaarheid', mandatory: 'Vereist', optional: 'Optioneel',
+    repeats: 'Herhaalbaar', mustSupport: 'Moet ondersteunen', mustSupportTitle: 'Systemen moeten dit kunnen verzenden en ontvangen', 'view.overview': 'Overzicht',
+    'view.data': 'Gegevens', 'view.mindmap': 'Mindmap', 'view.form': 'Formulier', 'view.exchange': 'Uitwisseling', views: 'Weergave', models: 'Klinisch model',
+    keyElements: 'Kernelementen', keyTitle: 'De elementen die dit profiel vereist, ondersteunt of wijzigt', allElements: 'Alle elementen',
+    allTitle: 'Alle elementen die dit profiel toestaat', elementsShown: 'Getoonde elementen', allViews: 'Alle klinische weergaven', otherProfiles: 'Andere profielen',
+    profile: 'Profiel', chooseProfile: 'Kies een profiel', useCase: 'Use case - combineert meerdere profielen', experimental: 'experimenteel', concept: 'Concept',
+    description: 'Omschrijving', purpose: 'Doel', use: 'Gebruik', misuse: 'Onjuist gebruik', rules: 'Regels', keywords: 'Trefwoorden', dataElements: 'gegevenselementen',
+    mandatoryCount: 'vereist', mustSupportCount: 'moet ondersteunen', resource: 'FHIR-resource', basedOn: 'Gebaseerd op', profileVersion: 'Profiel (versie {0})',
+    specification: 'Specificatie', openIn: 'Openen in {0}', examplesFrom: 'Voorbeeldwaarden uit', publisher: 'Uitgever', languages: 'Talen', builtFrom: 'Opgebouwd uit',
+    dataTypes: 'Datatypes', refersTo: 'Verwijst naar', example: 'Voorbeeld', allowedValues: 'Toegestane waarden', showPaths: 'FHIR-paden tonen', system: 'Systeem',
+    dataHint: 'Grijze balken zijn groepen, paarse gestippelde items verwijzen naar een ander record.', dataElement: 'Gegevenselement', zoomIn: 'Inzoomen', zoomOut: 'Uitzoomen',
+    expandAll: 'Alles uitklappen', collapseAll: 'Alles inklappen', element1: '{0} element', elementN: '{0} elementen', fhirDefinition: 'FHIR-definitie', open: 'Openen',
+    close: 'Sluiten', mindmapOf: 'Mindmap van {0}', fill: 'Invullen met voorbeeldgegevens', clear: 'Voorbeeldgegevens wissen', noExamples: 'De gids bevat geen voorbeeld van dit profiel',
+    formHint: 'verplicht · [min..max] hoe vaak een element mag voorkomen', choose: 'Kies...', chooseFrom: 'Kies - {0}', codes: '{0} codes', per: 'per', to: 'tot', from: 'van',
+    unit: 'eenheid', select: 'Selecteer {0}', anyResource: 'willekeurige resource', amount: 'hoeveelheid', numerator: 'teller', denominator: 'noemer',
+    numeratorUnit: 'eenheid van de teller', denominatorUnit: 'eenheid van de noemer', steps: 'Stappen', refOnly: 'alleen verwijzing',
+    sentAsLink: 'Wordt verzonden als verwijzing naar het bestaande record ({0}), niet gekopieerd.', readsFirst: 'Leest eerst: {0}.', statusAfter: 'Status na deze stap',
+    whatSent: 'Wat wordt verzonden', pageTitle: 'Klinische weergaven voor {0}', 'status.draft': 'ontwerp', 'status.active': 'actief', 'status.retired': 'buiten gebruik',
+    'status.unknown': 'onbekend', intro: 'De gegevens die deze profielen uitwisselen: per profiel een overzicht, een gegevenstabel, een mindmap en een formuliervoorbeeld.',
+    built: 'gegenereerd', tab: 'Klinische weergave', heading: 'Klinische weergave',
+    profileIntro: 'De elementen van dit profiel zoals zorgverleners ze zien: een gegevenstabel, een mindmap en een formuliervoorbeeld.', 'value.Range': 'Bereik',
+    'value.Minimum': 'Minimaal', 'value.Maximum': 'Maximaal', 'value.Rule': 'Regel', 'value.Fixed': 'Vast', 'value.Unit': 'Eenheid'
+  },
+  pt: {
+    'type.text': 'Texto', 'type.coded': 'Texto codificado (escolhido de uma lista)', 'type.quantity': 'Quantidade com unidade', 'type.count': 'Contagem', 'type.decimal': 'Número',
+    'type.ratio': 'Razão', 'type.date': 'Data', 'type.datetime': 'Data e hora', 'type.time': 'Hora', 'type.period': 'Período (de - até)', 'type.id': 'Identificador',
+    'type.bool': 'Sim / não', 'type.link': 'Link para outro registro', 'type.group': 'Grupo de elementos', 'type.sliced': 'Dividido em tipos nomeados', 'bind.required': 'Deve ser da lista',
+    'bind.extensible': 'Desta lista, quando houver um código adequado', 'bind.preferred': 'De preferência da lista', 'bind.example': 'Por exemplo, da lista',
+    'bind.maximum': 'Nunca fora da lista', 'bind.minimum': 'Deve suportar pelo menos a lista', 'bind.current': 'Novos registros da lista',
+    'bind.ui': 'Oferecido aos usuários a partir da lista', 'bind.starter': 'Geralmente da lista', 'bind.component': 'Em parte da lista', 'bind.also': 'Também da lista',
+    'bind.when': 'Quando {0}, {1}', grouping: 'Agrupamento para facilitar a leitura', mandatory: 'Obrigatório', optional: 'Opcional', repeats: 'Repetível',
+    mustSupport: 'Deve ser suportado', mustSupportTitle: 'Os sistemas devem ser capazes de enviar e receber este elemento', 'view.overview': 'Visão geral', 'view.data': 'Dados',
+    'view.mindmap': 'Mapa mental', 'view.form': 'Formulário', 'view.exchange': 'Intercâmbio', views: 'Visualização', models: 'Modelo clínico', keyElements: 'Elementos principais',
+    keyTitle: 'Os elementos que este perfil exige, suporta ou altera', allElements: 'Todos os elementos', allTitle: 'Todos os elementos que este perfil permite',
+    elementsShown: 'Elementos exibidos', allViews: 'Todas as visões clínicas', otherProfiles: 'Outros perfis', profile: 'Perfil', chooseProfile: 'Escolha um perfil',
+    useCase: 'Caso de uso - combina vários perfis', experimental: 'experimental', concept: 'Conceito', description: 'Descrição', purpose: 'Finalidade', use: 'Uso',
+    misuse: 'Uso indevido', rules: 'Regras', keywords: 'Palavras-chave', dataElements: 'elementos de dados', mandatoryCount: 'obrigatórios',
+    mustSupportCount: 'devem ser suportados', resource: 'Recurso FHIR', basedOn: 'Baseado em', profileVersion: 'Perfil (versão {0})', specification: 'Especificação',
+    openIn: 'Abrir em {0}', examplesFrom: 'Fonte dos valores de exemplo', publisher: 'Editor', languages: 'Idiomas', builtFrom: 'Composto por', dataTypes: 'Tipos de dados',
+    refersTo: 'Refere-se a', example: 'Exemplo', allowedValues: 'Valores permitidos', showPaths: 'Mostrar caminhos FHIR', system: 'Sistema',
+    dataHint: 'Barras cinza são grupos, itens roxos tracejados apontam para outro registro.', dataElement: 'Elemento de dados', zoomIn: 'Ampliar', zoomOut: 'Reduzir',
+    expandAll: 'Expandir tudo', collapseAll: 'Recolher tudo', element1: '{0} elemento', elementN: '{0} elementos', fhirDefinition: 'Definição FHIR', open: 'Abrir', close: 'Fechar',
+    mindmapOf: 'Mapa mental de {0}', fill: 'Preencher com dados de exemplo', clear: 'Limpar dados de exemplo', noExamples: 'O guia não inclui nenhum exemplo deste perfil',
+    formHint: 'obrigatório · [min..max] quantas vezes um elemento pode ocorrer', choose: 'Escolha...', chooseFrom: 'Escolha - {0}', codes: '{0} códigos', per: 'por', to: 'até',
+    from: 'de', unit: 'unidade', select: 'Selecionar {0}', anyResource: 'qualquer recurso', amount: 'quantidade', numerator: 'numerador', denominator: 'denominador',
+    numeratorUnit: 'unidade do numerador', denominatorUnit: 'unidade do denominador', steps: 'Etapas', refOnly: 'apenas referência',
+    sentAsLink: 'Enviado como link para o registro existente ({0}), sem cópia.', readsFirst: 'Consulta antes: {0}.', statusAfter: 'Status após esta etapa',
+    whatSent: 'O que é enviado', pageTitle: 'Visões clínicas de {0}', 'status.draft': 'rascunho', 'status.active': 'ativo', 'status.retired': 'descontinuado',
+    'status.unknown': 'desconhecido', intro: 'Os dados que estes perfis trocam: uma visão geral, uma tabela de dados, um mapa mental e uma prévia do formulário de cada um.',
+    built: 'gerado em', tab: 'Visão clínica', heading: 'Visão clínica',
+    profileIntro: 'Os elementos deste perfil como os profissionais de saúde os veem: uma tabela de dados, um mapa mental e uma prévia do formulário.', 'value.Range': 'Intervalo',
+    'value.Minimum': 'Mínimo', 'value.Maximum': 'Máximo', 'value.Rule': 'Regra', 'value.Fixed': 'Fixo', 'value.Unit': 'Unidade'
+  },
+  zh: {
+    'type.text': '文本', 'type.coded': '编码文本（从列表中选择）', 'type.quantity': '带单位的数量', 'type.count': '计数', 'type.decimal': '数值', 'type.ratio': '比率', 'type.date': '日期',
+    'type.datetime': '日期和时间', 'type.time': '时间', 'type.period': '时间段（起 - 止）', 'type.id': '标识符', 'type.bool': '是 / 否', 'type.link': '链接到另一条记录', 'type.group': '元素组', 'type.sliced': '分为若干命名类别',
+    'bind.required': '必须来自', 'bind.extensible': '有合适代码时须来自此列表', 'bind.preferred': '首选来自', 'bind.example': '例如来自', 'bind.maximum': '不得超出', 'bind.minimum': '至少须支持',
+    'bind.current': '新记录来自', 'bind.ui': '向用户提供的选项来自', 'bind.starter': '通常来自', 'bind.component': '部分来自', 'bind.also': '也可来自', 'bind.when': '当{0}时，{1}', grouping: '为便于阅读而分组',
+    mandatory: '必需', optional: '可选', repeats: '可重复', mustSupport: '必须支持', mustSupportTitle: '系统必须能够发送和接收此项', 'view.overview': '概览', 'view.data': '数据', 'view.mindmap': '思维导图',
+    'view.form': '表单', 'view.exchange': '交换', views: '视图', models: '临床模型', keyElements: '关键元素', keyTitle: '此Profile要求、支持或更改的元素', allElements: '全部元素', allTitle: '此Profile允许的所有元素',
+    elementsShown: '显示的元素', allViews: '全部临床视图', otherProfiles: '其他Profile', profile: 'Profile', chooseProfile: '选择Profile', useCase: '使用场景 - 组合多个Profile', experimental: '实验性',
+    concept: '概念', description: '描述', purpose: '目的', use: '用途', misuse: '误用', rules: '规则', keywords: '关键词', dataElements: '数据元素', mandatoryCount: '必需', mustSupportCount: '必须支持',
+    resource: 'FHIR资源', basedOn: '基于', profileVersion: 'Profile（版本{0}）', specification: '规范', openIn: '在{0}中打开', examplesFrom: '示例值来源', publisher: '发布者', languages: '语言',
+    builtFrom: '组成', dataTypes: '数据类型', refersTo: '引用对象', example: '示例', allowedValues: '允许值', showPaths: '显示FHIR路径', system: '系统', dataHint: '灰色条为分组，紫色虚线项链接到另一条记录。',
+    dataElement: '数据元素', zoomIn: '放大', zoomOut: '缩小', expandAll: '全部展开', collapseAll: '全部折叠', element1: '{0}个元素', elementN: '{0}个元素', fhirDefinition: 'FHIR定义', open: '打开',
+    close: '关闭', mindmapOf: '{0}的思维导图', fill: '填入示例数据', clear: '清除示例数据', noExamples: '本指南没有此Profile的示例', formHint: '必需 · [min..max] 元素可出现的次数', choose: '请选择...', chooseFrom: '请选择 - {0}', codes: '{0}个代码', per: '/',
+    to: '至', from: '开始', unit: '单位', select: '选择{0}', anyResource: '任意资源', amount: '数量', numerator: '分子', denominator: '分母', numeratorUnit: '分子单位', denominatorUnit: '分母单位',
+    steps: '步骤', refOnly: '仅引用', sentAsLink: '以指向现有{0}记录的链接发送，不复制。', readsFirst: '先读取：{0}。', statusAfter: '此步骤后的状态', whatSent: '发送的内容', pageTitle: '{0}临床视图', 'status.draft': '草稿',
+    'status.active': '现行', 'status.retired': '已停用', 'status.unknown': '未知', intro: '这些Profile交换的数据：每个Profile均提供概览、数据表、思维导图和表单预览。', built: '构建于', tab: '临床视图', heading: '临床视图',
+    profileIntro: '从临床人员的角度呈现此Profile的元素：数据表、思维导图和表单预览。', 'value.Range': '范围', 'value.Minimum': '最小值', 'value.Maximum': '最大值', 'value.Rule': '规则', 'value.Fixed': '固定值',
+    'value.Unit': '单位'
+  },
+  'zh-TW': {
+    'type.text': '文字', 'type.coded': '編碼文字（從清單中選擇）', 'type.quantity': '含單位的數量', 'type.count': '計數', 'type.decimal': '數值', 'type.ratio': '比率', 'type.date': '日期',
+    'type.datetime': '日期與時間', 'type.time': '時間', 'type.period': '期間（起 - 迄）', 'type.id': '識別碼', 'type.bool': '是 / 否', 'type.link': '連結至另一筆紀錄', 'type.group': '元素群組', 'type.sliced': '分為若干命名類別',
+    'bind.required': '必須來自', 'bind.extensible': '有適用代碼時須來自此清單', 'bind.preferred': '優先來自', 'bind.example': '例如來自', 'bind.maximum': '不得超出', 'bind.minimum': '至少須支援',
+    'bind.current': '新紀錄來自', 'bind.ui': '提供給使用者的選項來自', 'bind.starter': '通常來自', 'bind.component': '部分來自', 'bind.also': '也可來自', 'bind.when': '當{0}時，{1}', grouping: '為便於閱讀而分組',
+    mandatory: '必要', optional: '選用', repeats: '可重複', mustSupport: '必須支援', mustSupportTitle: '系統必須能傳送及接收此項目', 'view.overview': '概覽', 'view.data': '資料', 'view.mindmap': '心智圖',
+    'view.form': '表單', 'view.exchange': '交換', views: '檢視', models: '臨床模型', keyElements: '關鍵元素', keyTitle: '此Profile要求、支援或變更的元素', allElements: '全部元素', allTitle: '此Profile允許的所有元素',
+    elementsShown: '顯示的元素', allViews: '全部臨床檢視', otherProfiles: '其他Profile', profile: 'Profile', chooseProfile: '選擇Profile', useCase: '使用情境 - 結合多個Profile', experimental: '實驗性',
+    concept: '概念', description: '說明', purpose: '目的', use: '用途', misuse: '誤用', rules: '規則', keywords: '關鍵字', dataElements: '資料元素', mandatoryCount: '必要', mustSupportCount: '必須支援',
+    resource: 'FHIR資源', basedOn: '基於', profileVersion: 'Profile（版本{0}）', specification: '規範', openIn: '在{0}中開啟', examplesFrom: '範例值來源', publisher: '發布者', languages: '語言',
+    builtFrom: '組成', dataTypes: '資料類型', refersTo: '參照對象', example: '範例', allowedValues: '允許值', showPaths: '顯示FHIR路徑', system: '系統', dataHint: '灰色列為群組，紫色虛線項目連結至另一筆紀錄。',
+    dataElement: '資料元素', zoomIn: '放大', zoomOut: '縮小', expandAll: '全部展開', collapseAll: '全部收合', element1: '{0}個元素', elementN: '{0}個元素', fhirDefinition: 'FHIR定義', open: '開啟',
+    close: '關閉', mindmapOf: '{0}的心智圖', fill: '填入範例資料', clear: '清除範例資料', noExamples: '本指南沒有此Profile的範例', formHint: '必要 · [min..max] 元素可出現的次數', choose: '請選擇...', chooseFrom: '請選擇 - {0}', codes: '{0}個代碼', per: '/',
+    to: '至', from: '開始', unit: '單位', select: '選擇{0}', anyResource: '任何資源', amount: '數量', numerator: '分子', denominator: '分母', numeratorUnit: '分子單位', denominatorUnit: '分母單位',
+    steps: '步驟', refOnly: '僅參照', sentAsLink: '以連結至既有{0}紀錄的方式傳送，不會複製。', readsFirst: '先讀取：{0}。', statusAfter: '此步驟後的狀態', whatSent: '傳送內容', pageTitle: '{0}臨床檢視', 'status.draft': '草稿',
+    'status.active': '現行', 'status.retired': '已停用', 'status.unknown': '未知', intro: '這些Profile交換的資料：每個Profile皆提供概覽、資料表、心智圖與表單預覽。', built: '建置於', tab: '臨床檢視', heading: '臨床檢視',
+    profileIntro: '從臨床人員的角度呈現此Profile的元素：資料表、心智圖與表單預覽。', 'value.Range': '範圍', 'value.Minimum': '最小值', 'value.Maximum': '最大值', 'value.Rule': '規則', 'value.Fixed': '固定值',
+    'value.Unit': '單位'
   }
 };
+// wording the generator writes in English into the data: datatypes ('tt.'), value prefixes and phrases
+const PHRASES = {
+  en: { anyCodeFrom: 'Any code from {0}', sameAs: 'Same structure as {0}', or: 'or', 'value.When': 'When {0}: {1}' },
+  sv: {
+    anyCodeFrom: 'Valfri kod från {0}', sameAs: 'Samma struktur som {0}', or: 'eller', 'value.When': 'När {0}: {1}',
+    'value.Type': 'Typ', 'value.System': 'System', 'value.Code': 'Kod', 'value.Value': 'Värde', 'value.Content type': 'Innehållstyp', 'value.Currency': 'Valuta', 'value.Use': 'Användning',
+    'tt.yes / no': 'ja / nej', 'tt.text': 'text', 'tt.code': 'kod', 'tt.number': 'tal', 'tt.date': 'datum', 'tt.date and time': 'datum och tid', 'tt.time': 'tid', 'tt.period': 'period',
+    'tt.amount': 'mängd', 'tt.age': 'ålder', 'tt.duration': 'varaktighet', 'tt.range': 'intervall', 'tt.ratio': 'kvot', 'tt.reference': 'referens', 'tt.web address': 'webbadress',
+    'tt.identifier': 'identifierare', 'tt.attachment': 'bilaga', 'tt.note': 'anteckning', 'tt.schedule': 'schema', 'tt.signature': 'signatur', 'tt.name': 'namn', 'tt.address': 'adress',
+    'tt.contact details': 'kontaktuppgifter', 'tt.money': 'belopp', 'tt.measurement series': 'mätserie', 'tt.dosage': 'dosering', 'tt.any type': 'valfri typ'
+  },
+  ru: {
+    anyCodeFrom: 'Любой код из {0}', sameAs: 'Та же структура, что и {0}', or: 'или', 'value.When': 'Когда {0}: {1}',
+    'value.Type': 'Тип', 'value.System': 'Система', 'value.Code': 'Код', 'value.Value': 'Значение', 'value.Content type': 'Тип содержимого', 'value.Currency': 'Валюта', 'value.Use': 'Использование',
+    'tt.yes / no': 'да / нет', 'tt.text': 'текст', 'tt.code': 'код', 'tt.number': 'число', 'tt.date': 'дата', 'tt.date and time': 'дата и время', 'tt.time': 'время', 'tt.period': 'период',
+    'tt.amount': 'количество', 'tt.age': 'возраст', 'tt.duration': 'длительность', 'tt.range': 'диапазон', 'tt.ratio': 'отношение', 'tt.reference': 'ссылка', 'tt.web address': 'веб-адрес',
+    'tt.identifier': 'идентификатор', 'tt.attachment': 'вложение', 'tt.note': 'примечание', 'tt.schedule': 'расписание', 'tt.signature': 'подпись', 'tt.name': 'имя', 'tt.address': 'адрес',
+    'tt.contact details': 'контактные данные', 'tt.money': 'денежная сумма', 'tt.measurement series': 'серия измерений', 'tt.dosage': 'дозировка', 'tt.any type': 'любой тип'
+  },
+  uz: {
+    anyCodeFrom: '{0} dan istalgan kod', sameAs: '{0} bilan bir xil tuzilma', or: 'yoki', 'value.When': '{0} bo‘lsa: {1}',
+    'value.Type': 'Turi', 'value.System': 'Tizim', 'value.Code': 'Kod', 'value.Value': 'Qiymat', 'value.Content type': 'Kontent turi', 'value.Currency': 'Valyuta', 'value.Use': 'Foydalanish',
+    'tt.yes / no': 'ha / yo‘q', 'tt.text': 'matn', 'tt.code': 'kod', 'tt.number': 'raqam', 'tt.date': 'sana', 'tt.date and time': 'sana va vaqt', 'tt.time': 'vaqt', 'tt.period': 'davr',
+    'tt.amount': 'miqdor', 'tt.age': 'yosh', 'tt.duration': 'davomiylik', 'tt.range': 'oraliq', 'tt.ratio': 'nisbat', 'tt.reference': 'havola', 'tt.web address': 'veb-manzil',
+    'tt.identifier': 'identifikator', 'tt.attachment': 'ilova', 'tt.note': 'izoh', 'tt.schedule': 'jadval', 'tt.signature': 'imzo', 'tt.name': 'ism', 'tt.address': 'manzil',
+    'tt.contact details': 'aloqa ma’lumotlari', 'tt.money': 'pul miqdori', 'tt.measurement series': 'o‘lchovlar seriyasi', 'tt.dosage': 'dozalash', 'tt.any type': 'istalgan tur'
+  },
+  cs: {
+    anyCodeFrom: 'Libovolný kód ze systému {0}', sameAs: 'Stejná struktura jako {0}', or: 'nebo', 'value.When': 'Pokud {0}: {1}', 'value.Type': 'Typ', 'value.System': 'Systém',
+    'value.Code': 'Kód', 'value.Value': 'Hodnota', 'value.Content type': 'Typ obsahu', 'value.Currency': 'Měna', 'value.Use': 'Použití', 'tt.yes / no': 'ano / ne',
+    'tt.text': 'text', 'tt.code': 'kód', 'tt.number': 'číslo', 'tt.date': 'datum', 'tt.date and time': 'datum a čas', 'tt.time': 'čas', 'tt.period': 'období',
+    'tt.amount': 'množství', 'tt.age': 'věk', 'tt.duration': 'trvání', 'tt.range': 'rozsah', 'tt.ratio': 'poměr', 'tt.reference': 'odkaz', 'tt.web address': 'webová adresa',
+    'tt.identifier': 'identifikátor', 'tt.attachment': 'příloha', 'tt.note': 'poznámka', 'tt.schedule': 'časový plán', 'tt.signature': 'podpis', 'tt.name': 'jméno',
+    'tt.address': 'adresa', 'tt.contact details': 'kontaktní údaje', 'tt.money': 'peněžní částka', 'tt.measurement series': 'série měření', 'tt.dosage': 'dávkování',
+    'tt.any type': 'libovolný typ'
+  },
+  de: {
+    anyCodeFrom: 'Beliebiger Code aus {0}', sameAs: 'Gleiche Struktur wie {0}', or: 'oder', 'value.When': 'Wenn {0}: {1}', 'value.Type': 'Typ', 'value.System': 'System',
+    'value.Code': 'Code', 'value.Value': 'Wert', 'value.Content type': 'Inhaltstyp', 'value.Currency': 'Währung', 'value.Use': 'Verwendung', 'tt.yes / no': 'ja / nein',
+    'tt.text': 'Text', 'tt.code': 'Code', 'tt.number': 'Zahl', 'tt.date': 'Datum', 'tt.date and time': 'Datum und Uhrzeit', 'tt.time': 'Uhrzeit', 'tt.period': 'Zeitraum',
+    'tt.amount': 'Menge', 'tt.age': 'Alter', 'tt.duration': 'Dauer', 'tt.range': 'Bereich', 'tt.ratio': 'Verhältnis', 'tt.reference': 'Referenz', 'tt.web address': 'Webadresse',
+    'tt.identifier': 'Identifikator', 'tt.attachment': 'Anhang', 'tt.note': 'Notiz', 'tt.schedule': 'Zeitplan', 'tt.signature': 'Signatur', 'tt.name': 'Name',
+    'tt.address': 'Adresse', 'tt.contact details': 'Kontaktdaten', 'tt.money': 'Geldbetrag', 'tt.measurement series': 'Messreihe', 'tt.dosage': 'Dosierung',
+    'tt.any type': 'beliebiger Typ'
+  },
+  es: {
+    anyCodeFrom: 'Cualquier código de {0}', sameAs: 'Misma estructura que {0}', or: 'o', 'value.When': 'Cuando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
+    'value.Code': 'Código', 'value.Value': 'Valor', 'value.Content type': 'Tipo de contenido', 'value.Currency': 'Moneda', 'value.Use': 'Uso', 'tt.yes / no': 'sí / no',
+    'tt.text': 'texto', 'tt.code': 'código', 'tt.number': 'número', 'tt.date': 'fecha', 'tt.date and time': 'fecha y hora', 'tt.time': 'hora', 'tt.period': 'período',
+    'tt.amount': 'cantidad', 'tt.age': 'edad', 'tt.duration': 'duración', 'tt.range': 'intervalo', 'tt.ratio': 'razón', 'tt.reference': 'referencia',
+    'tt.web address': 'dirección web', 'tt.identifier': 'identificador', 'tt.attachment': 'adjunto', 'tt.note': 'nota', 'tt.schedule': 'programación', 'tt.signature': 'firma',
+    'tt.name': 'nombre', 'tt.address': 'dirección', 'tt.contact details': 'datos de contacto', 'tt.money': 'importe', 'tt.measurement series': 'serie de mediciones',
+    'tt.dosage': 'posología', 'tt.any type': 'cualquier tipo'
+  },
+  fi: {
+    anyCodeFrom: 'Mikä tahansa koodi koodistosta {0}', sameAs: 'Sama rakenne kuin {0}', or: 'tai', 'value.When': 'Kun {0}: {1}', 'value.Type': 'Tyyppi',
+    'value.System': 'Järjestelmä', 'value.Code': 'Koodi', 'value.Value': 'Arvo', 'value.Content type': 'Sisältötyyppi', 'value.Currency': 'Valuutta', 'value.Use': 'Käyttö',
+    'tt.yes / no': 'kyllä / ei', 'tt.text': 'teksti', 'tt.code': 'koodi', 'tt.number': 'luku', 'tt.date': 'päivämäärä', 'tt.date and time': 'päivämäärä ja kellonaika',
+    'tt.time': 'kellonaika', 'tt.period': 'ajanjakso', 'tt.amount': 'määrä', 'tt.age': 'ikä', 'tt.duration': 'kesto', 'tt.range': 'vaihteluväli', 'tt.ratio': 'suhde',
+    'tt.reference': 'viittaus', 'tt.web address': 'verkko-osoite', 'tt.identifier': 'tunniste', 'tt.attachment': 'liite', 'tt.note': 'huomautus', 'tt.schedule': 'aikataulu',
+    'tt.signature': 'allekirjoitus', 'tt.name': 'nimi', 'tt.address': 'osoite', 'tt.contact details': 'yhteystiedot', 'tt.money': 'rahamäärä',
+    'tt.measurement series': 'mittaussarja', 'tt.dosage': 'annostus', 'tt.any type': 'mikä tahansa tyyppi'
+  },
+  fr: {
+    anyCodeFrom: 'N\'importe quel code de {0}', sameAs: 'Même structure que {0}', or: 'ou', 'value.When': 'Si {0} : {1}', 'value.Type': 'Type', 'value.System': 'Système',
+    'value.Code': 'Code', 'value.Value': 'Valeur', 'value.Content type': 'Type de contenu', 'value.Currency': 'Devise', 'value.Use': 'Usage', 'tt.yes / no': 'oui / non',
+    'tt.text': 'texte', 'tt.code': 'code', 'tt.number': 'nombre', 'tt.date': 'date', 'tt.date and time': 'date et heure', 'tt.time': 'heure', 'tt.period': 'période',
+    'tt.amount': 'quantité', 'tt.age': 'âge', 'tt.duration': 'durée', 'tt.range': 'plage', 'tt.ratio': 'rapport', 'tt.reference': 'référence', 'tt.web address': 'adresse web',
+    'tt.identifier': 'identifiant', 'tt.attachment': 'pièce jointe', 'tt.note': 'note', 'tt.schedule': 'planification', 'tt.signature': 'signature', 'tt.name': 'nom',
+    'tt.address': 'adresse', 'tt.contact details': 'coordonnées', 'tt.money': 'montant', 'tt.measurement series': 'série de mesures', 'tt.dosage': 'posologie',
+    'tt.any type': 'tout type'
+  },
+  it: {
+    anyCodeFrom: 'Qualsiasi codice da {0}', sameAs: 'Stessa struttura di {0}', or: 'o', 'value.When': 'Se {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
+    'value.Code': 'Codice', 'value.Value': 'Valore', 'value.Content type': 'Tipo di contenuto', 'value.Currency': 'Valuta', 'value.Use': 'Uso', 'tt.yes / no': 'sì / no',
+    'tt.text': 'testo', 'tt.code': 'codice', 'tt.number': 'numero', 'tt.date': 'data', 'tt.date and time': 'data e ora', 'tt.time': 'ora', 'tt.period': 'periodo',
+    'tt.amount': 'quantità', 'tt.age': 'età', 'tt.duration': 'durata', 'tt.range': 'intervallo', 'tt.ratio': 'rapporto', 'tt.reference': 'riferimento',
+    'tt.web address': 'indirizzo web', 'tt.identifier': 'identificativo', 'tt.attachment': 'allegato', 'tt.note': 'nota', 'tt.schedule': 'pianificazione', 'tt.signature': 'firma',
+    'tt.name': 'nome', 'tt.address': 'indirizzo', 'tt.contact details': 'recapiti', 'tt.money': 'importo', 'tt.measurement series': 'serie di misurazioni',
+    'tt.dosage': 'posologia', 'tt.any type': 'qualsiasi tipo'
+  },
+  ko: {
+    anyCodeFrom: '{0}의 모든 코드', sameAs: '{0}와(과) 같은 구조', or: '또는', 'value.When': '{0}인 경우: {1}', 'value.Type': '유형', 'value.System': '시스템', 'value.Code': '코드', 'value.Value': '값',
+    'value.Content type': '콘텐츠 유형', 'value.Currency': '통화', 'value.Use': '용도', 'tt.yes / no': '예 / 아니요', 'tt.text': '텍스트', 'tt.code': '코드', 'tt.number': '숫자', 'tt.date': '날짜',
+    'tt.date and time': '날짜 및 시간', 'tt.time': '시간', 'tt.period': '기간', 'tt.amount': '수량', 'tt.age': '나이', 'tt.duration': '지속 시간', 'tt.range': '범위', 'tt.ratio': '비율',
+    'tt.reference': '참조', 'tt.web address': '웹 주소', 'tt.identifier': '식별자', 'tt.attachment': '첨부 파일', 'tt.note': '메모', 'tt.schedule': '일정', 'tt.signature': '서명', 'tt.name': '이름',
+    'tt.address': '주소', 'tt.contact details': '연락처', 'tt.money': '금액', 'tt.measurement series': '연속 측정값', 'tt.dosage': '용법·용량', 'tt.any type': '모든 유형'
+  },
+  nb: {
+    anyCodeFrom: 'Hvilken som helst kode fra {0}', sameAs: 'Samme struktur som {0}', or: 'eller', 'value.When': 'Når {0}: {1}', 'value.Type': 'Type', 'value.System': 'System',
+    'value.Code': 'Kode', 'value.Value': 'Verdi', 'value.Content type': 'Innholdstype', 'value.Currency': 'Valuta', 'value.Use': 'Bruk', 'tt.yes / no': 'ja / nei',
+    'tt.text': 'tekst', 'tt.code': 'kode', 'tt.number': 'tall', 'tt.date': 'dato', 'tt.date and time': 'dato og tid', 'tt.time': 'tid', 'tt.period': 'periode',
+    'tt.amount': 'mengde', 'tt.age': 'alder', 'tt.duration': 'varighet', 'tt.range': 'intervall', 'tt.ratio': 'forhold', 'tt.reference': 'referanse',
+    'tt.web address': 'nettadresse', 'tt.identifier': 'identifikator', 'tt.attachment': 'vedlegg', 'tt.note': 'merknad', 'tt.schedule': 'tidsplan', 'tt.signature': 'signatur',
+    'tt.name': 'navn', 'tt.address': 'adresse', 'tt.contact details': 'kontaktopplysninger', 'tt.money': 'beløp', 'tt.measurement series': 'måleserie', 'tt.dosage': 'dosering',
+    'tt.any type': 'hvilken som helst type'
+  },
+  nl: {
+    anyCodeFrom: 'Elke code uit {0}', sameAs: 'Dezelfde structuur als {0}', or: 'of', 'value.When': 'Als {0}: {1}', 'value.Type': 'Type', 'value.System': 'Systeem',
+    'value.Code': 'Code', 'value.Value': 'Waarde', 'value.Content type': 'Inhoudstype', 'value.Currency': 'Valuta', 'value.Use': 'Gebruik', 'tt.yes / no': 'ja / nee',
+    'tt.text': 'tekst', 'tt.code': 'code', 'tt.number': 'getal', 'tt.date': 'datum', 'tt.date and time': 'datum en tijd', 'tt.time': 'tijd', 'tt.period': 'periode',
+    'tt.amount': 'hoeveelheid', 'tt.age': 'leeftijd', 'tt.duration': 'duur', 'tt.range': 'bereik', 'tt.ratio': 'verhouding', 'tt.reference': 'verwijzing',
+    'tt.web address': 'webadres', 'tt.identifier': 'identificatie', 'tt.attachment': 'bijlage', 'tt.note': 'notitie', 'tt.schedule': 'schema', 'tt.signature': 'handtekening',
+    'tt.name': 'naam', 'tt.address': 'adres', 'tt.contact details': 'contactgegevens', 'tt.money': 'geldbedrag', 'tt.measurement series': 'meetreeks', 'tt.dosage': 'dosering',
+    'tt.any type': 'willekeurig type'
+  },
+  pt: {
+    anyCodeFrom: 'Qualquer código de {0}', sameAs: 'Mesma estrutura que {0}', or: 'ou', 'value.When': 'Quando {0}: {1}', 'value.Type': 'Tipo', 'value.System': 'Sistema',
+    'value.Code': 'Código', 'value.Value': 'Valor', 'value.Content type': 'Tipo de conteúdo', 'value.Currency': 'Moeda', 'value.Use': 'Uso', 'tt.yes / no': 'sim / não',
+    'tt.text': 'texto', 'tt.code': 'código', 'tt.number': 'número', 'tt.date': 'data', 'tt.date and time': 'data e hora', 'tt.time': 'hora', 'tt.period': 'período',
+    'tt.amount': 'quantidade', 'tt.age': 'idade', 'tt.duration': 'duração', 'tt.range': 'intervalo', 'tt.ratio': 'razão', 'tt.reference': 'referência',
+    'tt.web address': 'endereço web', 'tt.identifier': 'identificador', 'tt.attachment': 'anexo', 'tt.note': 'observação', 'tt.schedule': 'cronograma',
+    'tt.signature': 'assinatura', 'tt.name': 'nome', 'tt.address': 'endereço', 'tt.contact details': 'dados de contato', 'tt.money': 'valor monetário',
+    'tt.measurement series': 'série de medições', 'tt.dosage': 'posologia', 'tt.any type': 'qualquer tipo'
+  },
+  zh: {
+    anyCodeFrom: '{0}中的任意代码', sameAs: '与{0}结构相同', or: '或', 'value.When': '当{0}时：{1}', 'value.Type': '类型', 'value.System': '系统', 'value.Code': '代码', 'value.Value': '值',
+    'value.Content type': '内容类型', 'value.Currency': '货币', 'value.Use': '用途', 'tt.yes / no': '是 / 否', 'tt.text': '文本', 'tt.code': '代码', 'tt.number': '数值', 'tt.date': '日期',
+    'tt.date and time': '日期和时间', 'tt.time': '时间', 'tt.period': '时间段', 'tt.amount': '数量', 'tt.age': '年龄', 'tt.duration': '持续时间', 'tt.range': '范围', 'tt.ratio': '比率',
+    'tt.reference': '引用', 'tt.web address': '网址', 'tt.identifier': '标识符', 'tt.attachment': '附件', 'tt.note': '备注', 'tt.schedule': '时间安排', 'tt.signature': '签名', 'tt.name': '姓名',
+    'tt.address': '地址', 'tt.contact details': '联系方式', 'tt.money': '金额', 'tt.measurement series': '测量序列', 'tt.dosage': '用法用量', 'tt.any type': '任意类型'
+  },
+  'zh-TW': {
+    anyCodeFrom: '{0}中的任一代碼', sameAs: '與{0}結構相同', or: '或', 'value.When': '當{0}時：{1}', 'value.Type': '類型', 'value.System': '系統', 'value.Code': '代碼', 'value.Value': '值',
+    'value.Content type': '內容類型', 'value.Currency': '幣別', 'value.Use': '用途', 'tt.yes / no': '是 / 否', 'tt.text': '文字', 'tt.code': '代碼', 'tt.number': '數值', 'tt.date': '日期',
+    'tt.date and time': '日期與時間', 'tt.time': '時間', 'tt.period': '期間', 'tt.amount': '數量', 'tt.age': '年齡', 'tt.duration': '持續時間', 'tt.range': '範圍', 'tt.ratio': '比率',
+    'tt.reference': '參照', 'tt.web address': '網址', 'tt.identifier': '識別碼', 'tt.attachment': '附件', 'tt.note': '備註', 'tt.schedule': '時程', 'tt.signature': '簽章', 'tt.name': '姓名',
+    'tt.address': '地址', 'tt.contact details': '聯絡資訊', 'tt.money': '金額', 'tt.measurement series': '量測序列', 'tt.dosage': '用法用量', 'tt.any type': '任何類型'
+  }
+};
+Object.entries(PHRASES).forEach(([l, x]) => { I18N[l] = Object.assign({}, x, I18N[l]); });
 const LANG = String(DATA.meta.lang || document.documentElement.lang || 'en');
 const STR = Object.assign({}, I18N.en, ...[LANG.split('-')[0], LANG].map(l => Object.assign({}, I18N[l], (DATA.meta.strings || {})[l])));
 const t = (k, ...a) => (STR[k] ?? k).replace(/\{(\d)\}/g, (_, i) => a[i] ?? '');
 // generated values start with an English word the app also reads, so they are translated only for display
-const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit): /, (_, w) => t('value.' + w) + ': ');
-const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
+const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type|System|Code|Value|Content type|Currency|Use): /, (_, w) => (STR['value.' + w] ?? w) + ': ')
+  .replace(/^Any code from (.*)$/, (_, a) => t('anyCodeFrom', a)).replace(/^When (.+?): (.*)$/, (_, a, b) => t('value.When', a, b));
+const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
+const refTarget = n => n.target === 'Any resource' ? t('anyResource').replace(/^./, c => c.toUpperCase()) : n.target;
+const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
+const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
 const dateInput = (id, v, label, time) => {
@@ -151,16 +604,21 @@ const dateInput = (id, v, label, time) => {
 const bindingLead = v => {
   const lead = t(STRENGTH.includes(v.strength) || ADDITIONAL.includes(v.strength) ? 'bind.' + v.strength : 'bind.also');
   const low = lead.charAt(0).toLowerCase() + lead.slice(1);
-  return v.when ? t('bind.when', v.when, low) : v.on ? `${v.on} ${low}` : lead;
+  return v.when ? t('bind.when', v.when, low) : v.on ? `${STR['value.' + v.on] ?? v.on} ${low}` : lead;
 };
 const ADDITIONAL = ['maximum', 'minimum', 'current', 'ui', 'starter', 'component'];
 const vsLink = v => v.page ? `<a href="${href(IG + v.page)}"${TGT}>${esc(v.title)}</a>` : v.href ? `<a href="${href(v.href)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
 const STRENGTH = ['required', 'extensible', 'preferred', 'example'];
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+// unbroken runs such as base64 data or tokens mean nothing to a reader past their start
+const clip = s => String(s).replace(/\S{120,}/g, w => w.slice(0, 80) + '…');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // links come from the guide and its dependency packages: only web, mail and relative ones are followed
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
-const icon = t => `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${TYPES[t][0]}</span>`;
+// the IG Publisher's own reference icon, so links look the same as in the guide's structure tables
+const REF_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAadEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjEwMPRyoQAAAFxJREFUOE/NjEEOACEIA/0o/38GGw+agoXYeNnDJDCUDnd/gkoFKhWozJiZI3gLwY6rAgxhsPKTPUzycTl8lAryMyMsVQG6TFi6cHULyz8KOjC7OIQKlQpU3uPjAwhX2CCcGsgOAAAAAElFTkSuQmCC';
+const kind = n => n.type === 'group' && n.path && (n.children || []).some(c => (c.path || '').startsWith(n.path + ':')) ? 'sliced' : n.type;
+const icon = t => t === 'link' ? `<img class="ti-ref" src="${REF_ICON}" alt="${esc(TYPES[t][1])}" title="${esc(TYPES[t][1])}">` : `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${TYPES[t][0]}</span>`;
 function occ(card) {
   if (!card) return { mand: false, rep: false };
   const [min, max] = card.split('..');
@@ -172,7 +630,7 @@ function tags(n, withRef = true) {
   let h = o.mand ? `<span class="chip mand">${t('mandatory')}</span>` : `<span class="chip opt">${t('optional')}</span>`;
   if (o.rep) h += `<span class="chip rep">${t('repeats')}</span>`;
   if (n.ms) h += `<span class="chip ms" title="${esc(t('mustSupportTitle'))}">${t('mustSupport')}</span>`;
-  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(n.target)}</span>`;
+  if (withRef && n.type === 'link') h += `<span class="chip ref">${esc(refTarget(n))}</span>`;
   return h;
 }
 function walk(n, fn, depth = 0, parent = null) { fn(n, depth, parent); (n.children || []).forEach(c => walk(c, fn, depth + 1, n)); }
@@ -186,8 +644,10 @@ const SCOPED = ['data', 'mindmap', 'form'];
 
 const VIEWS = Object.fromEntries(MODELS.map(m => [m.id, [...(MODE === 'profile' ? [] : ['overview']), 'data', 'mindmap', 'form', ...(m.steps ? ['exchange'] : [])]]));
 
+// a profile page's own tabs own its hash, so a view there is linked as #clinical-view-<view>
+const viewHash = (m, v) => '#' + (MODE === 'profile' ? 'clinical-view-' + v : encodeURIComponent(m.id) + '-' + v);
 function readHash() {
-  if (MODE === 'profile') return;
+  if (MODE === 'profile') { const v = (location.hash.match(/^#clinical-view-(\w+)$/) || [])[1]; if (v && VIEWS[state.model].includes(v)) state.view = v; return; }
   let h = location.hash.slice(1);
   try { if (MODELS.some(x => x.id === decodeURIComponent(h))) h += '-overview'; } catch (e) { return; }
   const i = h.lastIndexOf('-');
@@ -216,7 +676,7 @@ function render() {
      <span class="meta">${kind} · ${esc(m.resource)}</span>
      <span class="status">${esc(cap(STR['status.' + m.status] ?? m.status))}${m.experimental ? ' · ' + esc(t('experimental')) : ''}</span>`;
   document.getElementById('views').innerHTML = VIEWS[m.id].map(v =>
-    `<button role="tab" aria-selected="${v === state.view}" data-view="${v}">${esc(t('view.' + v))}</button>`).join('') +
+    `<a role="tab" href="${viewHash(m, v)}"${MODE === 'profile' ? ` id="${viewHash(m, v).slice(1)}"` : ''} aria-selected="${v === state.view}" data-view="${v}">${esc(t('view.' + v))}</a>`).join('') +
     (m.all && SCOPED.includes(state.view) ? `<span class="scope" role="group" aria-label="${esc(t('elementsShown'))}">
       <button data-scope="key" aria-pressed="${!state.all}" title="${esc(t('keyTitle'))}">${esc(t('keyElements'))}</button>
       <button data-scope="all" aria-pressed="${state.all}" title="${esc(t('allTitle'))}">${esc(t('allElements'))}</button></span>` : '') +
@@ -237,10 +697,11 @@ document.getElementById('models').addEventListener('change', e => {
 document.getElementById('views').addEventListener('click', e => {
   const s = e.target.closest('button[data-scope]');
   if (s) { state.all = s.dataset.scope === 'all'; save(); render(); return; }
-  const b = e.target.closest('button[data-view]'); if (!b) return;
-  state.view = b.dataset.view; render();
+  const b = e.target.closest('a[data-view]'); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); state.view = b.dataset.view; render();
 });
-if (MODE !== 'profile') window.addEventListener('hashchange', () => { readHash(); render(); });
+document.getElementById('views').addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('a[data-view]')) { e.preventDefault(); e.target.click(); } });
+window.addEventListener('hashchange', () => { const v = state.view, m = state.model; readHash(); if (MODE !== 'profile' || v !== state.view || m !== state.model) render(); });
 
 // ---------- overview ----------
 function renderOverview(pane, m) {
@@ -283,9 +744,9 @@ function renderOverview(pane, m) {
 function consHtml(n) {
   let h = '';
   if (n.values && n.values.length) h += `<ul>${n.values.map(v => `<li>${esc(val(v))}</li>`).join('')}</ul>`;
-  if (n.target) h += `<div>${t('refersTo')}: ${esc(n.target)}</div>`;
-  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
-  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(n.ex)}</b></div>`;
+  if (n.target) h += `<div>${t('refersTo')}: ${esc(refTarget(n))}</div>`;
+  if (n.vs) [n.vs, ...(n.vs.also || [])].forEach(v => { h += `<div>${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</div>`; });
+  if (n.ex) h += `<div class="ex">${t('example')}: <b>${esc(clip(n.ex))}</b></div>`;
   return h;
 }
 function renderData(pane, m) {
@@ -296,13 +757,13 @@ function renderData(pane, m) {
     const path = state.paths ? `${n.path ? `<div class="path">${esc(n.path)}</div>` : ''}${n.system ? `<div class="path">${t('system')}: ${esc(n.system)}</div>` : ''}` : '';
     if (n.type === 'group' || (n.type === 'link' && n.children)) {
       rows += `<tr class="grp d${d > 1 ? 1 : 0}"><td colspan="3" style="padding-left:${12 + (d - 1) * 22}px">
-        <div class="el"><div class="nm">${icon(n.type)}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
-        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}</div>`).join('') : ''}${path}</div></td></tr>`;
+        <div class="el"><div class="nm">${icon(kind(n))}<span class="gname">${esc(n.label)}</span> <span style="font-weight:400">${tags(n)}</span></div>
+        ${n.desc ? `<div class="typ" style="font-size:13px">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="typ" style="font-size:13px">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<div class="typ" style="font-size:13px">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}</div>`).join('') : ''}${n.target && n.type === 'group' ? `<div class="typ" style="font-size:13px">${t('refersTo')}: ${esc(refTarget(n))}</div>` : ''}${path}</div></td></tr>`;
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
         <div class="nm">${icon(n.type)}${esc(n.label)}</div>
-        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(n.typeText)})` : ''}</div>
+        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(typeText(n.typeText))})` : ''}</div>
         <div class="tags">${tags(n)}</div>${path}</div></td>
       <td><div class="desc">${esc(n.desc || '')}</div></td>
       <td><div class="cons">${consHtml(n)}</div></td></tr>`;
@@ -355,8 +816,18 @@ function renderMindmap(pane, m) {
   ['dragstart', 'selectstart'].forEach(t => box.addEventListener(t, e => { if (drag) e.preventDefault(); }));
   box.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true);
   mmZoom = mmZoomBy[zk] ?? 1;
-  const size = draw();
-  if (mmZoomBy[zk] === undefined) zoomTo(Math.min(1, (box.clientWidth - 4) / size.W, (box.clientHeight - 4) / size.Ht));
+  let size = draw();
+  if (mmZoomBy[zk] === undefined && box.clientWidth) {
+    const fit = s => Math.min(1, (box.clientWidth - 4) / s.W, (box.clientHeight - 4) / s.Ht), READABLE = .7;
+    // a map too big to read when fitted opens folded from its deepest level up, and scrolls if that is not enough
+    let deep = 0;
+    walk(tree(m), (n, d) => { if (n.children) deep = Math.max(deep, d); });
+    for (let d = deep; d > 0 && fit(size) < READABLE; d--) {
+      walk(tree(m), (n, k) => { if (k >= d && n.children) mmCollapsed[n.uid] = true; });
+      size = draw();
+    }
+    zoomTo(Math.max(fit(size), READABLE));
+  }
   requestAnimationFrame(() => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = (box.scrollHeight - box.clientHeight) / 2; });
   if (mmSel) showDetail(pane.querySelector('#mm-detail'), findNode(m, mmSel));
 }
@@ -368,7 +839,7 @@ function drawMindmap(box, m, detail) {
   const FONT = '500 13px "IBM Plex Sans", system-ui, sans-serif', FONTB = '600 13px "IBM Plex Sans", system-ui, sans-serif';
   const vis = n => n.children && n.children.length && !mmCollapsed[n.uid] ? n.children : [];
   const leaves = n => { const c = vis(n); return c.length ? c.reduce((a, x) => a + leaves(x), 0) : 1; };
-  const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT)) + 24 + (n.type === 'group' ? 0 : 26) + (n.children ? 0 : 0);
+  const nodeW = n => Math.ceil(textW(n.label, n.type === 'group' ? FONTB : FONT)) + 24 + (kind(n) === 'group' ? 0 : 26) + (n.children ? 0 : 0);
 
   const tops = top.children;
   const total = tops.reduce((a, c) => a + leaves(c), 0);
@@ -432,12 +903,14 @@ function drawMindmap(box, m, detail) {
     const cls = n === top ? 'root' : n.type === 'group' ? 'group' : n.type === 'link' ? 'link' : 'leaf';
     const sel = mmSel === n.uid ? ' sel' : '';
     if (n === top) return `<g class="mm-node root${sel}" data-uid="${esc(n.uid)}"><rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.h / 2}"/><text x="${p.cx}" y="${p.cy + 6}" text-anchor="middle">${esc(n.label)}</text></g>`;
-    let g = `<g class="mm-node ${cls}${sel}" data-uid="${esc(n.uid)}" tabindex="0" role="button" aria-label="${esc(n.label)}"><title>${esc(n.label)} - ${esc(TYPES[n.type][1])}${n.card ? ', ' + esc(n.card) : ''}</title>`;
+    let g = `<g class="mm-node ${cls}${sel}" data-uid="${esc(n.uid)}" tabindex="0" role="button" aria-label="${esc(n.label)}"><title>${esc(n.label)} - ${esc(TYPES[kind(n)][1])}${n.card ? ', ' + esc(n.card) : ''}</title>`;
     g += `<rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="4"/>`;
     let tx = p.x + 12;
-    if (n.type !== 'group') {
-      const col = getComputedStyle(ROOT || document.documentElement).getPropertyValue(`--${n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
-      g += `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3" ${n.type === 'link' ? 'stroke-dasharray="3 2"' : ''}/><text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[n.type][0])}</text></g>`;
+    const k = kind(n);
+    if (k !== 'group') {
+      const col = getComputedStyle(ROOT || document.documentElement).getPropertyValue(`--${k === 'sliced' ? 'bar-ink' : n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
+      g += n.type === 'link' ? `<image href="${REF_ICON}" x="${p.x + 10}" y="${p.y + 5}" width="16" height="16"/>`
+        : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/><text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[k][0])}</text></g>`;
       tx = p.x + 34;
     }
     g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}</text>`;
@@ -469,13 +942,13 @@ function showDetail(el, n) {
   if (!n) return;
   el.hidden = false;
   const kids = n.children ? `<p class="muted">${esc(t(n.children.length > 1 ? 'elementN' : 'element1', n.children.length))}: ${n.children.map(c => esc(c.label)).join(', ')}</p>` : '';
-  el.innerHTML = `<div class="hd">${icon(n.type)} ${esc(n.label)} ${tags(n)}</div>
+  el.innerHTML = `<div class="hd">${icon(kind(n))} ${esc(n.label)} ${tags(n)}</div>
     ${n.desc ? `<p>${esc(n.desc)}</p>` : ''}
     ${n.values ? `<p class="muted">${t('allowedValues')}: ${n.values.map(x => esc(val(x))).join(' · ')}</p>` : ''}
-    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
-    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(n.target)}</p>` : ''}
+    ${n.vs ? [n.vs, ...(n.vs.also || [])].map(v => `<p class="muted">${esc(bindingLead(v))}: ${vsLink(v)}${vsCount(v)}${v.note ? ` (${esc(v.note)})` : ''}</p>`).join('') : ''}
+    ${n.target ? `<p class="muted">${t('refersTo')}: ${esc(refTarget(n))}</p>` : ''}
     ${n.def ? `<p class="muted">${t('fhirDefinition')}: ${esc(n.def)}</p>` : ''}
-    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(n.ex)}</b></p>` : ''}
+    ${n.ex ? `<p class="muted">${t('example')}: <b style="color:var(--ink);font-weight:500">${esc(clip(n.ex))}</b></p>` : ''}
     ${kids}
     ${n.system ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${t('system')}: ${esc(n.system)}</p>` : ''}
     ${n.path ? `<p class="muted" style="font-family:var(--mono);font-size:12px">${esc(n.path)}</p>` : ''}`;
@@ -500,8 +973,8 @@ function control(n, v, id) {
     case 'quantity': { const [a, ...b] = v.split(' '); return `<input id="${id}" type="text" class="num" inputmode="decimal" value="${esc(a || '')}" aria-label="${esc(n.label)} ${esc(t('amount'))}"><input id="${id}-u" type="text" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b.join(' '))}" aria-label="${esc(n.label)} ${esc(t('unit'))}">`; }
     case 'ratio': { const cut = v.lastIndexOf(' / '), halves = cut >= 0 ? [v.slice(0, cut), v.slice(cut + 3)] : [v.split('/')[0], v.split('/').slice(1).join('/')], side = h => (h || '').trim().match(/^(\S+)(?:\s+(.+))?$/) || []; const [a, b] = halves.map(side); return `<input id="${id}" class="num" value="${esc(a[1] || '')}" aria-label="${esc(n.label)} ${esc(t('numerator'))}"><input id="${id}-a" class="unit" placeholder="${esc(t('unit'))}" value="${esc(a[2] || '')}" aria-label="${esc(n.label)} ${esc(t('numeratorUnit'))}"><span class="sep">${esc(t('per'))}</span><input id="${id}-b" class="num" value="${esc(b[1] || '')}" aria-label="${esc(n.label)} ${esc(t('denominator'))}"><input id="${id}-c" class="unit" placeholder="${esc(t('unit'))}" value="${esc(b[2] || '')}" aria-label="${esc(n.label)} ${esc(t('denominatorUnit'))}">`; }
     case 'period': { const p = v.split(', ')[0], [from, to] = /^until /.test(p) ? ['', p.slice(6)] : /^since /.test(p) ? [p.slice(6), ''] : [p.split(' to ')[0], p.split(' to ')[1] || '']; const time = ![from, to].some(x => /^\d{4}-\d\d-\d\d$/.test(x)); return `${dateInput(id, from, n.label + ' ' + t('from'), time)}<span class="sep">${esc(t('to'))}</span>${dateInput(id + '-b', to, n.label + ' ' + t('to'), time)}`; }
-    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target))}</span>`;
-    default: return `<input id="${id}" type="text" value="${esc(v)}" placeholder="${n.type === 'id' ? esc(t('number')) : ''}">`;
+    case 'link': return `<span class="refbox" id="${id}">${icon('link')} ${esc(v || t('select', n.target === 'Any resource' ? t('anyResource') : n.target))}</span>`;
+    default: return `<input id="${id}" type="text" value="${esc(v)}">`;
   }
 }
 function formNode(n, d) {
@@ -509,7 +982,7 @@ function formNode(n, d) {
     const closed = formClosed[n.uid] ?? (d > 1 && !!n.collapsed);
     const lk = n.type === 'link';
     return `<div class="fs ${lk ? 'link' : ''} d${d > 1 ? 1 : 0} ${closed ? 'closed' : ''}" data-fs="${esc(n.uid)}">
-      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(n.type)} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(n.target)}</span>` : ''}</button>
+      <button class="fh" aria-expanded="${!closed}"><span class="tw">▾</span>${icon(kind(n))} ${esc(n.label)} ${n.card ? `<span class="car">[${esc(n.card)}]</span>` : ''}${lk ? `<span class="chip ref">${esc(refTarget(n))}</span>` : ''}</button>
       <div class="fb">${n.desc ? `<div class="note">${esc(n.desc)}</div>` : ''}${n.values ? `<div class="note">${n.values.map(x => esc(val(x))).join(' · ')}</div>` : ''}${n.children.map(c => formNode(c, d + 1)).join('')}</div></div>`;
   }
   const o = occ(n.card);
@@ -524,14 +997,16 @@ function formNode(n, d) {
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)} ${esc(n.label)}${o.mand ? ` <span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
 }
 function renderForm(pane, m) {
+  let hasEx = false;
+  walk(tree(m), n => { if (n.ex || n.exs?.length || n.fx?.length) hasEx = true; });
   pane.innerHTML = `<div class="toolbar">
-      <button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>
+      ${hasEx ? `<button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>` : `<button class="tbtn" aria-disabled="true" title="${esc(t('noExamples'))}">${t('fill')}</button>`}
       <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> ${t('formHint')}</span></div>
     <div class="form">${tree(m).children.map(c => formNode(c, 1)).join('')}</div>`;
-  pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
+  if (hasEx) pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
   pane.querySelector('.form').addEventListener('click', e => {
     const h = e.target.closest('.fh'); if (!h) return;
     const fs = h.parentElement; const closed = fs.classList.toggle('closed');
@@ -547,7 +1022,7 @@ function renderExchange(pane, m) {
   const pkg = (labels, asRef) => labels.map(l => {
     const n = byLabel(l); if (!n) return '';
     const leaves = []; walk(n, x => { if (!x.children) leaves.push(x); });
-    return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : n.type)} ${esc(n.label)} ${asRef ? `<span class="chip ref">${t('refOnly')}</span>` : ''}</div>
+    return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : kind(n))} ${esc(n.label)} ${asRef ? `<span class="chip ref">${t('refOnly')}</span>` : ''}</div>
       ${asRef ? `<div class="note" style="font-size:12px;color:var(--muted)">${esc(t('sentAsLink', n.label.toLowerCase()))}</div>` :
         `<div class="fields">${leaves.map(x => `<span title="${esc(TYPES[x.type][1])}">${icon(x.type)}${esc(x.label)}</span>`).join('')}</div>`}</div>`;
   }).join('');
@@ -600,7 +1075,7 @@ if (MODE === 'profile' && !ROOT.closest('#tabs-clinical')) {
     $(tabs).tabs('refresh');
     let saved = null;
     try { saved = sessionStorage.getItem('fhir-resource-tab-index'); } catch (e) {}
-    const idx = list.children.length - 1, linked = location.hash === '#tabs-clinical' || location.hash === '#clinical-view';
+    const idx = list.children.length - 1, linked = /^#(tabs-clinical|clinical-view(-\w+)?)$/.test(location.hash);
     if (saved === String(idx) || linked) $(tabs).tabs('option', 'active', idx);
     if (linked) tabs.scrollIntoView();
   };
