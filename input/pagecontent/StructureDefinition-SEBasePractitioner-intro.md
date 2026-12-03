@@ -21,3 +21,5 @@ Snomed selection of codes that can represent licenced and unlicenced titles used
 - hsa-befattning
 <br />
 Code system for occupational categories used in the Swedish master catalouge over healthcare organisation and personel. The code system is provided and maintained by Inera AB. [HSA Innehåll Befattning](https://inera.atlassian.net/wiki/download/attachments/397444985/hsa_innehall_befattning.pdf)
+
+{% include clinical-view-SEBasePractitioner.html %}
