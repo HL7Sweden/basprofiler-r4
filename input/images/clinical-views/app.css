@@ -127,7 +127,17 @@
 .cv .cons .ex { color: var(--ink); }
 .cv .cons .ex b { font-weight: 500; }
 .cv .mm-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
-.cv .mm-tools .hint { margin-left: auto; color: var(--muted); font-size: 13px; }
+.cv .lgd { margin-left: auto; position: relative; }
+.cv .lgd > summary { cursor: pointer; list-style: none; border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; font-size: 13px; color: var(--ink); background: var(--panel); }
+.cv .lgd > summary::-webkit-details-marker { display: none; }
+.cv .lgd[open] > summary { border-color: var(--accent); }
+.cv .lg { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; display: grid; gap: 8px; min-width: 230px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); color: var(--muted); font-size: 12px; }
+.cv .lg > span { display: flex; gap: 8px; align-items: center; }
+.cv .lg .chip.ref { white-space: nowrap; }
+.cv .lgs { display: inline-block; flex: none; width: 22px; height: 14px; border-radius: 3px; }
+.cv .lgs.link { background: var(--link-soft); border: 1px dashed var(--link); }
+.cv .lgs.grp { background: var(--bar); border: 1px solid var(--line); }
+.cv .lgs.bar { background: var(--bar); width: 30px; height: 12px; border-radius: 2px; }
 .cv .mm-box { border: 1px solid var(--line); background: var(--panel); overflow: auto; height: 720px; max-height: 75vh; position: relative; }
 .cv .mm-box svg { display: block; margin: 0 auto; }
 .cv .mm-box.pan { cursor: grab; }

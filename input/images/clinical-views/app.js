@@ -28,11 +28,11 @@ const I18N = {
     concept: 'Concept', description: 'Description', purpose: 'Purpose', use: 'Use', misuse: 'Misuse', rules: 'Rules', keywords: 'Keywords',
     dataElements: 'data elements', mandatoryCount: 'mandatory', mustSupportCount: 'must support', resource: 'FHIR resource', basedOn: 'Based on', profileVersion: 'Profile (version {0})',
     specification: 'Specification', openIn: 'Open in {0}', examplesFrom: 'Example values from', publisher: 'Publisher', languages: 'Languages', builtFrom: 'Built from', dataTypes: 'Data types',
-    refersTo: 'Refers to', example: 'Example', allowedValues: 'Allowed values', showPaths: 'Show FHIR paths', system: 'System', dataHint: 'Grey bars are groups, and a purple label names the kind of record an element links to.',
+    refersTo: 'Refers to', example: 'Example', allowedValues: 'Allowed values', showPaths: 'Show FHIR paths', system: 'System', legend: 'Legend', lgLink: 'Link to another record', lgGroup: 'Group', lgRef: 'Kind of record it links to', lgCard: 'How many times it may occur',
     dataElement: 'Data element',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', expandAll: 'Expand all', collapseAll: 'Collapse all', element1: '{0} element', elementN: '{0} elements', fhirDefinition: 'FHIR definition',
     open: 'Open', close: 'Close', mindmapOf: 'Mind map of {0}',
-    fill: 'Fill with example data', clear: 'Clear example data', noExamples: 'This guide has no example of this profile', formHint: 'mandatory · [min..max] how many times an element may occur', choose: 'Choose...',
+    fill: 'Fill with example data', clear: 'Clear example data', noExamples: 'This guide has no example of this profile', choose: 'Choose...',
     codes: '{0} codes', per: 'per', to: 'to', from: 'from', unit: 'unit', select: 'Select {0}', anyResource: 'any resource', amount: 'amount', numerator: 'numerator', denominator: 'denominator',
     numeratorUnit: 'numerator unit', denominatorUnit: 'denominator unit',
     steps: 'Steps', refOnly: 'reference only', sentAsLink: 'Sent as a link to the existing {0} record, not copied.', readsFirst: 'Reads first: {0}.', statusAfter: 'Status after this step',
@@ -43,7 +43,6 @@ const I18N = {
     'value.Range': 'Range', 'value.Minimum': 'Minimum', 'value.Maximum': 'Maximum', 'value.Rule': 'Rule', 'value.Fixed': 'Fixed', 'value.Unit': 'Unit',
     search: 'Type to search - {0}', firstCodes: 'Lists the first {0} of {1} codes',
     yes: 'Yes', no: 'No',
-    mindmapHint: 'A red dot marks a mandatory element, and purple dashed boxes link to another record. Click an element for its details.',
     noExampleValues: 'The example has no values for these elements'
   },
   sv: {
@@ -61,11 +60,11 @@ const I18N = {
     concept: 'Begrepp', description: 'Beskrivning', purpose: 'Syfte', use: 'Användning', misuse: 'Felaktig användning', rules: 'Regler', keywords: 'Nyckelord',
     dataElements: 'dataelement', mandatoryCount: 'obligatoriska', mustSupportCount: 'måste stödjas', resource: 'FHIR-resurs', basedOn: 'Baserad på', profileVersion: 'Profil (version {0})',
     specification: 'Specifikation', openIn: 'Öppna i {0}', examplesFrom: 'Exempelvärden från', publisher: 'Utgivare', languages: 'Språk', builtFrom: 'Byggd av', dataTypes: 'Datatyper',
-    refersTo: 'Refererar till', example: 'Exempel', allowedValues: 'Tillåtna värden', showPaths: 'Visa FHIR-sökvägar', system: 'System', dataHint: 'Grå rader är grupper, och en lila etikett anger vilken sorts post ett element länkar till.',
+    refersTo: 'Refererar till', example: 'Exempel', allowedValues: 'Tillåtna värden', showPaths: 'Visa FHIR-sökvägar', system: 'System', legend: 'Teckenförklaring', lgLink: 'Länk till en annan post', lgGroup: 'Grupp', lgRef: 'Vilken sorts post det länkar till', lgCard: 'Hur många gånger det får förekomma',
     dataElement: 'Dataelement',
     zoomIn: 'Zooma in', zoomOut: 'Zooma ut', expandAll: 'Expandera alla', collapseAll: 'Fäll ihop alla', element1: '{0} element', elementN: '{0} element', fhirDefinition: 'FHIR-definition',
     open: 'Öppna', close: 'Stäng', mindmapOf: 'Tankekarta över {0}',
-    fill: 'Fyll i med exempeldata', clear: 'Rensa exempeldata', noExamples: 'Guiden har inget exempel på den här profilen', formHint: 'obligatorisk · [min..max] hur många gånger ett element får förekomma', choose: 'Välj...',
+    fill: 'Fyll i med exempeldata', clear: 'Rensa exempeldata', noExamples: 'Guiden har inget exempel på den här profilen', choose: 'Välj...',
     codes: '{0} koder', per: 'per', to: 'till', from: 'från', unit: 'enhet', select: 'Välj {0}', anyResource: 'valfri resurs', amount: 'mängd', numerator: 'täljare', denominator: 'nämnare',
     numeratorUnit: 'täljarens enhet', denominatorUnit: 'nämnarens enhet',
     steps: 'Steg', refOnly: 'endast referens', sentAsLink: 'Skickas som en länk till den befintliga posten ({0}), kopieras inte.', readsFirst: 'Läser först: {0}.', statusAfter: 'Status efter detta steg',
@@ -76,7 +75,6 @@ const I18N = {
     'value.Range': 'Intervall', 'value.Minimum': 'Minst', 'value.Maximum': 'Högst', 'value.Rule': 'Regel', 'value.Fixed': 'Fast', 'value.Unit': 'Enhet',
     search: 'Skriv för att söka - {0}', firstCodes: 'Visar de första {0} av {1} koder',
     yes: 'Ja', no: 'Nej',
-    mindmapHint: 'En röd prick markerar ett obligatoriskt element, och lila streckade rutor länkar till en annan post. Klicka på ett element för detaljer.',
     noExampleValues: 'Exemplet har inga värden för de här elementen'
   },
   ru: {
@@ -95,11 +93,11 @@ const I18N = {
     concept: 'Понятие', description: 'Описание', purpose: 'Назначение', use: 'Применение', misuse: 'Неправильное применение', rules: 'Правила', keywords: 'Ключевые слова',
     dataElements: 'элементов данных', mandatoryCount: 'обязательных', mustSupportCount: 'требуется поддержка', resource: 'Ресурс FHIR', basedOn: 'Основан на', profileVersion: 'Профиль (версия {0})',
     specification: 'Спецификация', openIn: 'Открыть в: {0}', examplesFrom: 'Примеры значений из', publisher: 'Издатель', languages: 'Языки', builtFrom: 'Состоит из', dataTypes: 'Типы данных',
-    refersTo: 'Ссылается на', example: 'Пример', allowedValues: 'Допустимые значения', showPaths: 'Показать пути FHIR', system: 'Система', dataHint: 'Серые полосы - группы, фиолетовая метка называет вид записи, на которую ссылается элемент.',
+    refersTo: 'Ссылается на', example: 'Пример', allowedValues: 'Допустимые значения', showPaths: 'Показать пути FHIR', system: 'Система', legend: 'Легенда', lgLink: 'Ссылка на другую запись', lgGroup: 'Группа', lgRef: 'Вид записи, на которую ссылается', lgCard: 'Сколько раз может встречаться',
     dataElement: 'Элемент данных',
     zoomIn: 'Увеличить', zoomOut: 'Уменьшить', expandAll: 'Развернуть все', collapseAll: 'Свернуть все', element1: 'Вложенные элементы ({0})', elementN: 'Вложенные элементы ({0})',
     fhirDefinition: 'Определение FHIR', open: 'Открыть', close: 'Закрыть', mindmapOf: 'Ментальная карта: {0}',
-    fill: 'Заполнить примером', clear: 'Очистить пример', noExamples: 'В руководстве нет примера этого профиля', formHint: 'обязательный · [min..max] сколько раз может встречаться элемент', choose: 'Выберите...',
+    fill: 'Заполнить примером', clear: 'Очистить пример', noExamples: 'В руководстве нет примера этого профиля', choose: 'Выберите...',
     codes: 'кодов: {0}', per: 'на', to: 'по', from: 'с', unit: 'единица', select: 'Выберите: {0}', anyResource: 'любой ресурс', amount: 'количество', numerator: 'числитель', denominator: 'знаменатель',
     numeratorUnit: 'единица числителя', denominatorUnit: 'единица знаменателя',
     steps: 'Шаги', refOnly: 'только ссылка', sentAsLink: 'Передаётся как ссылка на существующую запись ({0}), без копирования.', readsFirst: 'Сначала читает: {0}.', statusAfter: 'Статус после этого шага',
@@ -110,7 +108,6 @@ const I18N = {
     'value.Range': 'Диапазон', 'value.Minimum': 'Минимум', 'value.Maximum': 'Максимум', 'value.Rule': 'Правило', 'value.Fixed': 'Фиксировано', 'value.Unit': 'Единица',
     search: 'Начните вводить для поиска - {0}', firstCodes: 'Показаны первые {0} из {1} кодов',
     yes: 'Да', no: 'Нет',
-    mindmapHint: 'Красная точка отмечает обязательный элемент, фиолетовые пунктирные блоки ссылаются на другую запись. Нажмите на элемент, чтобы увидеть подробности.',
     noExampleValues: 'В примере нет значений для этих элементов'
   },
   uz: {
@@ -130,10 +127,10 @@ const I18N = {
     dataElements: 'ma’lumot elementi', mandatoryCount: 'majburiy', mustSupportCount: 'majburiy qo‘llab-quvvatlash', resource: 'FHIR resursi', basedOn: 'Asosi', profileVersion: 'Profil (versiya {0})',
     specification: 'Spetsifikatsiya', openIn: '{0} da ochish', examplesFrom: 'Namuna qiymatlar manbai', publisher: 'Nashr etuvchi', languages: 'Tillar', builtFrom: 'Tarkibi', dataTypes: 'Ma’lumot turlari',
     refersTo: 'Havola', example: 'Misol', allowedValues: 'Ruxsat etilgan qiymatlar', showPaths: 'FHIR yo‘llarini ko‘rsatish', system: 'Tizim',
-    dataHint: 'Kulrang qatorlar - guruhlar, binafsha yorliq element havola qiladigan yozuv turini ko‘rsatadi.', dataElement: 'Ma’lumot elementi',
+    legend: 'Shartli belgilar', lgLink: 'Boshqa yozuvga havola', lgGroup: 'Guruh', lgRef: 'Havola qilinadigan yozuv turi', lgCard: 'Necha marta uchrashi mumkin', dataElement: 'Ma’lumot elementi',
     zoomIn: 'Kattalashtirish', zoomOut: 'Kichiklashtirish', expandAll: 'Hammasini yoyish', collapseAll: 'Hammasini yig‘ish', element1: '{0} ta element', elementN: '{0} ta element',
     fhirDefinition: 'FHIR ta’rifi', open: 'Ochish', close: 'Yopish', mindmapOf: '{0} aqliy xaritasi',
-    fill: 'Namuna ma’lumotlar bilan to‘ldirish', clear: 'Namuna ma’lumotlarni tozalash', noExamples: 'Qo‘llanmada bu profilga misol yo‘q', formHint: 'majburiy · [min..max] element necha marta uchrashi mumkin', choose: 'Tanlang...',
+    fill: 'Namuna ma’lumotlar bilan to‘ldirish', clear: 'Namuna ma’lumotlarni tozalash', noExamples: 'Qo‘llanmada bu profilga misol yo‘q', choose: 'Tanlang...',
     codes: '{0} ta kod', per: 'ga', to: 'gacha', from: 'dan', unit: 'birlik', select: '{0} ni tanlang', anyResource: 'istalgan resurs', amount: 'miqdor', numerator: 'surat',
     denominator: 'maxraj', numeratorUnit: 'surat birligi', denominatorUnit: 'maxraj birligi',
     steps: 'Bosqichlar', refOnly: 'faqat havola', sentAsLink: 'Mavjud yozuvga ({0}) havola sifatida yuboriladi, nusxalanmaydi.', readsFirst: 'Avval o‘qiydi: {0}.',
@@ -144,7 +141,6 @@ const I18N = {
     'value.Range': 'Oraliq', 'value.Minimum': 'Kamida', 'value.Maximum': 'Ko‘pi bilan', 'value.Rule': 'Qoida', 'value.Fixed': 'Belgilangan', 'value.Unit': 'Birlik',
     search: 'Qidirish uchun yozing - {0}', firstCodes: 'Jami {1} ta koddan dastlabki {0} tasi',
     yes: 'Ha', no: 'Yo‘q',
-    mindmapHint: 'Qizil nuqta majburiy elementni bildiradi, binafsha uzuq chiziqli bloklar boshqa yozuvga havola qiladi. Tafsilotlar uchun elementni bosing.',
     noExampleValues: 'Misolda bu elementlar uchun qiymatlar yo‘q'
   },
   cs: {
@@ -163,10 +159,10 @@ const I18N = {
     keywords: 'Klíčová slova', dataElements: 'datové prvky', mandatoryCount: 'povinné', mustSupportCount: 'musí být podporováno', resource: 'Zdroj FHIR', basedOn: 'Vychází z',
     profileVersion: 'Profil (verze {0})', specification: 'Specifikace', openIn: 'Otevřít v příručce {0}', examplesFrom: 'Zdroj ukázkových hodnot', publisher: 'Vydavatel',
     languages: 'Jazyky', builtFrom: 'Sestaveno z', dataTypes: 'Datové typy', refersTo: 'Odkazuje na', example: 'Příklad', allowedValues: 'Povolené hodnoty',
-    showPaths: 'Zobrazit cesty FHIR', system: 'Systém', dataHint: 'Šedé pruhy jsou skupiny, fialový štítek uvádí druh záznamu, na který prvek odkazuje.', dataElement: 'Datový prvek',
+    showPaths: 'Zobrazit cesty FHIR', system: 'Systém', legend: 'Legenda', lgLink: 'Odkaz na jiný záznam', lgGroup: 'Skupina', lgRef: 'Druh záznamu, na který odkazuje', lgCard: 'Kolikrát se smí vyskytnout', dataElement: 'Datový prvek',
     zoomIn: 'Přiblížit', zoomOut: 'Oddálit', expandAll: 'Rozbalit vše', collapseAll: 'Sbalit vše', element1: 'Vnořené prvky ({0})', elementN: 'Vnořené prvky ({0})',
     fhirDefinition: 'Definice FHIR', open: 'Otevřít', close: 'Zavřít', mindmapOf: 'Myšlenková mapa: {0}', fill: 'Vyplnit ukázkovými daty', clear: 'Vymazat ukázková data', noExamples: 'Příručka neobsahuje žádný příklad tohoto profilu',
-    formHint: 'povinný · [min..max] kolikrát se prvek smí vyskytnout', choose: 'Vyberte...', codes: 'počet kódů: {0}', per: 'na', to: 'do', from: 'od',
+    choose: 'Vyberte...', codes: 'počet kódů: {0}', per: 'na', to: 'do', from: 'od',
     unit: 'jednotka', select: 'Vyberte: {0}', anyResource: 'libovolný zdroj', amount: 'množství', numerator: 'čitatel', denominator: 'jmenovatel',
     numeratorUnit: 'jednotka čitatele', denominatorUnit: 'jednotka jmenovatele', steps: 'Kroky', refOnly: 'pouze odkaz',
     sentAsLink: 'Odesílá se jako odkaz na existující záznam ({0}), nekopíruje se.', readsFirst: 'Nejprve načte: {0}.', statusAfter: 'Stav po tomto kroku',
@@ -176,7 +172,6 @@ const I18N = {
     'value.Minimum': 'Nejméně', 'value.Maximum': 'Nejvýše', 'value.Rule': 'Pravidlo', 'value.Fixed': 'Pevná hodnota', 'value.Unit': 'Jednotka',
     search: 'Pište pro vyhledání - {0}', firstCodes: 'Zobrazeno prvních {0} z {1} kódů',
     yes: 'Ano', no: 'Ne',
-    mindmapHint: 'Červená tečka označuje povinný prvek, fialové čárkované rámečky odkazují na jiný záznam. Klepnutím na prvek zobrazíte podrobnosti.',
     noExampleValues: 'Příklad neobsahuje hodnoty pro tyto prvky'
   },
   de: {
@@ -195,10 +190,10 @@ const I18N = {
     mandatoryCount: 'verpflichtend', mustSupportCount: 'Must Support', resource: 'FHIR-Ressource', basedOn: 'Basiert auf', profileVersion: 'Profil (Version {0})',
     specification: 'Spezifikation', openIn: 'In {0} öffnen', examplesFrom: 'Beispielwerte aus', publisher: 'Herausgeber', languages: 'Sprachen', builtFrom: 'Aufgebaut aus',
     dataTypes: 'Datentypen', refersTo: 'Verweist auf', example: 'Beispiel', allowedValues: 'Erlaubte Werte', showPaths: 'FHIR-Pfade anzeigen', system: 'System',
-    dataHint: 'Graue Balken sind Gruppen, ein lila Etikett nennt die Art des Datensatzes, auf den ein Element verweist.', dataElement: 'Datenelement', zoomIn: 'Vergrößern',
+    legend: 'Legende', lgLink: 'Verweis auf einen anderen Datensatz', lgGroup: 'Gruppe', lgRef: 'Art des Datensatzes, auf den verwiesen wird', lgCard: 'Wie oft es vorkommen darf', dataElement: 'Datenelement', zoomIn: 'Vergrößern',
     zoomOut: 'Verkleinern', expandAll: 'Alle aufklappen', collapseAll: 'Alle zuklappen', element1: '{0} Element', elementN: '{0} Elemente', fhirDefinition: 'FHIR-Definition',
     open: 'Öffnen', close: 'Schließen', mindmapOf: 'Mindmap von {0}', fill: 'Mit Beispieldaten füllen', clear: 'Beispieldaten löschen', noExamples: 'Der Leitfaden enthält kein Beispiel für dieses Profil',
-    formHint: 'Pflicht · [min..max] wie oft ein Element vorkommen darf', choose: 'Auswählen...', codes: '{0} Codes', per: 'pro', to: 'bis',
+    choose: 'Auswählen...', codes: '{0} Codes', per: 'pro', to: 'bis',
     from: 'von', unit: 'Einheit', select: '{0} auswählen', anyResource: 'beliebige Ressource', amount: 'Menge', numerator: 'Zähler', denominator: 'Nenner',
     numeratorUnit: 'Einheit des Zählers', denominatorUnit: 'Einheit des Nenners', steps: 'Schritte', refOnly: 'nur Referenz',
     sentAsLink: 'Wird als Verweis auf den vorhandenen Datensatz ({0}) gesendet, nicht kopiert.', readsFirst: 'Liest zuerst: {0}.', statusAfter: 'Status nach diesem Schritt',
@@ -209,7 +204,6 @@ const I18N = {
     'value.Minimum': 'Mindestens', 'value.Maximum': 'Höchstens', 'value.Rule': 'Regel', 'value.Fixed': 'Festgelegt', 'value.Unit': 'Einheit',
     search: 'Zum Suchen tippen - {0}', firstCodes: 'Zeigt die ersten {0} von {1} Codes',
     yes: 'Ja', no: 'Nein',
-    mindmapHint: 'Ein roter Punkt kennzeichnet ein Pflichtelement, lila gestrichelte Kästen verweisen auf einen anderen Datensatz. Für Details auf ein Element klicken.',
     noExampleValues: 'Das Beispiel enthält keine Werte für diese Elemente'
   },
   es: {
@@ -228,10 +222,10 @@ const I18N = {
     mandatoryCount: 'obligatorios', mustSupportCount: 'Must Support', resource: 'Recurso FHIR', basedOn: 'Basado en', profileVersion: 'Perfil (versión {0})',
     specification: 'Especificación', openIn: 'Abrir en {0}', examplesFrom: 'Valores de ejemplo de', publisher: 'Editor', languages: 'Idiomas', builtFrom: 'Compuesto por',
     dataTypes: 'Tipos de datos', refersTo: 'Hace referencia a', example: 'Ejemplo', allowedValues: 'Valores permitidos', showPaths: 'Mostrar rutas FHIR', system: 'Sistema',
-    dataHint: 'Las barras grises son grupos, y una etiqueta morada indica el tipo de registro con el que enlaza un elemento.', dataElement: 'Elemento de datos', zoomIn: 'Acercar',
+    legend: 'Leyenda', lgLink: 'Enlace a otro registro', lgGroup: 'Grupo', lgRef: 'Tipo de registro al que enlaza', lgCard: 'Cuántas veces puede aparecer', dataElement: 'Elemento de datos', zoomIn: 'Acercar',
     zoomOut: 'Alejar', expandAll: 'Expandir todo', collapseAll: 'Contraer todo', element1: '{0} elemento', elementN: '{0} elementos', fhirDefinition: 'Definición FHIR',
     open: 'Abrir', close: 'Cerrar', mindmapOf: 'Mapa mental de {0}', fill: 'Rellenar con datos de ejemplo', clear: 'Borrar datos de ejemplo', noExamples: 'La guía no incluye ningún ejemplo de este perfil',
-    formHint: 'obligatorio · [min..max] cuántas veces puede aparecer un elemento', choose: 'Elija...', codes: '{0} códigos', per: 'por', to: 'hasta',
+    choose: 'Elija...', codes: '{0} códigos', per: 'por', to: 'hasta',
     from: 'desde', unit: 'unidad', select: 'Seleccione {0}', anyResource: 'cualquier recurso', amount: 'valor', numerator: 'numerador', denominator: 'denominador',
     numeratorUnit: 'unidad del numerador', denominatorUnit: 'unidad del denominador', steps: 'Pasos', refOnly: 'solo referencia',
     sentAsLink: 'Se envía como enlace al registro existente ({0}), sin copiarlo.', readsFirst: 'Lee primero: {0}.', statusAfter: 'Estado tras este paso', whatSent: 'Qué se envía',
@@ -241,7 +235,6 @@ const I18N = {
     'value.Range': 'Intervalo', 'value.Minimum': 'Mínimo', 'value.Maximum': 'Máximo', 'value.Rule': 'Regla', 'value.Fixed': 'Fijo', 'value.Unit': 'Unidad',
     search: 'Escriba para buscar - {0}', firstCodes: 'Muestra los primeros {0} de {1} códigos',
     yes: 'Sí', no: 'No',
-    mindmapHint: 'Un punto rojo marca un elemento obligatorio y los recuadros morados con línea discontinua enlazan con otro registro. Haga clic en un elemento para ver sus detalles.',
     noExampleValues: 'El ejemplo no tiene valores para estos elementos'
   },
   fi: {
@@ -261,10 +254,10 @@ const I18N = {
     resource: 'FHIR-resurssi', basedOn: 'Perustuu', profileVersion: 'Profiili (versio {0})', specification: 'Määrittely', openIn: 'Avaa oppaassa {0}',
     examplesFrom: 'Esimerkkiarvojen lähde', publisher: 'Julkaisija', languages: 'Kielet', builtFrom: 'Osat', dataTypes: 'Tietotyypit', refersTo: 'Viittaa kohteeseen',
     example: 'Esimerkki', allowedValues: 'Sallitut arvot', showPaths: 'Näytä FHIR-polut', system: 'Järjestelmä',
-    dataHint: 'Harmaat palkit ovat ryhmiä, ja violetti merkintä kertoo, millaiseen tietueeseen elementti linkittää.', dataElement: 'Tietoelementti', zoomIn: 'Lähennä',
+    legend: 'Selite', lgLink: 'Linkki toiseen tietueeseen', lgGroup: 'Ryhmä', lgRef: 'Tietuetyyppi, johon linkitetään', lgCard: 'Kuinka monta kertaa voi esiintyä', dataElement: 'Tietoelementti', zoomIn: 'Lähennä',
     zoomOut: 'Loitonna', expandAll: 'Laajenna kaikki', collapseAll: 'Supista kaikki', element1: '{0} elementti', elementN: '{0} elementtiä', fhirDefinition: 'FHIR-määritelmä',
     open: 'Avaa', close: 'Sulje', mindmapOf: 'Miellekartta: {0}', fill: 'Täytä esimerkkitiedoilla', clear: 'Tyhjennä esimerkkitiedot', noExamples: 'Oppaassa ei ole esimerkkiä tästä profiilista',
-    formHint: 'pakollinen · [min..max] kuinka monta kertaa elementti voi esiintyä', choose: 'Valitse...', codes: 'koodeja: {0}', per: 'per',
+    choose: 'Valitse...', codes: 'koodeja: {0}', per: 'per',
     to: 'loppu', from: 'alku', unit: 'yksikkö', select: 'Valitse: {0}', anyResource: 'mikä tahansa resurssi', amount: 'määrä', numerator: 'osoittaja', denominator: 'nimittäjä',
     numeratorUnit: 'osoittajan yksikkö', denominatorUnit: 'nimittäjän yksikkö', steps: 'Vaiheet', refOnly: 'vain viittaus',
     sentAsLink: 'Lähetetään linkkinä olemassa olevaan tietueeseen ({0}), ei kopiona.', readsFirst: 'Lukee ensin: {0}.', statusAfter: 'Tila tämän vaiheen jälkeen',
@@ -274,7 +267,6 @@ const I18N = {
     'value.Range': 'Vaihteluväli', 'value.Minimum': 'Vähintään', 'value.Maximum': 'Enintään', 'value.Rule': 'Sääntö', 'value.Fixed': 'Kiinteä', 'value.Unit': 'Yksikkö',
     search: 'Kirjoita hakeaksesi - {0}', firstCodes: 'Näytetään {1} koodista ensimmäiset {0}',
     yes: 'Kyllä', no: 'Ei',
-    mindmapHint: 'Punainen piste merkitsee pakollista elementtiä, ja violetit katkoviivalaatikot linkittävät toiseen tietueeseen. Napsauta elementtiä nähdäksesi tiedot.',
     noExampleValues: 'Esimerkissä ei ole arvoja näille elementeille'
   },
   fr: {
@@ -294,10 +286,10 @@ const I18N = {
     resource: 'Ressource FHIR', basedOn: 'Basé sur', profileVersion: 'Profil (version {0})', specification: 'Spécification', openIn: 'Ouvrir dans {0}',
     examplesFrom: 'Exemples de valeurs issus de', publisher: 'Éditeur', languages: 'Langues', builtFrom: 'Composé de', dataTypes: 'Types de données', refersTo: 'Fait référence à',
     example: 'Exemple', allowedValues: 'Valeurs autorisées', showPaths: 'Afficher les chemins FHIR', system: 'Système',
-    dataHint: 'Les barres grises sont des groupes, une étiquette violette indique le type d\'enregistrement vers lequel renvoie un élément.', dataElement: 'Élément de données',
+    legend: 'Légende', lgLink: 'Renvoi vers un autre enregistrement', lgGroup: 'Groupe', lgRef: 'Type d\'enregistrement visé', lgCard: 'Nombre d\'occurrences possibles', dataElement: 'Élément de données',
     zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière', expandAll: 'Tout développer', collapseAll: 'Tout réduire', element1: '{0} élément', elementN: '{0} éléments',
     fhirDefinition: 'Définition FHIR', open: 'Ouvrir', close: 'Fermer', mindmapOf: 'Carte mentale de {0}', fill: 'Remplir avec des données d\'exemple',
-    clear: 'Effacer les données d\'exemple', noExamples: 'Le guide ne contient aucun exemple de ce profil', formHint: 'obligatoire · [min..max] nombre de fois qu\'un élément peut apparaître', choose: 'Choisir...',
+    clear: 'Effacer les données d\'exemple', noExamples: 'Le guide ne contient aucun exemple de ce profil', choose: 'Choisir...',
     codes: '{0} codes', per: 'par', to: 'au', from: 'du', unit: 'unité', select: 'Sélectionner {0}', anyResource: 'n\'importe quelle ressource', amount: 'valeur',
     numerator: 'numérateur', denominator: 'dénominateur', numeratorUnit: 'unité du numérateur', denominatorUnit: 'unité du dénominateur', steps: 'Étapes',
     refOnly: 'référence uniquement', sentAsLink: 'Envoyé sous forme de lien vers l\'enregistrement existant ({0}), sans copie.', readsFirst: 'Lit d\'abord : {0}.',
@@ -308,7 +300,6 @@ const I18N = {
     'value.Range': 'Plage', 'value.Minimum': 'Minimum', 'value.Maximum': 'Maximum', 'value.Rule': 'Règle', 'value.Fixed': 'Fixe', 'value.Unit': 'Unité',
     search: 'Tapez pour rechercher - {0}', firstCodes: 'Affiche les {0} premiers codes sur {1}',
     yes: 'Oui', no: 'Non',
-    mindmapHint: 'Un point rouge signale un élément obligatoire, les cadres violets en pointillés renvoient à un autre enregistrement. Cliquez sur un élément pour voir ses détails.',
     noExampleValues: 'L\'exemple ne contient aucune valeur pour ces éléments'
   },
   it: {
@@ -328,10 +319,10 @@ const I18N = {
     resource: 'Risorsa FHIR', basedOn: 'Basato su', profileVersion: 'Profilo (versione {0})', specification: 'Specifica', openIn: 'Apri in {0}',
     examplesFrom: 'Valori di esempio da', publisher: 'Editore', languages: 'Lingue', builtFrom: 'Composto da', dataTypes: 'Tipi di dati', refersTo: 'Fa riferimento a',
     example: 'Esempio', allowedValues: 'Valori ammessi', showPaths: 'Mostra percorsi FHIR', system: 'Sistema',
-    dataHint: 'Le barre grigie sono gruppi, un\'etichetta viola indica il tipo di record a cui rimanda un elemento.', dataElement: 'Elemento dati', zoomIn: 'Ingrandisci', zoomOut: 'Riduci',
+    legend: 'Legenda', lgLink: 'Rimando a un altro record', lgGroup: 'Gruppo', lgRef: 'Tipo di record a cui rimanda', lgCard: 'Quante volte può comparire', dataElement: 'Elemento dati', zoomIn: 'Ingrandisci', zoomOut: 'Riduci',
     expandAll: 'Espandi tutto', collapseAll: 'Comprimi tutto', element1: '{0} elemento', elementN: '{0} elementi', fhirDefinition: 'Definizione FHIR', open: 'Apri',
     close: 'Chiudi', mindmapOf: 'Mappa mentale di {0}', fill: 'Compila con dati di esempio', clear: 'Cancella dati di esempio', noExamples: 'La guida non contiene esempi di questo profilo',
-    formHint: 'obbligatorio · [min..max] quante volte un elemento può comparire', choose: 'Scegli...', codes: '{0} codici', per: 'per', to: 'a',
+    choose: 'Scegli...', codes: '{0} codici', per: 'per', to: 'a',
     from: 'da', unit: 'unità', select: 'Seleziona {0}', anyResource: 'qualsiasi risorsa', amount: 'valore', numerator: 'numeratore', denominator: 'denominatore',
     numeratorUnit: 'unità del numeratore', denominatorUnit: 'unità del denominatore', steps: 'Passaggi', refOnly: 'solo riferimento',
     sentAsLink: 'Inviato come collegamento al record esistente ({0}), senza copiarlo.', readsFirst: 'Legge prima: {0}.', statusAfter: 'Stato dopo questo passaggio',
@@ -342,7 +333,6 @@ const I18N = {
     'value.Minimum': 'Minimo', 'value.Maximum': 'Massimo', 'value.Rule': 'Regola', 'value.Fixed': 'Fisso', 'value.Unit': 'Unità',
     search: 'Digita per cercare - {0}', firstCodes: 'Mostra i primi {0} di {1} codici',
     yes: 'Sì', no: 'No',
-    mindmapHint: 'Un punto rosso indica un elemento obbligatorio, i riquadri viola tratteggiati rimandano a un altro record. Fai clic su un elemento per i dettagli.',
     noExampleValues: 'L\'esempio non contiene valori per questi elementi'
   },
   ko: {
@@ -356,9 +346,9 @@ const I18N = {
     profile: '프로파일', chooseProfile: '프로파일 선택', useCase: '사용 사례 - 여러 프로파일을 결합', experimental: '실험적', concept: '개념', description: '설명', purpose: '목적', use: '용도', misuse: '오용',
     rules: '규칙', keywords: '키워드', dataElements: '데이터 요소', mandatoryCount: '필수', mustSupportCount: '반드시 지원', resource: 'FHIR 리소스', basedOn: '기반', profileVersion: '프로파일 (버전 {0})',
     specification: '사양', openIn: '{0}에서 열기', examplesFrom: '예시 값 출처', publisher: '게시자', languages: '언어', builtFrom: '구성', dataTypes: '데이터 유형', refersTo: '참조 대상', example: '예시',
-    allowedValues: '허용 값', showPaths: 'FHIR 경로 표시', system: '시스템', dataHint: '회색 막대는 그룹이고, 보라색 라벨은 요소가 연결되는 기록의 종류를 나타냅니다.', dataElement: '데이터 요소', zoomIn: '확대', zoomOut: '축소',
+    allowedValues: '허용 값', showPaths: 'FHIR 경로 표시', system: '시스템', legend: '범례', lgLink: '다른 기록으로 연결', lgGroup: '그룹', lgRef: '연결되는 기록의 종류', lgCard: '나올 수 있는 횟수', dataElement: '데이터 요소', zoomIn: '확대', zoomOut: '축소',
     expandAll: '모두 펼치기', collapseAll: '모두 접기', element1: '요소 {0}개', elementN: '요소 {0}개', fhirDefinition: 'FHIR 정의', open: '열기', close: '닫기', mindmapOf: '{0} 마인드맵',
-    fill: '예시 데이터 채우기', clear: '예시 데이터 지우기', noExamples: '이 가이드에는 이 프로파일의 예시가 없습니다', formHint: '필수 · [min..max] 요소가 나올 수 있는 횟수', choose: '선택...', codes: '코드 {0}개', per: '/', to: '~', from: '시작',
+    fill: '예시 데이터 채우기', clear: '예시 데이터 지우기', noExamples: '이 가이드에는 이 프로파일의 예시가 없습니다', choose: '선택...', codes: '코드 {0}개', per: '/', to: '~', from: '시작',
     unit: '단위', select: '{0} 선택', anyResource: '모든 리소스', amount: '수량', numerator: '분자', denominator: '분모', numeratorUnit: '분자 단위', denominatorUnit: '분모 단위', steps: '단계',
     refOnly: '참조만', sentAsLink: '기존 {0} 기록에 대한 링크로 전송되며 복사되지 않습니다.', readsFirst: '먼저 읽음: {0}.', statusAfter: '이 단계 이후 상태', whatSent: '전송 내용', pageTitle: '{0} 임상 뷰',
     'status.draft': '초안', 'status.active': '활성', 'status.retired': '사용 중지', 'status.unknown': '알 수 없음', intro: '이 프로파일들이 교환하는 데이터를 각각 개요, 데이터 표, 마인드맵, 양식 미리보기로 보여 줍니다.',
@@ -366,7 +356,6 @@ const I18N = {
     'value.Maximum': '최대', 'value.Rule': '규칙', 'value.Fixed': '고정값', 'value.Unit': '단위',
     search: '입력하여 검색 - {0}', firstCodes: '전체 {1}개 코드 중 처음 {0}개 표시',
     yes: '예', no: '아니요',
-    mindmapHint: '빨간 점은 필수 요소를 표시하고, 보라색 점선 상자는 다른 기록으로 연결됩니다. 요소를 클릭하면 세부 정보가 표시됩니다.',
     noExampleValues: '예시에 이 요소들의 값이 없습니다'
   },
   nb: {
@@ -384,10 +373,10 @@ const I18N = {
     misuse: 'Feil bruk', rules: 'Regler', keywords: 'Nøkkelord', dataElements: 'dataelementer', mandatoryCount: 'obligatoriske', mustSupportCount: 'må støttes',
     resource: 'FHIR-ressurs', basedOn: 'Basert på', profileVersion: 'Profil (versjon {0})', specification: 'Spesifikasjon', openIn: 'Åpne i {0}',
     examplesFrom: 'Eksempelverdier fra', publisher: 'Utgiver', languages: 'Språk', builtFrom: 'Bygget opp av', dataTypes: 'Datatyper', refersTo: 'Viser til', example: 'Eksempel',
-    allowedValues: 'Tillatte verdier', showPaths: 'Vis FHIR-stier', system: 'System', dataHint: 'Grå rader er grupper, og en lilla etikett viser hvilken type post et element lenker til.',
+    allowedValues: 'Tillatte verdier', showPaths: 'Vis FHIR-stier', system: 'System', legend: 'Tegnforklaring', lgLink: 'Lenke til en annen post', lgGroup: 'Gruppe', lgRef: 'Hvilken type post det lenker til', lgCard: 'Hvor mange ganger det kan forekomme',
     dataElement: 'Dataelement', zoomIn: 'Zoom inn', zoomOut: 'Zoom ut', expandAll: 'Utvid alle', collapseAll: 'Skjul alle', element1: '{0} element', elementN: '{0} elementer',
     fhirDefinition: 'FHIR-definisjon', open: 'Åpne', close: 'Lukk', mindmapOf: 'Tankekart over {0}', fill: 'Fyll ut med eksempeldata', clear: 'Fjern eksempeldata', noExamples: 'Veiledningen har ikke noe eksempel på denne profilen',
-    formHint: 'obligatorisk · [min..max] hvor mange ganger et element kan forekomme', choose: 'Velg...', codes: '{0} koder', per: 'per', to: 'til',
+    choose: 'Velg...', codes: '{0} koder', per: 'per', to: 'til',
     from: 'fra', unit: 'enhet', select: 'Velg {0}', anyResource: 'hvilken som helst ressurs', amount: 'mengde', numerator: 'teller', denominator: 'nevner',
     numeratorUnit: 'tellerens enhet', denominatorUnit: 'nevnerens enhet', steps: 'Trinn', refOnly: 'kun referanse',
     sentAsLink: 'Sendes som en lenke til den eksisterende posten ({0}), kopieres ikke.', readsFirst: 'Leser først: {0}.', statusAfter: 'Status etter dette trinnet',
@@ -397,7 +386,6 @@ const I18N = {
     'value.Minimum': 'Minst', 'value.Maximum': 'Høyst', 'value.Rule': 'Regel', 'value.Fixed': 'Fast', 'value.Unit': 'Enhet',
     search: 'Skriv for å søke - {0}', firstCodes: 'Viser de første {0} av {1} koder',
     yes: 'Ja', no: 'Nei',
-    mindmapHint: 'En rød prikk markerer et obligatorisk element, og lilla stiplede bokser lenker til en annen post. Klikk på et element for detaljer.',
     noExampleValues: 'Eksempelet har ingen verdier for disse elementene'
   },
   nl: {
@@ -416,10 +404,10 @@ const I18N = {
     mandatoryCount: 'vereist', mustSupportCount: 'moet ondersteunen', resource: 'FHIR-resource', basedOn: 'Gebaseerd op', profileVersion: 'Profiel (versie {0})',
     specification: 'Specificatie', openIn: 'Openen in {0}', examplesFrom: 'Voorbeeldwaarden uit', publisher: 'Uitgever', languages: 'Talen', builtFrom: 'Opgebouwd uit',
     dataTypes: 'Datatypes', refersTo: 'Verwijst naar', example: 'Voorbeeld', allowedValues: 'Toegestane waarden', showPaths: 'FHIR-paden tonen', system: 'Systeem',
-    dataHint: 'Grijze balken zijn groepen, een paars label noemt het soort record waarnaar een element verwijst.', dataElement: 'Gegevenselement', zoomIn: 'Inzoomen', zoomOut: 'Uitzoomen',
+    legend: 'Legenda', lgLink: 'Verwijzing naar een ander record', lgGroup: 'Groep', lgRef: 'Soort record waarnaar verwezen wordt', lgCard: 'Hoe vaak het mag voorkomen', dataElement: 'Gegevenselement', zoomIn: 'Inzoomen', zoomOut: 'Uitzoomen',
     expandAll: 'Alles uitklappen', collapseAll: 'Alles inklappen', element1: '{0} element', elementN: '{0} elementen', fhirDefinition: 'FHIR-definitie', open: 'Openen',
     close: 'Sluiten', mindmapOf: 'Mindmap van {0}', fill: 'Invullen met voorbeeldgegevens', clear: 'Voorbeeldgegevens wissen', noExamples: 'De gids bevat geen voorbeeld van dit profiel',
-    formHint: 'verplicht · [min..max] hoe vaak een element mag voorkomen', choose: 'Kies...', codes: '{0} codes', per: 'per', to: 'tot', from: 'van',
+    choose: 'Kies...', codes: '{0} codes', per: 'per', to: 'tot', from: 'van',
     unit: 'eenheid', select: 'Selecteer {0}', anyResource: 'willekeurige resource', amount: 'hoeveelheid', numerator: 'teller', denominator: 'noemer',
     numeratorUnit: 'eenheid van de teller', denominatorUnit: 'eenheid van de noemer', steps: 'Stappen', refOnly: 'alleen verwijzing',
     sentAsLink: 'Wordt verzonden als verwijzing naar het bestaande record ({0}), niet gekopieerd.', readsFirst: 'Leest eerst: {0}.', statusAfter: 'Status na deze stap',
@@ -430,7 +418,6 @@ const I18N = {
     'value.Minimum': 'Minimaal', 'value.Maximum': 'Maximaal', 'value.Rule': 'Regel', 'value.Fixed': 'Vast', 'value.Unit': 'Eenheid',
     search: 'Typ om te zoeken - {0}', firstCodes: 'Toont de eerste {0} van {1} codes',
     yes: 'Ja', no: 'Nee',
-    mindmapHint: 'Een rode stip markeert een verplicht element, paarse gestippelde vakken verwijzen naar een ander record. Klik op een element voor de details.',
     noExampleValues: 'Het voorbeeld bevat geen waarden voor deze elementen'
   },
   pt: {
@@ -450,10 +437,10 @@ const I18N = {
     mustSupportCount: 'devem ser suportados', resource: 'Recurso FHIR', basedOn: 'Baseado em', profileVersion: 'Perfil (versão {0})', specification: 'Especificação',
     openIn: 'Abrir em {0}', examplesFrom: 'Fonte dos valores de exemplo', publisher: 'Editor', languages: 'Idiomas', builtFrom: 'Composto por', dataTypes: 'Tipos de dados',
     refersTo: 'Refere-se a', example: 'Exemplo', allowedValues: 'Valores permitidos', showPaths: 'Mostrar caminhos FHIR', system: 'Sistema',
-    dataHint: 'Barras cinza são grupos, e uma etiqueta roxa indica o tipo de registro para o qual um elemento aponta.', dataElement: 'Elemento de dados', zoomIn: 'Ampliar', zoomOut: 'Reduzir',
+    legend: 'Legenda', lgLink: 'Ligação para outro registro', lgGroup: 'Grupo', lgRef: 'Tipo de registro para o qual aponta', lgCard: 'Quantas vezes pode ocorrer', dataElement: 'Elemento de dados', zoomIn: 'Ampliar', zoomOut: 'Reduzir',
     expandAll: 'Expandir tudo', collapseAll: 'Recolher tudo', element1: '{0} elemento', elementN: '{0} elementos', fhirDefinition: 'Definição FHIR', open: 'Abrir', close: 'Fechar',
     mindmapOf: 'Mapa mental de {0}', fill: 'Preencher com dados de exemplo', clear: 'Limpar dados de exemplo', noExamples: 'O guia não inclui nenhum exemplo deste perfil',
-    formHint: 'obrigatório · [min..max] quantas vezes um elemento pode ocorrer', choose: 'Escolha...', codes: '{0} códigos', per: 'por', to: 'até',
+    choose: 'Escolha...', codes: '{0} códigos', per: 'por', to: 'até',
     from: 'de', unit: 'unidade', select: 'Selecionar {0}', anyResource: 'qualquer recurso', amount: 'quantidade', numerator: 'numerador', denominator: 'denominador',
     numeratorUnit: 'unidade do numerador', denominatorUnit: 'unidade do denominador', steps: 'Etapas', refOnly: 'apenas referência',
     sentAsLink: 'Enviado como link para o registro existente ({0}), sem cópia.', readsFirst: 'Consulta antes: {0}.', statusAfter: 'Status após esta etapa',
@@ -464,7 +451,6 @@ const I18N = {
     'value.Minimum': 'Mínimo', 'value.Maximum': 'Máximo', 'value.Rule': 'Regra', 'value.Fixed': 'Fixo', 'value.Unit': 'Unidade',
     search: 'Digite para pesquisar - {0}', firstCodes: 'Mostra os primeiros {0} de {1} códigos',
     yes: 'Sim', no: 'Não',
-    mindmapHint: 'Um ponto vermelho marca um elemento obrigatório, e caixas roxas tracejadas apontam para outro registro. Clique em um elemento para ver os detalhes.',
     noExampleValues: 'O exemplo não tem valores para estes elementos'
   },
   zh: {
@@ -477,9 +463,9 @@ const I18N = {
     elementsShown: '显示的元素', allViews: '全部临床视图', otherProfiles: '其他Profile', profile: 'Profile', chooseProfile: '选择Profile', useCase: '使用场景 - 组合多个Profile', experimental: '实验性',
     concept: '概念', description: '描述', purpose: '目的', use: '用途', misuse: '误用', rules: '规则', keywords: '关键词', dataElements: '数据元素', mandatoryCount: '必需', mustSupportCount: '必须支持',
     resource: 'FHIR资源', basedOn: '基于', profileVersion: 'Profile（版本{0}）', specification: '规范', openIn: '在{0}中打开', examplesFrom: '示例值来源', publisher: '发布者', languages: '语言',
-    builtFrom: '组成', dataTypes: '数据类型', refersTo: '引用对象', example: '示例', allowedValues: '允许值', showPaths: '显示FHIR路径', system: '系统', dataHint: '灰色条为分组，紫色标签注明元素所链接的记录类型。',
+    builtFrom: '组成', dataTypes: '数据类型', refersTo: '引用对象', example: '示例', allowedValues: '允许值', showPaths: '显示FHIR路径', system: '系统', legend: '图例', lgLink: '链接到另一条记录', lgGroup: '分组', lgRef: '所链接的记录类型', lgCard: '可出现的次数',
     dataElement: '数据元素', zoomIn: '放大', zoomOut: '缩小', expandAll: '全部展开', collapseAll: '全部折叠', element1: '{0}个元素', elementN: '{0}个元素', fhirDefinition: 'FHIR定义', open: '打开',
-    close: '关闭', mindmapOf: '{0}的思维导图', fill: '填入示例数据', clear: '清除示例数据', noExamples: '本指南没有此Profile的示例', formHint: '必需 · [min..max] 元素可出现的次数', choose: '请选择...', codes: '{0}个代码', per: '/',
+    close: '关闭', mindmapOf: '{0}的思维导图', fill: '填入示例数据', clear: '清除示例数据', noExamples: '本指南没有此Profile的示例', choose: '请选择...', codes: '{0}个代码', per: '/',
     to: '至', from: '开始', unit: '单位', select: '选择{0}', anyResource: '任意资源', amount: '数量', numerator: '分子', denominator: '分母', numeratorUnit: '分子单位', denominatorUnit: '分母单位',
     steps: '步骤', refOnly: '仅引用', sentAsLink: '以指向现有{0}记录的链接发送，不复制。', readsFirst: '先读取：{0}。', statusAfter: '此步骤后的状态', whatSent: '发送的内容', pageTitle: '{0}临床视图', 'status.draft': '草稿',
     'status.active': '现行', 'status.retired': '已停用', 'status.unknown': '未知', intro: '这些Profile交换的数据：每个Profile均提供概览、数据表、思维导图和表单预览。', built: '构建于', tab: '临床视图', heading: '临床视图',
@@ -487,7 +473,6 @@ const I18N = {
     'value.Unit': '单位',
     search: '输入以搜索 - {0}', firstCodes: '显示全部{1}个代码中的前{0}个',
     yes: '是', no: '否',
-    mindmapHint: '红点表示必需元素，紫色虚线框链接到另一条记录。点击元素可查看详情。',
     noExampleValues: '示例中没有这些元素的值'
   },
   'zh-TW': {
@@ -500,9 +485,9 @@ const I18N = {
     elementsShown: '顯示的元素', allViews: '全部臨床檢視', otherProfiles: '其他Profile', profile: 'Profile', chooseProfile: '選擇Profile', useCase: '使用情境 - 結合多個Profile', experimental: '實驗性',
     concept: '概念', description: '說明', purpose: '目的', use: '用途', misuse: '誤用', rules: '規則', keywords: '關鍵字', dataElements: '資料元素', mandatoryCount: '必要', mustSupportCount: '必須支援',
     resource: 'FHIR資源', basedOn: '基於', profileVersion: 'Profile（版本{0}）', specification: '規範', openIn: '在{0}中開啟', examplesFrom: '範例值來源', publisher: '發布者', languages: '語言',
-    builtFrom: '組成', dataTypes: '資料類型', refersTo: '參照對象', example: '範例', allowedValues: '允許值', showPaths: '顯示FHIR路徑', system: '系統', dataHint: '灰色列為群組，紫色標籤註明元素所連結的紀錄類型。',
+    builtFrom: '組成', dataTypes: '資料類型', refersTo: '參照對象', example: '範例', allowedValues: '允許值', showPaths: '顯示FHIR路徑', system: '系統', legend: '圖例', lgLink: '連結至另一筆紀錄', lgGroup: '群組', lgRef: '所連結的紀錄類型', lgCard: '可出現的次數',
     dataElement: '資料元素', zoomIn: '放大', zoomOut: '縮小', expandAll: '全部展開', collapseAll: '全部收合', element1: '{0}個元素', elementN: '{0}個元素', fhirDefinition: 'FHIR定義', open: '開啟',
-    close: '關閉', mindmapOf: '{0}的心智圖', fill: '填入範例資料', clear: '清除範例資料', noExamples: '本指南沒有此Profile的範例', formHint: '必要 · [min..max] 元素可出現的次數', choose: '請選擇...', codes: '{0}個代碼', per: '/',
+    close: '關閉', mindmapOf: '{0}的心智圖', fill: '填入範例資料', clear: '清除範例資料', noExamples: '本指南沒有此Profile的範例', choose: '請選擇...', codes: '{0}個代碼', per: '/',
     to: '至', from: '開始', unit: '單位', select: '選擇{0}', anyResource: '任何資源', amount: '數量', numerator: '分子', denominator: '分母', numeratorUnit: '分子單位', denominatorUnit: '分母單位',
     steps: '步驟', refOnly: '僅參照', sentAsLink: '以連結至既有{0}紀錄的方式傳送，不會複製。', readsFirst: '先讀取：{0}。', statusAfter: '此步驟後的狀態', whatSent: '傳送內容', pageTitle: '{0}臨床檢視', 'status.draft': '草稿',
     'status.active': '現行', 'status.retired': '已停用', 'status.unknown': '未知', intro: '這些Profile交換的資料：每個Profile皆提供概覽、資料表、心智圖與表單預覽。', built: '建置於', tab: '臨床檢視', heading: '臨床檢視',
@@ -510,7 +495,6 @@ const I18N = {
     'value.Unit': '單位',
     search: '輸入以搜尋 - {0}', firstCodes: '顯示全部{1}個代碼中的前{0}個',
     yes: '是', no: '否',
-    mindmapHint: '紅點表示必要元素，紫色虛線框連結至另一筆紀錄。點選元素可查看詳細資訊。',
     noExampleValues: '範例中沒有這些元素的值'
   }
 };
@@ -859,6 +843,14 @@ function consHtml(n) {
   if (n.ex) h += `<div class="ex">${t('example')}: <b>${bx(clip(yn(exText(n))))}</b></div>`;
   return h;
 }
+const LEGEND = {
+  mindmap: [['<svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="var(--mand)"/></svg>', 'mandatory'], ['<span class="lgs link"></span>', 'lgLink'], ['<span class="lgs grp"></span>', 'lgGroup']],
+  data: [['<span class="lgs bar"></span>', 'lgGroup'], ['<span class="chip ref">Patient</span>', 'lgRef']],
+  form: [['<span style="color:var(--mand);font-weight:700">*</span>', 'mandatory'], ['<span>[0..1]</span>', 'lgCard'], ['<span class="chip ref">Patient</span>', 'lgRef']],
+};
+const legend = v => `<details class="lgd"><summary>${t('legend')}</summary><span class="lg">${LEGEND[v].map(([s, k]) => `<span>${s}${t(k)}</span>`).join('')}</span></details>`;
+document.addEventListener('click', e => document.querySelectorAll('details.lgd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.lgd[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 function renderData(pane, m) {
   let rows = '';
   const r = tree(m);
@@ -880,7 +872,7 @@ function renderData(pane, m) {
   });
   pane.innerHTML = `<div class="toolbar">
       <label><input type="checkbox" id="opt-paths" ${state.paths ? 'checked' : ''}> ${t('showPaths')}</label>
-      <span class="sp"></span><span>${t('dataHint')}</span></div>
+      ${legend('data')}</div>
     <div class="tbl-wrap"><table class="data"><thead><tr><th style="width:32%">${t('dataElement')}</th><th>${t('description')}</th><th style="width:28%">${t('allowedValues')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   pane.querySelector('#opt-paths').onchange = e => { state.paths = e.target.checked; save(); renderData(pane, m); };
 }
@@ -897,7 +889,7 @@ function renderMindmap(pane, m) {
       <button class="tbtn" id="mm-out" aria-label="${esc(t('zoomOut'))}">−</button>
       <button class="tbtn" id="mm-in" aria-label="${esc(t('zoomIn'))}">+</button>
       <button class="tbtn" id="mm-exp">${t('expandAll')}</button>
-      <button class="tbtn" id="mm-col">${t('collapseAll')}</button><span class="hint">${t('mindmapHint')}</span></div>
+      <button class="tbtn" id="mm-col">${t('collapseAll')}</button>${legend('mindmap')}</div>
     <div class="mm-box" id="mm-box"></div>
     <div class="mm-detail" id="mm-detail" hidden></div>`;
   const draw = () => drawMindmap(pane.querySelector('#mm-box'), m, pane.querySelector('#mm-detail'));
@@ -1186,7 +1178,7 @@ function renderForm(pane, m) {
   const hasEx = hasData(tree(m));
   pane.innerHTML = `<div class="toolbar">
       ${hasEx ? `<button class="tbtn" id="opt-ex">${t(state.example ? 'clear' : 'fill')}</button>` : `<button class="tbtn" aria-disabled="true" title="${esc(t(m.example ? 'noExampleValues' : 'noExamples'))}">${t('fill')}</button>`}
-      <span class="sp"></span><span><span class="req" style="color:var(--mand);font-weight:700">*</span> ${t('formHint')}</span></div>
+      ${legend('form')}</div>
     <div class="form">${tree(m).children.map(c => formNode(c, 1)).join('')}</div>`;
   if (hasEx) pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
   pane.querySelector('.form').addEventListener('click', e => {
