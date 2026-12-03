@@ -14,7 +14,7 @@ const TGT = MODE === 'standalone' ? ' target="_blank" rel="noopener"' : '';
 // {0}, {1} are filled in by t(); a guide can override or add languages with "strings" in its configuration
 const I18N = {
   en: {
-    'type.text': 'Text', 'type.coded': 'Coded text (chosen from a list)', 'type.quantity': 'Quantity with unit', 'type.count': 'Count', 'type.decimal': 'Number', 'type.ratio': 'Ratio',
+    'type.text': 'Text', 'type.coded': 'Coded text (chosen from a list)', 'type.option': 'One of a fixed set of options', 'type.quantity': 'Quantity with unit', 'type.count': 'Count', 'type.decimal': 'Number', 'type.ratio': 'Ratio',
     'type.date': 'Date', 'type.datetime': 'Date and time', 'type.time': 'Time', 'type.period': 'Period (from - to)', 'type.id': 'Identifier', 'type.bool': 'Yes / no',
     'type.link': 'Link to another record', 'type.group': 'Group of elements', 'type.sliced': 'Split into named kinds',
     'bind.required': 'Must be from', 'bind.extensible': 'From this list where it has a fitting code', 'bind.preferred': 'Preferably from', 'bind.example': 'For example from',
@@ -43,7 +43,7 @@ const I18N = {
     'value.Range': 'Range', 'value.Minimum': 'Minimum', 'value.Maximum': 'Maximum', 'value.Rule': 'Rule', 'value.Fixed': 'Fixed', 'value.Unit': 'Unit'
   },
   sv: {
-    'type.text': 'Text', 'type.coded': 'Kodad text (väljs från en lista)', 'type.quantity': 'Mängd med enhet', 'type.count': 'Antal', 'type.decimal': 'Tal', 'type.ratio': 'Kvot',
+    'type.text': 'Text', 'type.coded': 'Kodad text (väljs från en lista)', 'type.option': 'Ett av ett fast antal alternativ', 'type.quantity': 'Mängd med enhet', 'type.count': 'Antal', 'type.decimal': 'Tal', 'type.ratio': 'Kvot',
     'type.date': 'Datum', 'type.datetime': 'Datum och tid', 'type.time': 'Tid', 'type.period': 'Period (från - till)', 'type.id': 'Identifierare', 'type.bool': 'Ja / nej',
     'type.link': 'Länk till en annan post', 'type.group': 'Grupp av element', 'type.sliced': 'Uppdelad i namngivna sorter',
     'bind.required': 'Måste vara från', 'bind.extensible': 'Från denna lista när den har en passande kod', 'bind.preferred': 'Helst från', 'bind.example': 'Till exempel från',
@@ -72,7 +72,7 @@ const I18N = {
     'value.Range': 'Intervall', 'value.Minimum': 'Minst', 'value.Maximum': 'Högst', 'value.Rule': 'Regel', 'value.Fixed': 'Fast', 'value.Unit': 'Enhet'
   },
   ru: {
-    'type.text': 'Текст', 'type.coded': 'Кодированный текст (выбор из списка)', 'type.quantity': 'Количество с единицей', 'type.count': 'Счётчик', 'type.decimal': 'Число', 'type.ratio': 'Отношение',
+    'type.text': 'Текст', 'type.coded': 'Кодированный текст (выбор из списка)', 'type.option': 'Один из фиксированного набора вариантов', 'type.quantity': 'Количество с единицей', 'type.count': 'Счётчик', 'type.decimal': 'Число', 'type.ratio': 'Отношение',
     'type.date': 'Дата', 'type.datetime': 'Дата и время', 'type.time': 'Время', 'type.period': 'Период (с - по)', 'type.id': 'Идентификатор', 'type.bool': 'Да / нет',
     'type.link': 'Ссылка на другую запись', 'type.group': 'Группа элементов', 'type.sliced': 'Разделено на именованные виды',
     'bind.required': 'Должно быть из', 'bind.extensible': 'Из этого списка, если в нём есть подходящий код', 'bind.preferred': 'Предпочтительно из', 'bind.example': 'Например, из',
@@ -102,7 +102,7 @@ const I18N = {
     'value.Range': 'Диапазон', 'value.Minimum': 'Минимум', 'value.Maximum': 'Максимум', 'value.Rule': 'Правило', 'value.Fixed': 'Фиксировано', 'value.Unit': 'Единица'
   },
   uz: {
-    'type.text': 'Matn', 'type.coded': 'Kodlangan matn (ro‘yxatdan tanlanadi)', 'type.quantity': 'Birlikli miqdor', 'type.count': 'Soni', 'type.decimal': 'Raqam', 'type.ratio': 'Nisbat',
+    'type.text': 'Matn', 'type.coded': 'Kodlangan matn (ro‘yxatdan tanlanadi)', 'type.option': 'Belgilangan variantlardan biri', 'type.quantity': 'Birlikli miqdor', 'type.count': 'Soni', 'type.decimal': 'Raqam', 'type.ratio': 'Nisbat',
     'type.date': 'Sana', 'type.datetime': 'Sana va vaqt', 'type.time': 'Vaqt', 'type.period': 'Davr (dan - gacha)', 'type.id': 'Identifikator', 'type.bool': 'Ha / yo‘q',
     'type.link': 'Boshqa yozuvga havola', 'type.group': 'Elementlar guruhi', 'type.sliced': 'Nomlangan turlarga boʻlingan',
     'bind.required': 'Quyidagidan bo‘lishi shart', 'bind.extensible': 'Mos kod bo‘lsa, ushbu ro‘yxatdan', 'bind.preferred': 'Afzalroq quyidagidan', 'bind.example': 'Masalan, quyidagidan',
@@ -132,7 +132,7 @@ const I18N = {
     'value.Range': 'Oraliq', 'value.Minimum': 'Kamida', 'value.Maximum': 'Ko‘pi bilan', 'value.Rule': 'Qoida', 'value.Fixed': 'Belgilangan', 'value.Unit': 'Birlik'
   },
   cs: {
-    'type.text': 'Text', 'type.coded': 'Kódovaný text (výběr ze seznamu)', 'type.quantity': 'Množství s jednotkou', 'type.count': 'Počet', 'type.decimal': 'Číslo',
+    'type.text': 'Text', 'type.coded': 'Kódovaný text (výběr ze seznamu)', 'type.option': 'Jedna z pevně daných možností', 'type.quantity': 'Množství s jednotkou', 'type.count': 'Počet', 'type.decimal': 'Číslo',
     'type.ratio': 'Poměr', 'type.date': 'Datum', 'type.datetime': 'Datum a čas', 'type.time': 'Čas', 'type.period': 'Období (od - do)', 'type.id': 'Identifikátor',
     'type.bool': 'Ano / ne', 'type.link': 'Odkaz na jiný záznam', 'type.group': 'Skupina prvků', 'type.sliced': 'Rozděleno na pojmenované druhy', 'bind.required': 'Musí být z číselníku',
     'bind.extensible': 'Z tohoto číselníku, pokud obsahuje vhodný kód', 'bind.preferred': 'Přednostně z číselníku', 'bind.example': 'Například z číselníku',
@@ -160,7 +160,7 @@ const I18N = {
     'value.Minimum': 'Nejméně', 'value.Maximum': 'Nejvýše', 'value.Rule': 'Pravidlo', 'value.Fixed': 'Pevná hodnota', 'value.Unit': 'Jednotka'
   },
   de: {
-    'type.text': 'Text', 'type.coded': 'Codierter Text (aus einer Liste gewählt)', 'type.quantity': 'Menge mit Einheit', 'type.count': 'Anzahl', 'type.decimal': 'Zahl',
+    'type.text': 'Text', 'type.coded': 'Codierter Text (aus einer Liste gewählt)', 'type.option': 'Eine aus festen Auswahlmöglichkeiten', 'type.quantity': 'Menge mit Einheit', 'type.count': 'Anzahl', 'type.decimal': 'Zahl',
     'type.ratio': 'Verhältnis', 'type.date': 'Datum', 'type.datetime': 'Datum und Uhrzeit', 'type.time': 'Uhrzeit', 'type.period': 'Zeitraum (von - bis)',
     'type.id': 'Identifikator', 'type.bool': 'Ja / Nein', 'type.link': 'Verweis auf einen anderen Datensatz', 'type.group': 'Gruppe von Elementen', 'type.sliced': 'In benannte Arten unterteilt', 'bind.required': 'Zwingend aus',
     'bind.extensible': 'Aus dieser Liste, sofern sie einen passenden Code enthält', 'bind.preferred': 'Vorzugsweise aus', 'bind.example': 'Zum Beispiel aus',
@@ -189,7 +189,7 @@ const I18N = {
     'value.Minimum': 'Mindestens', 'value.Maximum': 'Höchstens', 'value.Rule': 'Regel', 'value.Fixed': 'Festgelegt', 'value.Unit': 'Einheit'
   },
   es: {
-    'type.text': 'Texto', 'type.coded': 'Texto codificado (elegido de una lista)', 'type.quantity': 'Cantidad con unidad', 'type.count': 'Recuento', 'type.decimal': 'Número',
+    'type.text': 'Texto', 'type.coded': 'Texto codificado (elegido de una lista)', 'type.option': 'Una de un conjunto fijo de opciones', 'type.quantity': 'Cantidad con unidad', 'type.count': 'Recuento', 'type.decimal': 'Número',
     'type.ratio': 'Razón', 'type.date': 'Fecha', 'type.datetime': 'Fecha y hora', 'type.time': 'Hora', 'type.period': 'Período (desde - hasta)', 'type.id': 'Identificador',
     'type.bool': 'Sí / no', 'type.link': 'Enlace a otro registro', 'type.group': 'Grupo de elementos', 'type.sliced': 'Dividido en tipos con nombre', 'bind.required': 'Debe proceder de',
     'bind.extensible': 'De esta lista cuando tenga un código adecuado', 'bind.preferred': 'Preferentemente de', 'bind.example': 'Por ejemplo, de', 'bind.maximum': 'Nunca fuera de',
@@ -217,7 +217,7 @@ const I18N = {
     'value.Range': 'Intervalo', 'value.Minimum': 'Mínimo', 'value.Maximum': 'Máximo', 'value.Rule': 'Regla', 'value.Fixed': 'Fijo', 'value.Unit': 'Unidad'
   },
   fi: {
-    'type.text': 'Teksti', 'type.coded': 'Koodattu teksti (valitaan luettelosta)', 'type.quantity': 'Määrä ja yksikkö', 'type.count': 'Lukumäärä', 'type.decimal': 'Luku',
+    'type.text': 'Teksti', 'type.coded': 'Koodattu teksti (valitaan luettelosta)', 'type.option': 'Yksi kiinteistä vaihtoehdoista', 'type.quantity': 'Määrä ja yksikkö', 'type.count': 'Lukumäärä', 'type.decimal': 'Luku',
     'type.ratio': 'Suhde', 'type.date': 'Päivämäärä', 'type.datetime': 'Päivämäärä ja kellonaika', 'type.time': 'Kellonaika', 'type.period': 'Ajanjakso (alku - loppu)',
     'type.id': 'Tunniste', 'type.bool': 'Kyllä / ei', 'type.link': 'Linkki toiseen tietueeseen', 'type.group': 'Elementtiryhmä', 'type.sliced': 'Jaettu nimettyihin lajeihin', 'bind.required': 'Oltava koodistosta',
     'bind.extensible': 'Tästä koodistosta, jos siinä on sopiva koodi', 'bind.preferred': 'Ensisijaisesti koodistosta', 'bind.example': 'Esimerkiksi koodistosta',
@@ -246,7 +246,7 @@ const I18N = {
     'value.Range': 'Vaihteluväli', 'value.Minimum': 'Vähintään', 'value.Maximum': 'Enintään', 'value.Rule': 'Sääntö', 'value.Fixed': 'Kiinteä', 'value.Unit': 'Yksikkö'
   },
   fr: {
-    'type.text': 'Texte', 'type.coded': 'Texte codé (choisi dans une liste)', 'type.quantity': 'Quantité avec unité', 'type.count': 'Nombre entier', 'type.decimal': 'Nombre',
+    'type.text': 'Texte', 'type.coded': 'Texte codé (choisi dans une liste)', 'type.option': 'Une option parmi une liste fixe', 'type.quantity': 'Quantité avec unité', 'type.count': 'Nombre entier', 'type.decimal': 'Nombre',
     'type.ratio': 'Rapport', 'type.date': 'Date', 'type.datetime': 'Date et heure', 'type.time': 'Heure', 'type.period': 'Période (du - au)', 'type.id': 'Identifiant',
     'type.bool': 'Oui / non', 'type.link': 'Lien vers un autre enregistrement', 'type.group': 'Groupe d\'éléments', 'type.sliced': 'Divisé en types nommés', 'bind.required': 'Doit être issu de',
     'bind.extensible': 'Issu de cette liste si elle contient un code adapté', 'bind.preferred': 'De préférence issu de', 'bind.example': 'Par exemple issu de',
@@ -276,7 +276,7 @@ const I18N = {
     'value.Range': 'Plage', 'value.Minimum': 'Minimum', 'value.Maximum': 'Maximum', 'value.Rule': 'Règle', 'value.Fixed': 'Fixe', 'value.Unit': 'Unité'
   },
   it: {
-    'type.text': 'Testo', 'type.coded': 'Testo codificato (scelto da un elenco)', 'type.quantity': 'Quantità con unità', 'type.count': 'Conteggio', 'type.decimal': 'Numero',
+    'type.text': 'Testo', 'type.coded': 'Testo codificato (scelto da un elenco)', 'type.option': 'Una tra opzioni fisse', 'type.quantity': 'Quantità con unità', 'type.count': 'Conteggio', 'type.decimal': 'Numero',
     'type.ratio': 'Rapporto', 'type.date': 'Data', 'type.datetime': 'Data e ora', 'type.time': 'Ora', 'type.period': 'Periodo (da - a)', 'type.id': 'Identificativo',
     'type.bool': 'Sì / no', 'type.link': 'Collegamento a un altro record', 'type.group': 'Gruppo di elementi', 'type.sliced': 'Suddiviso in tipi con nome', 'bind.required': 'Deve provenire da',
     'bind.extensible': 'Da questo elenco quando contiene un codice adatto', 'bind.preferred': 'Preferibilmente da', 'bind.example': 'Ad esempio da',
@@ -306,7 +306,7 @@ const I18N = {
     'value.Minimum': 'Minimo', 'value.Maximum': 'Massimo', 'value.Rule': 'Regola', 'value.Fixed': 'Fisso', 'value.Unit': 'Unità'
   },
   ko: {
-    'type.text': '텍스트', 'type.coded': '코드화된 텍스트 (목록에서 선택)', 'type.quantity': '단위가 있는 수량', 'type.count': '개수', 'type.decimal': '숫자', 'type.ratio': '비율', 'type.date': '날짜',
+    'type.text': '텍스트', 'type.coded': '코드화된 텍스트 (목록에서 선택)', 'type.option': '정해진 선택지 중 하나', 'type.quantity': '단위가 있는 수량', 'type.count': '개수', 'type.decimal': '숫자', 'type.ratio': '비율', 'type.date': '날짜',
     'type.datetime': '날짜 및 시간', 'type.time': '시간', 'type.period': '기간 (시작 - 종료)', 'type.id': '식별자', 'type.bool': '예 / 아니요', 'type.link': '다른 기록으로의 링크', 'type.group': '요소 그룹', 'type.sliced': '이름 있는 종류로 나뉨',
     'bind.required': '반드시 다음에서', 'bind.extensible': '알맞은 코드가 있으면 이 목록에서', 'bind.preferred': '가급적 다음에서', 'bind.example': '예를 들어 다음에서', 'bind.maximum': '다음 범위를 벗어날 수 없음',
     'bind.minimum': '최소한 다음을 지원해야 함', 'bind.current': '새 기록은 다음에서', 'bind.ui': '사용자에게 제시하는 목록', 'bind.starter': '주로 다음에서', 'bind.component': '일부는 다음에서', 'bind.also': '다음에서도',
@@ -326,7 +326,7 @@ const I18N = {
     'value.Maximum': '최대', 'value.Rule': '규칙', 'value.Fixed': '고정값', 'value.Unit': '단위'
   },
   nb: {
-    'type.text': 'Tekst', 'type.coded': 'Kodet tekst (velges fra en liste)', 'type.quantity': 'Mengde med enhet', 'type.count': 'Antall', 'type.decimal': 'Tall',
+    'type.text': 'Tekst', 'type.coded': 'Kodet tekst (velges fra en liste)', 'type.option': 'Ett av et fast sett med alternativer', 'type.quantity': 'Mengde med enhet', 'type.count': 'Antall', 'type.decimal': 'Tall',
     'type.ratio': 'Forhold', 'type.date': 'Dato', 'type.datetime': 'Dato og tid', 'type.time': 'Tid', 'type.period': 'Periode (fra - til)', 'type.id': 'Identifikator',
     'type.bool': 'Ja / nei', 'type.link': 'Lenke til en annen post', 'type.group': 'Gruppe av elementer', 'type.sliced': 'Delt inn i navngitte typer', 'bind.required': 'Må være fra',
     'bind.extensible': 'Fra denne listen når den har en passende kode', 'bind.preferred': 'Helst fra', 'bind.example': 'For eksempel fra', 'bind.maximum': 'Aldri utenfor',
@@ -353,7 +353,7 @@ const I18N = {
     'value.Minimum': 'Minst', 'value.Maximum': 'Høyst', 'value.Rule': 'Regel', 'value.Fixed': 'Fast', 'value.Unit': 'Enhet'
   },
   nl: {
-    'type.text': 'Tekst', 'type.coded': 'Gecodeerde tekst (gekozen uit een lijst)', 'type.quantity': 'Hoeveelheid met eenheid', 'type.count': 'Aantal', 'type.decimal': 'Getal',
+    'type.text': 'Tekst', 'type.coded': 'Gecodeerde tekst (gekozen uit een lijst)', 'type.option': 'Een van een vaste set opties', 'type.quantity': 'Hoeveelheid met eenheid', 'type.count': 'Aantal', 'type.decimal': 'Getal',
     'type.ratio': 'Verhouding', 'type.date': 'Datum', 'type.datetime': 'Datum en tijd', 'type.time': 'Tijd', 'type.period': 'Periode (van - tot)', 'type.id': 'Identificatie',
     'type.bool': 'Ja / nee', 'type.link': 'Verwijzing naar een ander record', 'type.group': 'Groep elementen', 'type.sliced': 'Opgesplitst in benoemde soorten', 'bind.required': 'Moet komen uit',
     'bind.extensible': 'Uit deze lijst als die een passende code bevat', 'bind.preferred': 'Bij voorkeur uit', 'bind.example': 'Bijvoorbeeld uit', 'bind.maximum': 'Nooit buiten',
@@ -382,7 +382,7 @@ const I18N = {
     'value.Minimum': 'Minimaal', 'value.Maximum': 'Maximaal', 'value.Rule': 'Regel', 'value.Fixed': 'Vast', 'value.Unit': 'Eenheid'
   },
   pt: {
-    'type.text': 'Texto', 'type.coded': 'Texto codificado (escolhido de uma lista)', 'type.quantity': 'Quantidade com unidade', 'type.count': 'Contagem', 'type.decimal': 'Número',
+    'type.text': 'Texto', 'type.coded': 'Texto codificado (escolhido de uma lista)', 'type.option': 'Uma de um conjunto fixo de opções', 'type.quantity': 'Quantidade com unidade', 'type.count': 'Contagem', 'type.decimal': 'Número',
     'type.ratio': 'Razão', 'type.date': 'Data', 'type.datetime': 'Data e hora', 'type.time': 'Hora', 'type.period': 'Período (de - até)', 'type.id': 'Identificador',
     'type.bool': 'Sim / não', 'type.link': 'Link para outro registro', 'type.group': 'Grupo de elementos', 'type.sliced': 'Dividido em tipos nomeados', 'bind.required': 'Deve ser da lista',
     'bind.extensible': 'Desta lista, quando houver um código adequado', 'bind.preferred': 'De preferência da lista', 'bind.example': 'Por exemplo, da lista',
@@ -412,7 +412,7 @@ const I18N = {
     'value.Minimum': 'Mínimo', 'value.Maximum': 'Máximo', 'value.Rule': 'Regra', 'value.Fixed': 'Fixo', 'value.Unit': 'Unidade'
   },
   zh: {
-    'type.text': '文本', 'type.coded': '编码文本（从列表中选择）', 'type.quantity': '带单位的数量', 'type.count': '计数', 'type.decimal': '数值', 'type.ratio': '比率', 'type.date': '日期',
+    'type.text': '文本', 'type.coded': '编码文本（从列表中选择）', 'type.option': '固定选项之一', 'type.quantity': '带单位的数量', 'type.count': '计数', 'type.decimal': '数值', 'type.ratio': '比率', 'type.date': '日期',
     'type.datetime': '日期和时间', 'type.time': '时间', 'type.period': '时间段（起 - 止）', 'type.id': '标识符', 'type.bool': '是 / 否', 'type.link': '链接到另一条记录', 'type.group': '元素组', 'type.sliced': '分为若干命名类别',
     'bind.required': '必须来自', 'bind.extensible': '有合适代码时须来自此列表', 'bind.preferred': '首选来自', 'bind.example': '例如来自', 'bind.maximum': '不得超出', 'bind.minimum': '至少须支持',
     'bind.current': '新记录来自', 'bind.ui': '向用户提供的选项来自', 'bind.starter': '通常来自', 'bind.component': '部分来自', 'bind.also': '也可来自', 'bind.when': '当{0}时，{1}', grouping: '为便于阅读而分组',
@@ -431,7 +431,7 @@ const I18N = {
     'value.Unit': '单位'
   },
   'zh-TW': {
-    'type.text': '文字', 'type.coded': '編碼文字（從清單中選擇）', 'type.quantity': '含單位的數量', 'type.count': '計數', 'type.decimal': '數值', 'type.ratio': '比率', 'type.date': '日期',
+    'type.text': '文字', 'type.coded': '編碼文字（從清單中選擇）', 'type.option': '固定選項之一', 'type.quantity': '含單位的數量', 'type.count': '計數', 'type.decimal': '數值', 'type.ratio': '比率', 'type.date': '日期',
     'type.datetime': '日期與時間', 'type.time': '時間', 'type.period': '期間（起 - 迄）', 'type.id': '識別碼', 'type.bool': '是 / 否', 'type.link': '連結至另一筆紀錄', 'type.group': '元素群組', 'type.sliced': '分為若干命名類別',
     'bind.required': '必須來自', 'bind.extensible': '有適用代碼時須來自此清單', 'bind.preferred': '優先來自', 'bind.example': '例如來自', 'bind.maximum': '不得超出', 'bind.minimum': '至少須支援',
     'bind.current': '新紀錄來自', 'bind.ui': '提供給使用者的選項來自', 'bind.starter': '通常來自', 'bind.component': '部分來自', 'bind.also': '也可來自', 'bind.when': '當{0}時，{1}', grouping: '為便於閱讀而分組',
@@ -590,7 +590,7 @@ const val = x => String(x).replace(/^(Range|Minimum|Maximum|Rule|Fixed|Unit|Type
 const typeText = x => /^Same structure as /.test(x) ? t('sameAs', x.slice(18)) : x.split(' or ').map(w => STR['tt.' + w] ?? w).join(` ${t('or')} `);
 const refTarget = n => n.target === 'Any resource' ? t('anyResource').replace(/^./, c => c.toUpperCase()) : n.target;
 const vsCount = v => v.total && !(typeof v.total === 'number' && v.total <= 12) ? ` (${esc(t('codes', v.total))})` : '';
-const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'coded': '≡', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
+const TYPES = Object.fromEntries(Object.entries({'text': 'T', 'option': '◉', 'coded': '↕', 'quantity': 'Q', 'count': '#', 'decimal': '#', 'ratio': '½', 'date': 'D', 'datetime': 'DT', 'time': '⏲', 'period': '↔', 'id': 'ID', 'bool': '✓', 'link': '→', 'group': '▤', 'sliced': '⋔'}).map(([k, v]) => [k, [v, t('type.' + k)]]));
 
 // ---------- helpers ----------
 const dateInput = (id, v, label, time) => {
@@ -617,8 +617,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const href = u => { u = String(u ?? ''); return esc(/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\x00-\x20]/g, '')) && !/^(https?|mailto):/i.test(u.trim()) ? '#' : u); };
 // the IG Publisher's own reference icon, so links look the same as in the guide's structure tables
 const REF_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAadEVYdFNvZnR3YXJlAFBhaW50Lk5FVCB2My41LjEwMPRyoQAAAFxJREFUOE/NjEEOACEIA/0o/38GGw+agoXYeNnDJDCUDnd/gkoFKhWozJiZI3gLwY6rAgxhsPKTPUzycTl8lAryMyMsVQG6TFi6cHULyz8KOjC7OIQKlQpU3uPjAwhX2CCcGsgOAAAAAElFTkSuQmCC';
-const kind = n => n.type === 'group' && n.path && (n.children || []).some(c => (c.path || '').startsWith(n.path + ':')) ? 'sliced' : n.type;
-const icon = t => t === 'link' ? `<img class="ti-ref" src="${REF_ICON}" alt="${esc(TYPES[t][1])}" title="${esc(TYPES[t][1])}">` : `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${TYPES[t][0]}</span>`;
+const kind = n => n.type === 'group' && n.path && (n.children || []).some(c => (c.path || '').startsWith(n.path + ':')) ? 'sliced' : n.type === 'coded' && n.option ? 'option' : n.type;
+// line icons on a 24 unit grid, after Tabler Icons (MIT)
+const GLYPHS = {
+  option: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>',
+  coded: '<path d="M8 9l4-4l4 4M16 15l-4 4l-4-4"/>',
+  date: '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/>',
+  datetime: '<path d="M11.8 21h-6.8a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M15 3v4M7 3v4M3 11h16"/><circle cx="18" cy="18" r="4"/><path d="M18 16.5v1.5l1 1"/>',
+  time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+};
+const glyph = (t, size, at = '') => GLYPHS[t] ? `<svg${at} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[t]}</svg>` : TYPES[t][0];
+const icon = t => t === 'link' ? `<img class="ti-ref" src="${REF_ICON}" alt="${esc(TYPES[t][1])}" title="${esc(TYPES[t][1])}">` : `<span class="ti ${t}" title="${esc(TYPES[t][1])}" aria-label="${esc(TYPES[t][1])}">${glyph(t, 13)}</span>`;
 function occ(card) {
   if (!card) return { mand: false, rep: false };
   const [min, max] = card.split('..');
@@ -762,8 +771,8 @@ function renderData(pane, m) {
       return;
     }
     rows += `<tr><td style="padding-left:${12 + (d - 1) * 22}px"><div class="el">
-        <div class="nm">${icon(n.type)}${esc(n.label)}</div>
-        <div class="typ">${esc(TYPES[n.type][1])}${n.typeText ? ` (${esc(typeText(n.typeText))})` : ''}</div>
+        <div class="nm">${icon(kind(n))}${esc(n.label)}</div>
+        <div class="typ">${esc(TYPES[kind(n)][1])}${n.typeText ? ` (${esc(typeText(n.typeText))})` : ''}</div>
         <div class="tags">${tags(n)}</div>${path}</div></td>
       <td><div class="desc">${esc(n.desc || '')}</div></td>
       <td><div class="cons">${consHtml(n)}</div></td></tr>`;
@@ -910,7 +919,7 @@ function drawMindmap(box, m, detail) {
     if (k !== 'group') {
       const col = getComputedStyle(ROOT || document.documentElement).getPropertyValue(`--${k === 'sliced' ? 'bar-ink' : n.type === 'link' ? 'link' : 't-' + ({ count: 'qty', decimal: 'qty', ratio: 'qty', quantity: 'qty', datetime: 'date', time: 'date', period: 'date' }[n.type] || n.type)}`);
       g += n.type === 'link' ? `<image href="${REF_ICON}" x="${p.x + 10}" y="${p.y + 5}" width="16" height="16"/>`
-        : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/><text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[k][0])}</text></g>`;
+        : `<g class="ico" style="color:${col.trim()}"><rect x="${p.x + 8}" y="${p.y + 5}" width="20" height="16" rx="3"/>${GLYPHS[k] ? glyph(k, 12, ` x="${p.x + 12}" y="${p.y + 7}"`) : `<text x="${p.x + 18}" y="${p.y + 17}" text-anchor="middle">${esc(TYPES[k][0])}</text>`}</g>`;
       tx = p.x + 34;
     }
     g += `<text class="lbl" x="${tx}" y="${p.y + 18}">${esc(n.label)}</text>`;
@@ -997,7 +1006,7 @@ function formNode(n, d) {
     const h = control(n, v, cid);
     return i ? h.replace(new RegExp(`id="${cid}"(?![^>]*aria-label)`), `id="${cid}" aria-label="${esc(n.label)} ${i + 1}"`) : h;
   };
-  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(n.type)}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
+  return `<div class="fr"><label class="fl" for="f-${esc(n.uid)}">${icon(kind(n))}<span>${esc(n.label)}${o.mand ? `&nbsp;<span class="req" title="${esc(t('mandatory'))}">*</span>` : ''} <span class="car">[${esc(n.card)}]</span></span></label><div class="fc">${vals.map((v, i) => `<div class="fv">${ctl(v, i)}</div>`).join('')}${notes.map(x => `<div class="note">${esc(val(x))}</div>`).join('')}</div></div>`;
 }
 function renderForm(pane, m) {
   let hasEx = false;
@@ -1024,7 +1033,7 @@ function renderExchange(pane, m) {
     const leaves = []; walk(n, x => { if (!x.children) leaves.push(x); });
     return `<div class="item ${asRef || n.type === 'link' ? 'link' : ''}"><div class="hd">${icon(asRef ? 'link' : kind(n))} ${esc(n.label)} ${asRef ? `<span class="chip ref">${t('refOnly')}</span>` : ''}</div>
       ${asRef ? `<div class="note" style="font-size:12px;color:var(--muted)">${esc(t('sentAsLink', n.label.toLowerCase()))}</div>` :
-        `<div class="fields">${leaves.map(x => `<span title="${esc(TYPES[x.type][1])}">${icon(x.type)}${esc(x.label)}</span>`).join('')}</div>`}</div>`;
+        `<div class="fields">${leaves.map(x => `<span title="${esc(TYPES[kind(x)][1])}">${icon(kind(x))}${esc(x.label)}</span>`).join('')}</div>`}</div>`;
   }).join('');
   const arrow = `<svg viewBox="0 0 40 10" aria-hidden="true"><path d="M0 5 H34" stroke="currentColor" stroke-width="1.5"/><path d="M33 1 L39 5 L33 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
   pane.innerHTML = `<div class="flow" role="tablist" aria-label="${esc(t('steps'))}">${m.steps.map((x, i) =>
