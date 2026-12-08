@@ -27,6 +27,9 @@ jurisdiction: urn:iso:std:iso:3166#SE
 description: Implementation Guide for Swedish Base Profiles
 license: CC0-1.0
 fhirVersion: 4.0.1
+dependencies:
+  # Pinned so SEBaseHumanName keeps the iso21090-EN-qualifier version it is built on
+  hl7.fhir.uv.extensions.r4: 5.4.1
 parameters:
   show-inherited-invariants: false
   path-expansion-params: Parameters-exp-params.json
