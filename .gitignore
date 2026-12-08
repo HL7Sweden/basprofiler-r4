@@ -13,3 +13,8 @@ node_modules
 .index.json
 package-lock.json
 .index.db
+# scripts/_updatePublisher.sh downloads fresh wrapper scripts into the root; the IG Publisher reports committed root scripts as an error
+/_build.*
+/_genonce.*
+/_gencontinuous.*
+/_updatePublisher.*
