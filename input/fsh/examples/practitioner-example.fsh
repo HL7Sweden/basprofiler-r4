@@ -16,5 +16,5 @@ Usage: #example
   * text = "Anna Sofia Falck"
 * identifier[hsaid].value = "SE2321000131-P000000123456"
 * qualification
-  * identifier[prescriber].value = "12345678"
+  * identifier[prescriber].value = "1234567"
   * code = $SCT#309453006 // "barnmorska"
