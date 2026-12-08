@@ -36,13 +36,13 @@ jobs:
 
       - name: Install IG publisher
         run: |
-          chmod +x ./_updatePublisher.sh
-          ./_updatePublisher.sh -y
+          chmod +x scripts/_updatePublisher.sh
+          scripts/_updatePublisher.sh -y
 
       - name: Check that the IG builds successfully
         run: |
-          chmod +x ./_genonce.sh
-          ./_genonce.sh
+          chmod +x scripts/_genonce.sh
+          scripts/_genonce.sh
           echo "✅ IG built successfully"
 
       - name: Check QA report
