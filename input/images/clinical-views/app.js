@@ -1233,7 +1233,9 @@ function control(n, v, id) {
       if (!opts.length) return `<input id="${id}" type="text" dir="auto" placeholder="${esc(note)}" title="${esc(note)}" value="${esc(v)}"${fitW(v, note)}>`;
       const label = o => n.scores?.[o] != null ? `${o} (${n.scores[o]})` : o;
       // a long list is searched as one types; so is one that may lack codes or a value set that only suggests codes, whose field takes any
-      if (opts.length > SELECT_MAX || n.more || weak || /\+$/.test(n.vs?.total ?? '')) return `<input id="${id}" type="text" dir="auto" list="${id}-l" placeholder="${esc(t('search', note))}" title="${esc(note)}" value="${esc(v)}"${fitW(v, t('search', note))}><datalist id="${id}-l">${opts.map(o => `<option dir="auto" value="${esc(o)}"${label(o) !== o ? ` label="${esc(label(o))}"` : ''}></option>`).join('')}</datalist>${n.more ? `<div class="note">${esc(t('firstCodes', opts.length, opts.length + n.more))}</div>` : ''}`;
+      // a value set too long for the page lists its every code from a file of its own, loaded when the field is first used
+      const more = n.more && n.vs?.codes && DATA.meta.codes ? ` data-codes="${esc(n.vs.codes)}" data-total="${opts.length + n.more}"` : '';
+      if (opts.length > SELECT_MAX || n.more || weak || /\+$/.test(n.vs?.total ?? '')) return `<input id="${id}" type="text" dir="auto" list="${id}-l" placeholder="${esc(t('search', note))}" title="${esc(note)}" value="${esc(v)}"${fitW(v, t('search', note))}${more}><datalist id="${id}-l">${opts.map(o => `<option dir="auto" value="${esc(o)}"${label(o) !== o ? ` label="${esc(label(o))}"` : ''}></option>`).join('')}</datalist>${n.more ? `<div class="note"${more ? ' hidden' : ''}>${esc(t('firstCodes', opts.length, opts.length + n.more))}</div>` : ''}`;
       const hasV = v && !opts.includes(v);
       return `<select id="${id}" dir="auto"><option value="">${esc(t('choose'))}</option>${hasV ? `<option dir="auto" selected>${esc(v)}</option>` : ''}${opts.map(o => `<option dir="auto" ${o === v ? 'selected' : ''}${label(o) !== o ? ` value="${esc(o)}"` : ''}>${esc(label(o))}</option>`).join('')}</select>`;
     }
@@ -1268,6 +1270,45 @@ function control(n, v, id) {
     // a long example reads whole
     default: return n.type === 'text' && v.length > 40 ? `<textarea id="${id}" dir="auto" rows="${Math.min(6, Math.ceil(v.length / 70))}">${esc(v)}</textarea>` : `<input id="${id}" type="text" dir="auto" value="${esc(v)}"${fitW(v)}>`;
   }
+}
+// the codes of long value sets, each loaded once from its file in DATA.meta.codes, which adds them to window.CV_CODES
+const codeLists = {}, CODE_MATCHES = 200;
+function codeList(ref) {
+  return codeLists[ref] ??= new Promise((ok, fail) => {
+    if (window.CV_CODES?.[ref]) return ok(window.CV_CODES[ref]);
+    const s = document.createElement('script');
+    s.src = DATA.meta.codes + encodeURIComponent(ref) + '.js';
+    s.onload = () => window.CV_CODES?.[ref] ? ok(window.CV_CODES[ref]) : fail(new Error(`${s.src} has no codes`));
+    s.onerror = () => fail(new Error(`${s.src} could not be loaded`));
+    document.head.appendChild(s);
+  }).then(xs => ({ xs, keys: xs.map(fold), have: new Set(xs) }));
+}
+// a field of such a value set offers the codes that hold what is typed, those that start with it first, and the page's own options when empty
+function useCodes(inp) {
+  const own = inp.cvOwn ??= [...inp.list?.options || []].map(o => o.value);
+  if (inp.cvCodes) {
+    const q = fold(inp.value), { xs, keys } = inp.cvCodes, first = [], rest = [];
+    for (let i = 0; q && i < xs.length && first.length < CODE_MATCHES; i++) {
+      const k = keys[i].indexOf(q);
+      if (k === 0) first.push(xs[i]); else if (k > 0 && rest.length < CODE_MATCHES) rest.push(xs[i]);
+    }
+    inp.list?.replaceChildren(...(q ? first.concat(rest).slice(0, CODE_MATCHES) : own).map(x => Object.assign(document.createElement('option'), { dir: 'auto', value: x })));
+    return;
+  }
+  if (inp.cvLoading) return;
+  inp.cvLoading = true;
+  const note = inp.parentElement.querySelector('.note[hidden]');
+  codeList(inp.dataset.codes).then(list => {
+    // options the page adds to the value set's, such as codes the profile suggests, come first
+    const extra = own.filter(x => !list.have.has(x));
+    inp.cvCodes = extra.length ? { xs: extra.concat(list.xs), keys: extra.map(fold).concat(list.keys) } : list;
+    // an expansion the guide cut short still lacks codes
+    if (note && inp.cvCodes.xs.length < +inp.dataset.total) { note.textContent = t('firstCodes', inp.cvCodes.xs.length, inp.dataset.total); note.hidden = false; }
+    useCodes(inp);
+  }, err => {
+    console.warn(err.message);
+    if (note) note.hidden = false;
+  });
 }
 // fill: the values of the group repetition this node sits in, keyed by path; key: what tells the repetitions' controls apart
 // ctx.req: every group above is mandatory; ctx.ex: the example has data in the group around
@@ -1318,6 +1359,7 @@ function renderForm(pane, m) {
       ${legend('form')}</div>
     <div class="form">${tree(m).children.map(c => formNode(c, 1)).join('')}</div>`;
   if (hasEx) pane.querySelector('#opt-ex').onclick = () => { state.example = !state.example; renderForm(pane, m); };
+  for (const type of ['focusin', 'input']) pane.querySelector('.form').addEventListener(type, e => { if (e.target.matches?.('input[data-codes]')) useCodes(e.target); });
   pane.querySelector('.form').addEventListener('click', e => {
     const h = e.target.closest('.fh'); if (!h) return;
     const fs = h.parentElement; const closed = fs.classList.toggle('closed');
