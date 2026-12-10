@@ -1,4 +1,5 @@
 Alias: $hsaid = urn:oid:1.2.752.29.4.19
+Alias: $identifier-use = http://hl7.org/fhir/identifier-use|4.0.1
 Alias: $legitimation = urn:oid:1.2.752.116.3.1.1
 Alias: $LMA-nummer = http://electronichealth.se/identifier/LMA-nummer
 Alias: $nationelltReservnummer = http://electronichealth.se/identifier/nationelltReservnummer
