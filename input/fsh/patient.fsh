@@ -69,8 +69,11 @@ Description: "This is the base Patient profile to be used when profiling on Pati
     samordningsnummer 0..1 and
     nationelltReservnummer 0..1
 * identifier[personnummer].system = $personnummer
+* identifier[personnummer].use = #official
 * identifier[samordningsnummer].system = $samordningsnummer
+* identifier[samordningsnummer].use = #official
 * identifier[nationelltReservnummer].system = $nationelltReservnummer
+* identifier[nationelltReservnummer].use = #temp
 //* name.extension contains
 //    SEBasisMiddleNameExtension named middleName 0..1 and
 //    SEBasisOwnFamilyExtension named ownFamily 0..1
