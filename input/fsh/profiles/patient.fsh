@@ -17,11 +17,14 @@ Description: "This is the base Patient profile to be used when profiling on Pati
     nationelltReservnummer 0..*
 * obeys se-base-patient-1
 * identifier[personnummer].system = $personnummer
-* identifier[personnummer] ^comment = "A personnummer can change, for example after a change of legal gender or a corrected date of birth. Earlier numbers are kept with use = old, and at most one personnummer can be current (see se-base-patient-1)."
+* identifier[personnummer].use from SEBaseOfficialIdentifierUseVS (required)
+* identifier[personnummer] ^comment = "A personnummer can change, for example after a change of legal gender or a corrected date of birth. The current number has use = official and earlier numbers are kept with use = old, and at most one personnummer can be current (see se-base-patient-1)."
 * identifier[samordningsnummer].system = $samordningsnummer
-* identifier[samordningsnummer] ^comment = "Earlier samordningsnummer are kept with use = old, and at most one samordningsnummer can be current (see se-base-patient-1)."
+* identifier[samordningsnummer].use from SEBaseOfficialIdentifierUseVS (required)
+* identifier[samordningsnummer] ^comment = "The current samordningsnummer has use = official and earlier ones are kept with use = old, and at most one samordningsnummer can be current (see se-base-patient-1)."
 * identifier[nationelltReservnummer].system = $nationelltReservnummer
-* identifier[nationelltReservnummer] ^comment = "Earlier nationella reservnummer are kept with use = old, and at most one nationellt reservnummer can be current (see se-base-patient-1)."
+* identifier[nationelltReservnummer].use from SEBaseTemporaryIdentifierUseVS (required)
+* identifier[nationelltReservnummer] ^comment = "A nationellt reservnummer is temporary, so the current one has use = temp and earlier ones are kept with use = old, and at most one nationellt reservnummer can be current (see se-base-patient-1)."
 //* name.extension contains
 //    SEBasisMiddleNameExtension named middleName 0..1 and
 //    SEBasisOwnFamilyExtension named ownFamily 0..1
