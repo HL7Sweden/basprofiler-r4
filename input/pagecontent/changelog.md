@@ -22,6 +22,8 @@ References to FHIR core profiles and value sets are now pinned to FHIR 4.0.1, su
 
 #### Breaking changes
 
+`identifier.use` in [SE base Patient](StructureDefinition-SEBasePatient.html) is now restricted per slice: `personnummer` and `samordningsnummer` take `official` or `old` from [SEBaseOfficialIdentifierUseVS](ValueSet-SEBaseOfficialIdentifierUseVS.html), and `nationelltReservnummer` takes `temp` or `old` from [SEBaseTemporaryIdentifierUseVS](ValueSet-SEBaseTemporaryIdentifierUseVS.html). In [SE base Organization](StructureDefinition-SEBaseOrganization.html), `organizationIdentifier` (organisationsnummer) has `use = official`.
+
 The SKR yrke specialty value set `http://hl7.se/fhir/ig/base/ValueSet/SEBaseSKRYrkeSpecialtyVS` is removed, and the `skr-yrke` slice of `PractitionerRole.specialty.coding` in [SE base PractitionerRole](StructureDefinition-SEBasePractitionerRole.html) no longer has a binding.
 
 ### Version 1.1.0
